@@ -32,6 +32,8 @@ class ExportTests(unittest.TestCase):
             ".claude-plugin/plugin.json": '{"name":"acme"}',
             ".cursor-plugin/plugin.json": '{"name":"acme"}',
             ".muse-plugin/plugin.json": '{"name":"acme"}',
+            ".antigravity-plugin/agents/reviewer.md": "Antigravity mirror.\n",
+            "agents.json": '{"entries":[{"path":".antigravity-plugin/agents"}]}\n',
             "plugin.json": '{"name":"acme"}',
             "skills/example/SKILL.md": SKILL,
             "skills/example/agents/openai.yaml": SIDECAR,
@@ -55,7 +57,14 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(self.snapshot(self.source), before)
         exported = self.snapshot(self.destination)
         expected = {key: value for key, value in before.items()
-                    if key not in {".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".muse-plugin/plugin.json", "plugin.json"}}
+                    if key not in {
+                        ".antigravity-plugin/agents/reviewer.md",
+                        ".claude-plugin/plugin.json",
+                        ".cursor-plugin/plugin.json",
+                        ".muse-plugin/plugin.json",
+                        "agents.json",
+                        "plugin.json",
+                    }}
         expected["skills/example/SKILL.md"] = ("---\nname: example\ndescription: Use when asked.\n---\n" + BODY).encode()
         self.assertEqual(exported, expected)
         metadata = yaml.safe_load(exported["skills/example/agents/openai.yaml"])

@@ -268,6 +268,17 @@ dispatched: report that gap. Do not spawn a
 generic agent with a pasted contract instead; that is the Codex route, for a
 host that registers nothing.
 
+## Workbench agents on Antigravity
+
+Antigravity registers the six workbench agents through `agents.json` from
+`.antigravity-plugin/agents/` (each carrying the same contract body with an
+Antigravity model tier, while `agents/` keeps the Claude model pins for Claude
+Code and Muse). Dispatch each registered subagent by its name (`ci-watcher`,
+`code-quality-reviewer`, `comment-trimmer`, `contract-reviewer`,
+`spec-reviewer`, `test-quality-reviewer`) with nothing pasted, following its
+Dispatch line's model rule. If a registered agent is missing or unavailable,
+report that gap instead of substituting a generic subagent.
+
 ## Boundaries
 
 - **Orientation, not compulsion, except for two standing gates.** When needed

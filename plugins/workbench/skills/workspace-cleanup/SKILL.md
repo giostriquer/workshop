@@ -33,7 +33,9 @@ commits need their own authority.
 session history in any form, compressed or not, such as `~/.claude/projects`,
 `~/.claude/history.jsonl`, `~/.codex/sessions`, `~/.codex/archived_sessions`,
 `~/.codex/history.jsonl`, `~/.local/share/muse/sessions`,
-`~/.local/share/muse/session-index.db*` and `~/.local/share/muse/tui-history.jsonl`.
+`~/.local/share/muse/session-index.db*`, `~/.local/share/muse/tui-history.jsonl`,
+`~/.gemini/antigravity-cli/brain`, `~/.gemini/antigravity-cli/conversations` and
+`~/.gemini/antigravity-cli/history.jsonl`.
 They are the only record of past work and cannot be
 rebuilt. Leave them out of inventories, size totals, batches, reclaim estimates
 and prevention actions. Never suggest, delete, move, compress or truncate them,

@@ -20,6 +20,7 @@ already there rather than replacing it.
 | Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/rules/<rule>.md` | `~/.claude/output-styles/<style>.md` |
 | Codex | `~/.codex/AGENTS.md` | `~/.codex/AGENTS.md`, one block each | None; `AGENTS.md` carries the guidance inline |
 | Muse | `~/.config/muse/AGENTS.md` | `~/.config/muse/AGENTS.md`, one block each | None; `AGENTS.md` carries the guidance inline |
+| Antigravity | `~/.gemini/config/AGENTS.md` | `~/.gemini/config/AGENTS.md`, one block each | None; `AGENTS.md` carries the guidance inline |
 
 The pack ships the `model-floor` and `session-transcripts` rules and the
 `bluf-ste` output style (answer-first responses in plain technical English). Installing a style does
@@ -95,11 +96,12 @@ Edit the pack in the plugin's repository and release it; never patch a machine.
 lists. Each host's global document under `globals/` is authored separately, not
 derived from another's.
 
-**Does it work on Gemini / opencode / Cursor?**
+**Does it work on opencode / Cursor?**
 
-No; Claude Code, Codex, and Muse ship as targets. Adding a host is a
+No; Claude Code, Codex, Muse, and Antigravity ship as targets. Adding a host is a
 manifest entry plus its `globals/<HOST>.md`, not a code change. The Muse
-target assumes the default XDG config home (`~/.config`).
+target assumes the default XDG config home (`~/.config`), and Antigravity
+installs into `~/.gemini/config/AGENTS.md`.
 
 **Does adopting Muse change what Muse reads?**
 

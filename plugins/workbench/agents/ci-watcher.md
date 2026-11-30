@@ -14,7 +14,8 @@ the parent.
 
 **Dispatch:** on Claude Code, by name with no model, since this file pins Sonnet 5.5
 at `xhigh`. On Muse, by the scoped definition `workbench/ci-watcher` with
-no model. On Codex, `spawn_agent` with `model: "gpt-6.2-sol"`,
+no model. On Antigravity, by the registered `ci-watcher` subagent with no
+model override, since its Antigravity definition pins `flash` at `xhigh`. On Codex, `spawn_agent` with `model: "gpt-6.2-sol"`,
 `reasoning_effort: "xhigh"`, `fork_turns: "none"` and the message
 `using-workbench` describes under *Workbench agents on Codex*.
 Inputs arrive in the labelled block `fix-ci` defines: `Runner`, `Repo`, `PR` or
@@ -36,6 +37,8 @@ version's folder), take the path from the host's plugin record:
 - **Codex:** `codex plugin list --json`; the installed `workbench` entry's
   `marketplaceName` and `version`, then
   `${CODEX_HOME:-$HOME/.codex}/plugins/cache/<marketplaceName>/workbench/<version>/skills/fix-ci/scripts/watch-ci.mjs`.
+- **Antigravity:** `agy plugin list --json`; the enabled `workbench` entry's
+  `path`, then `skills/fix-ci/scripts/watch-ci.mjs` under it.
 
 Name a path resolved this way in the handback. On another host, or when the
 record has no such entry, the file is absent or Node is unavailable, report

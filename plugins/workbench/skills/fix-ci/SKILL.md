@@ -33,8 +33,8 @@ Expected checks: <required check names, or "not known">
 
 - **Runner.** If the path no longer exists at dispatch (a plugin update
   replaced that version's folder), pass the installed version's path from the
-  host's plugin record (`claude plugin list --json` or `codex plugin list
-  --json`), never another version found by search.
+  host's plugin record (`claude plugin list --json`, `codex plugin list
+  --json` or `agy plugin list --json`), never another version found by search.
 - **Deadline.** Size it with one read of the last successful runs:
   `gh run list --repo <repo> --event pull_request --status success --limit 50
   --json workflowName,startedAt,updatedAt` (branch-only CI: `--branch <branch>`

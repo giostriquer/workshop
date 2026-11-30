@@ -246,3 +246,18 @@ and gets a `skipped` step; `verify-caches` still lists whatever remains held.
 under its new path only, so the retired skill's three moves read as three
 listed paths missing from a correct commit. The check now passes
 `--no-renames`.
+
+## release refreshes and verifies Antigravity (2026-11-29)
+
+`agy plugin list --json` and `agy plugin install <target>` now list installed
+plugins and atomically replace managed copies under `~/.gemini/config/plugins/`.
+`release.mjs` includes `agy` in `hosts()`, `refresh()` and `verify-caches`.
+Because `agy plugin list --json` names no marketplace, an installed plugin is
+matched by released plugin name and skipped if its installed `plugin.json` names
+a different repository URL than `origin/main`. `refresh` reinstalls from the
+plugin's GitHub `tree/main/<src>` subpath URL (falling back to `./<src>` when
+no GitHub `repository` is set), and `verify-caches` compares the installed copy
+byte for byte against `origin/main` like the other hosts. Like Codex, `agy`
+replaces one folder per plugin in place, so the skill reports that running
+Antigravity sessions need a new session before their next skill, reference or
+script read.

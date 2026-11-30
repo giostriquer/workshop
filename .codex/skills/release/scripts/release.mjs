@@ -7,9 +7,9 @@
 //   bump <plugin> <x.y.z>   writes the version into the plugin's host manifests and its
 //                           marketplace entry, editing only the version text
 //   refresh                 updates the marketplace and each user-scope Workshop plugin in
-//                           Claude Code, Codex and Muse, then approves the agent definitions
-//                           Muse holds for a refreshed plugin whose copy matches origin/main;
-//                           exits 1 when a host command fails
+//                           Claude Code, Codex, Muse and Antigravity, then approves the agent
+//                           definitions Muse holds for a refreshed plugin whose copy matches
+//                           origin/main; exits 1 when a host command fails
 //   verify-caches           compares each installed Workshop copy with origin/main;
 //                           exits 1 when a copy is stale or differs. A Muse row also
 //                           names agent definitions still held and user-invoked-only
@@ -44,6 +44,9 @@ const HOST_COMMANDS = {
     plugin: (install) => ["plugins", "update", install.plugin, "--json"],
     approve: (install) => ["plugins", "approve", install.plugin],
   },
+  agy: {
+    plugin: (_install, _market, target) => ["plugin", "install", target],
+  },
 };
 // The state Muse gives an agent definition whose current source the user approved.
 const MUSE_APPROVED = "trusted_enabled";
@@ -63,7 +66,14 @@ const show = (ref, file) => git(["show", `${ref}:${file}`], { allowFail: true })
 const lines = (text, separator = "\n") => text.split(separator).filter(Boolean);
 const sourceOf = (entry) => entry.source.replace(/^\.\//, "");
 const readText = (file) => (existsSync(join(root, file)) ? readFileSync(join(root, file), "utf8") : null);
+const readTextAbs = (file) => (existsSync(file) ? readFileSync(file, "utf8") : null);
 const versionIn = (text) => (text === null ? null : JSON.parse(text).version ?? null);
+const repoIn = (text) => {
+  if (text === null) return null;
+  const repo = JSON.parse(text).repository;
+  const url = typeof repo === "string" ? repo : repo?.url;
+  return typeof url === "string" ? url.replace(/\.git$/, "").replace(/\/$/, "") : null;
+};
 const releasedVersion = (src) => versionIn(show(RELEASED, `${src}/.claude-plugin/plugin.json`));
 const print = (value) => process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
 
@@ -196,6 +206,7 @@ function hosts({ name: market, plugins: released }) {
   const claude = hostList("claude");
   const codex = hostList("codex");
   const muse = museInstalls(released);
+  const agy = agyInstalls(released);
   const codexCache = join(process.env.CODEX_HOME || join(homedir(), ".codex"), "plugins", "cache", market);
   return [
     {
@@ -213,7 +224,36 @@ function hosts({ name: market, plugins: released }) {
         { plugin: entry.name, version: entry.version, enabled: entry.enabled, path: join(codexCache, entry.name, entry.version) })),
     },
     { host: "muse", missing: muse === null, installs: muse ?? [] },
+    { host: "agy", missing: agy === null, installs: agy ?? [] },
   ];
+}
+
+// null when Antigravity is not installed. `agy plugin list --json` records no
+// marketplace name, so an installed plugin whose name matches a released
+// Workshop plugin is taken as this marketplace's unless its manifest names a
+// different repository.
+function agyInstalls(released) {
+  const agy = hostList("agy");
+  if (agy === null) return null;
+  return agy.flatMap((entry) => {
+    const shipped = released.get(entry.name);
+    if (!shipped) return [];
+    const manifestPath = entry.path ? join(entry.path, "plugin.json") : null;
+    const installedText = manifestPath ? readTextAbs(manifestPath) : null;
+    const expectedRepo = repoIn(show(RELEASED, `${shipped.src}/plugin.json`));
+    const installedRepo = repoIn(installedText);
+    if (expectedRepo && installedRepo && expectedRepo !== installedRepo) return [];
+    const version = entry.version ?? versionIn(installedText);
+    return [{ plugin: entry.name, version, enabled: entry.enabled, path: entry.path }];
+  });
+}
+
+function agyTarget(released) {
+  const repo = repoIn(show(RELEASED, `${released.src}/plugin.json`));
+  if (repo && /^https:\/\/github\.com\/[^/]+\/[^/]+$/.test(repo)) {
+    return `${repo}/tree/main/${released.src}`;
+  }
+  return `./${released.src}`;
 }
 
 // null when Muse is not installed. A Muse install record names no marketplace, so a
@@ -289,7 +329,10 @@ function refresh() {
       steps.push({ host, status: "skipped", reason: missing ? `${host} is not on PATH` : "no released Workshop plugin installed globally" });
       continue;
     }
-    const commands = [HOST_COMMANDS[host].marketplace(market.name), ...global.map((install) => HOST_COMMANDS[host].plugin(install, market.name))];
+    const commands = [
+      ...(HOST_COMMANDS[host].marketplace ? [HOST_COMMANDS[host].marketplace(market.name)] : []),
+      ...global.map((install) => HOST_COMMANDS[host].plugin(install, market.name, agyTarget(market.plugins.get(install.plugin)))),
+    ];
     for (const args of commands) steps.push(hostStep(host, args));
     if (host === "muse") steps.push(...approveMuse(market, new Set(global.map((install) => install.plugin))));
   }

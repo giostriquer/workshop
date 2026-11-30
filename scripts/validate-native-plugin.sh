@@ -362,20 +362,70 @@ for (const s of caps.skills ?? []) {
     IFS=$_old_ifs
 
     agent_dir="$root/agents"
+    agy_agents_json="$root/agents.json"
+    agy_agent_dir="$root/.antigravity-plugin/agents"
     if [ -n "$expected_agents" ]; then
         [ -d "$agent_dir" ] || fail "$name must contain an agents directory"
         assert_same_list "$expected_agents" "$(list_files "$agent_dir")" "$name agents"
+        read_json "$agy_agents_json"
+        node_check '
+const fs = require("fs");
+const doc = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+const name = process.argv[2];
+if (!Array.isArray(doc.entries) || doc.entries.length !== 1 || doc.entries[0]?.path !== ".antigravity-plugin/agents") {
+  console.error(`Antigravity ${name} agents.json must declare a single entry for .antigravity-plugin/agents`);
+  process.exit(1);
+}
+' "$agy_agents_json" "$name"
+        [ -d "$agy_agent_dir" ] || fail "Antigravity $name must contain a .antigravity-plugin/agents directory"
+        assert_same_list "$expected_agents" "$(list_files "$agy_agent_dir")" "Antigravity $name agents"
         IFS='
 '
         for agent in $expected_agents; do
             IFS=$_old_ifs
             assert_frontmatter "$agent_dir/$agent"
+            assert_frontmatter "$agy_agent_dir/$agent"
+            node_check '
+const fs = require("fs");
+const [canonicalPath, agyPath, agentFile] = process.argv.slice(1);
+const split = (p) => {
+  const text = fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
+  const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) { console.error(`${p}: invalid frontmatter`); process.exit(1); }
+  const kv = {};
+  for (const line of m[1].split("\n")) {
+    const hit = line.match(/^([A-Za-z0-9_-]+):[ \t]+(.+)$/);
+    if (hit) kv[hit[1]] = hit[2].trim();
+  }
+  return { kv, body: m[2] };
+};
+const canonical = split(canonicalPath);
+const agy = split(agyPath);
+const tiers = new Set(["inherit", "flash_lite", "flash", "pro"]);
+if (agy.kv.name !== canonical.kv.name) {
+  console.error(`Antigravity agent ${agentFile} name mismatch: ${agy.kv.name} vs ${canonical.kv.name}`); process.exit(1);
+}
+if (agy.kv.description !== canonical.kv.description) {
+  console.error(`Antigravity agent ${agentFile} description mismatch`); process.exit(1);
+}
+if (!tiers.has(agy.kv.model)) {
+  console.error(`Antigravity agent ${agentFile} model must be one of inherit, flash_lite, flash, pro (got ${agy.kv.model ?? "none"})`); process.exit(1);
+}
+if (agy.kv.subagent !== "true") {
+  console.error(`Antigravity agent ${agentFile} must set subagent: true`); process.exit(1);
+}
+if (agy.body !== canonical.body) {
+  console.error(`Antigravity agent ${agentFile} body drifted from canonical ${canonicalPath}`); process.exit(1);
+}
+' "$agent_dir/$agent" "$agy_agent_dir/$agent" "$agent"
             IFS='
 '
         done
         IFS=$_old_ifs
-    elif [ -d "$agent_dir" ]; then
-        fail "$name must not contain an agents directory"
+    else
+        [ ! -d "$agent_dir" ] || fail "$name must not contain an agents directory"
+        [ ! -e "$agy_agents_json" ] || fail "$name must not contain agents.json"
+        [ ! -d "$agy_agent_dir" ] || fail "$name must not contain .antigravity-plugin/agents"
     fi
 }
 

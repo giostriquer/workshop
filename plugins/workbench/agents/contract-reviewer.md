@@ -17,7 +17,8 @@ override: this file pins Opus 5.5 (`claude-opus-5-5`) at `xhigh`. On Codex,
 followed by the inputs below. On other harnesses, use the parent's resolved model
 and effort. On Muse, dispatch the approved `workbench/contract-reviewer`
 definition with those parent values explicitly overriding this file's Claude
-model and effort. Do not silently substitute another route when a required
+model and effort. On Antigravity, dispatch the registered `contract-reviewer`
+subagent with `inherit`, which matches its Antigravity definition. Do not silently substitute another route when a required
 model, effort or independent context is unavailable; report the dispatch gap.
 
 ## Rubric and inputs

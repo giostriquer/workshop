@@ -336,11 +336,11 @@ test('a wrong command or argument count prints the usage', (t) => {
 
 // Fake CLIs answer exactly `plugin list --json` from a file, log every other
 // call, and fail a call that contains `fail`. `null` leaves the CLI missing.
-// Muse is absent unless a test passes `muse`: a list of install records, each
-// optionally carrying `agents`, the runtime states `plugins inspect` reports.
-function hosts(f, { claude = [], codex = [], muse = null, museSkills = [], fail = null } = {}) {
+// Muse and Antigravity are absent unless a test passes `muse` or `agy`: Muse
+// takes install records, each optionally carrying `agents` for `plugins inspect`.
+function hosts(f, { claude = [], codex = [], muse = null, museSkills = [], agy = null, fail = null } = {}) {
   const museList = muse && { plugins: muse.map(({ agents, ...record }) => ({ record })) };
-  for (const [name, list] of [['claude', claude], ['codex', codex && { installed: codex }], ['muse', museList]]) {
+  for (const [name, list] of [['claude', claude], ['codex', codex && { installed: codex }], ['muse', museList], ['agy', agy]]) {
     const bin = path.join(f.base, 'bin', name);
     rmSync(bin, { force: true });
     if (list === null) continue;
@@ -366,7 +366,7 @@ function hosts(f, { claude = [], codex = [], muse = null, museSkills = [], fail 
     chmodSync(bin, 0o755);
   }
 }
-const withoutMuse = (items) => items.filter((item) => item.host !== 'muse');
+const withoutOptional = (items) => items.filter((item) => item.host !== 'muse' && item.host !== 'agy');
 
 const calls = (f, name) => {
   const log = path.join(f.base, `${name}.log`);
@@ -407,7 +407,7 @@ test('refresh updates the marketplace, then each user-scope released Workshop pl
   ]);
   assert.deepEqual(calls(f, 'codex'), ['plugin marketplace upgrade workshop --json', 'plugin add alpha@workshop --json']);
   const steps = JSON.parse(r.stdout).steps;
-  assert.deepEqual(withoutMuse(steps).filter((step) => step.status !== 'ok').map(({ host, plugin, status }) => ({ host, plugin, status })), [
+  assert.deepEqual(withoutOptional(steps).filter((step) => step.status !== 'ok').map(({ host, plugin, status }) => ({ host, plugin, status })), [
     { host: 'claude', plugin: 'beta', status: 'skipped' },
   ]);
 });
@@ -421,6 +421,7 @@ test('refresh skips a host without its CLI or without a released Workshop plugin
     { host: 'claude', status: 'skipped' },
     { host: 'codex', status: 'skipped' },
     { host: 'muse', status: 'skipped' },
+    { host: 'agy', status: 'skipped' },
   ]);
   assert.deepEqual(calls(f, 'codex'), []);
 });
@@ -448,7 +449,7 @@ test('installed copies that match the released tree pass, ignoring host markers 
   hosts(f, { claude: [claudeEntry(f), ...foreignClaude(f)], codex: [codexEntry(), ...foreignCodex] });
   const r = f.run('verify-caches');
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  assert.deepEqual(withoutMuse(JSON.parse(r.stdout).rows).map(({ host, plugin, status, files }) => ({ host, plugin, status, files })), [
+  assert.deepEqual(withoutOptional(JSON.parse(r.stdout).rows).map(({ host, plugin, status, files }) => ({ host, plugin, status, files })), [
     { host: 'claude', plugin: 'alpha', status: 'match', files: 6 },
     { host: 'claude', plugin: 'retired', status: 'not-released', files: undefined },
     { host: 'codex', plugin: 'alpha', status: 'match', files: 6 },
@@ -513,7 +514,7 @@ test('a host without its CLI is skipped and one without Workshop plugins says so
     assert.equal(r.status, 0, r.stdout + r.stderr);
     const rows = JSON.parse(r.stdout).rows.map(({ host, status }) => ({ host, status }));
     assert.deepEqual(rows, [...['claude', 'codex'].map((host) => ({ host, status: host === missing ? 'skipped' : 'match' })),
-      { host: 'muse', status: 'skipped' }]);
+      { host: 'muse', status: 'skipped' }, { host: 'agy', status: 'skipped' }]);
   }
   const f = fixture(t);
   hosts(f, { claude: [], codex: foreignCodex.slice(0, 1) });
@@ -521,6 +522,7 @@ test('a host without its CLI is skipped and one without Workshop plugins says so
     { host: 'claude', status: 'none' },
     { host: 'codex', status: 'none' },
     { host: 'muse', status: 'skipped' },
+    { host: 'agy', status: 'skipped' },
   ]);
 });
 
@@ -563,7 +565,7 @@ test('refresh approves the agent definitions Muse holds when the refreshed copy 
   const r = f.run('refresh');
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.deepEqual(calls(f, 'muse'), [...museUpdates, 'plugins approve alpha']);
-  const step = JSON.parse(r.stdout).steps.at(-1);
+  const step = JSON.parse(r.stdout).steps.filter((s) => s.host === 'muse').at(-1);
   assert.deepEqual([step.command, step.status, step.agents], ['muse plugins approve alpha', 'ok', ['alpha/new: review_needed', 'alpha/reviewer: modified']]);
 });
 
@@ -574,11 +576,11 @@ test('refresh keeps Muse agent definitions held when the copy is not the release
   hosts(f, { claude: null, codex: null, muse: [museEntry(f, '1.2.0', { agents: heldAgents })] });
   let r = f.run('refresh');
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  let step = JSON.parse(r.stdout).steps.at(-1);
+  let step = JSON.parse(r.stdout).steps.filter((s) => s.host === 'muse').at(-1);
   assert.deepEqual([step.plugin, step.status, step.reason], ['alpha', 'skipped', 'copy is mismatch: its agent definitions stay held']);
   hosts(f, { claude: null, codex: null, muse: [museEntry(f, '1.1.0', { agents: heldAgents })] });
   r = f.run('refresh');
-  step = JSON.parse(r.stdout).steps.at(-1);
+  step = JSON.parse(r.stdout).steps.filter((s) => s.host === 'muse').at(-1);
   assert.deepEqual([step.status, step.reason], ['skipped', 'copy is stale: its agent definitions stay held']);
   assert.deepEqual(calls(f, 'muse'), [...museUpdates, ...museUpdates]);
 });
@@ -589,7 +591,7 @@ test('a failed Muse approval fails refresh and is reported', (t) => {
   hosts(f, { claude: null, codex: null, muse: [museEntry(f, '1.2.0', { agents: heldAgents })], fail: 'approve' });
   const r = f.run('refresh');
   assert.equal(r.status, 1);
-  const step = JSON.parse(r.stdout).steps.at(-1);
+  const step = JSON.parse(r.stdout).steps.filter((s) => s.host === 'muse').at(-1);
   assert.deepEqual([step.status, step.output], ['failed', 'boom: plugins approve alpha']);
 });
 
@@ -642,7 +644,82 @@ test('a Muse copy on an older version is stale, and one with other bytes is a mi
   assert.deepEqual([row.status, row.differing], ['mismatch', ['skills/one/SKILL.md']]);
 });
 
+const agyPath = (f, name = 'alpha') => path.join(f.base, '.gemini/config/plugins', name);
+const agyEntry = (f, name = 'alpha', version = '1.2.0', extra = {}) => ({
+  name, version, enabled: true, source: 'antigravity', path: agyPath(f, name), ...extra,
+});
+const foreignAgy = (f) => [
+  { name: 'other', enabled: true, path: path.join(f.base, '.gemini/config/plugins/other') },
+];
+
+test('refresh reinstalls each released Workshop plugin in Antigravity from its GitHub subpath when configured', (t) => {
+  const f = fixture(t);
+  const withRepo = manifest('alpha', '1.2.0').replace('"author": { "name": "Acme" }', '"author": { "name": "Acme" },\n  "repository": "https://github.com/acme/workshop"');
+  f.write('plugins/alpha/plugin.json', withRepo);
+  f.commit('docs: add repository url');
+  f.publish();
+  const foreignBeta = agyPath(f, 'beta');
+  mkdirSync(foreignBeta, { recursive: true });
+  writeFileSync(path.join(foreignBeta, 'plugin.json'), JSON.stringify({ name: 'beta', version: '1.2.0', repository: 'https://github.com/elsewhere/other' }));
+  f.write('plugins/beta/plugin.json', manifest('beta', '1.2.0').replace('"author": { "name": "Acme" }', '"author": { "name": "Acme" },\n  "repository": "https://github.com/acme/workshop"'));
+  f.commit('docs: add beta repository url');
+  f.publish();
+  install(f, agyPath(f, 'alpha'));
+  hosts(f, { claude: null, codex: null, agy: [agyEntry(f, 'alpha'), agyEntry(f, 'beta'), ...foreignAgy(f)] });
+  const r = f.run('refresh');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.deepEqual(calls(f, 'agy'), ['plugin install https://github.com/acme/workshop/tree/main/plugins/alpha']);
+});
+
+test('refresh falls back to the local plugin folder for Antigravity when plugin.json names no GitHub repository', (t) => {
+  const f = fixture(t);
+  install(f, agyPath(f, 'alpha'));
+  hosts(f, { claude: null, codex: null, agy: [agyEntry(f, 'alpha'), ...foreignAgy(f)] });
+  const r = f.run('refresh');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.deepEqual(calls(f, 'agy'), ['plugin install ./plugins/alpha']);
+});
+
+test('a failed Antigravity install fails refresh and is reported', (t) => {
+  const f = fixture(t);
+  install(f, agyPath(f, 'alpha'));
+  hosts(f, { claude: null, codex: null, agy: [agyEntry(f, 'alpha')], fail: 'plugin install' });
+  const r = f.run('refresh');
+  assert.equal(r.status, 1);
+  const step = JSON.parse(r.stdout).steps.find((s) => s.host === 'agy');
+  assert.deepEqual([step.status, step.output], ['failed', 'boom: plugin install ./plugins/alpha']);
+});
+
+test('Antigravity copies are verified against origin/main for match, stale, mismatch and none', (t) => {
+  const f = fixture(t);
+  install(f, agyPath(f, 'alpha'));
+  hosts(f, { claude: null, codex: null, agy: [agyEntry(f, 'alpha'), ...foreignAgy(f)] });
+  let r = f.run('verify-caches');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  let row = JSON.parse(r.stdout).rows.find((entry) => entry.host === 'agy');
+  assert.deepEqual([row.plugin, row.status, row.files], ['alpha', 'match', 6]);
+
+  hosts(f, { claude: null, codex: null, agy: [agyEntry(f, 'alpha', '1.1.0')] });
+  r = f.run('verify-caches');
+  assert.equal(r.status, 1);
+  assert.equal(JSON.parse(r.stdout).rows.find((entry) => entry.host === 'agy').status, 'stale');
+
+  writeFileSync(path.join(agyPath(f, 'alpha'), 'skills/one/SKILL.md'), '# drifted bytes\n');
+  hosts(f, { claude: null, codex: null, agy: [agyEntry(f, 'alpha')] });
+  r = f.run('verify-caches');
+  assert.equal(r.status, 1);
+  row = JSON.parse(r.stdout).rows.find((entry) => entry.host === 'agy');
+  assert.deepEqual([row.status, row.differing], ['mismatch', ['skills/one/SKILL.md']]);
+
+  hosts(f, { claude: null, codex: null, agy: foreignAgy(f) });
+  r = f.run('verify-caches');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(JSON.parse(r.stdout).rows.find((entry) => entry.host === 'agy').status, 'none');
+});
+
 test('the Codex copy of the skill matches the canonical one', () => {
   const repo = path.resolve(skillDir, '../../..');
-  assert.equal(readFileSync(path.join(repo, '.codex/skills/release/SKILL.md'), 'utf8'), readFileSync(path.join(skillDir, 'SKILL.md'), 'utf8'));
+  for (const rel of ['SKILL.md', 'scripts/release.mjs', 'tests/release.test.mjs']) {
+    assert.equal(readFileSync(path.join(repo, '.codex/skills/release', rel), 'utf8'), readFileSync(path.join(skillDir, rel), 'utf8'));
+  }
 });

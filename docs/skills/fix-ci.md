@@ -47,7 +47,8 @@ checks should be seen through to green.
    sixty minutes; ten minutes only when there is no run to read. On
    Claude Code it is dispatched by name with no model, since its agent file
    pins the model; on Muse, by its approved scoped definition
-   (`workbench/ci-watcher`) with no model. Codex registers no agents, so the spawn uses the arguments
+   (`workbench/ci-watcher`) with no model; on Antigravity, by the registered
+   `ci-watcher` subagent with no model override. Codex registers no agents, so the spawn uses the arguments
    the agent file's Dispatch line names, and its message pastes that file's
    body ahead of the inputs.
    It invokes `scripts/watch-ci.mjs` from the loaded `fix-ci` skill, using
@@ -252,8 +253,8 @@ reported as is.
 
 **The plugin updated while my session was running and the runner path is
 gone.** The session passes the installed version's runner, taken from the
-host's plugin record (`claude plugin list --json` or `codex plugin list
---json`). A watcher handed a missing path resolves it the same way and names
+host's plugin record (`claude plugin list --json`, `codex plugin list
+--json` or `agy plugin list --json`). A watcher handed a missing path resolves it the same way and names
 the path it used. Neither searches the cache for another version.
 
 **The PR merged while the watcher was running.** It returns right then with

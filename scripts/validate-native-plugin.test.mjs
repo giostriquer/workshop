@@ -284,3 +284,22 @@ test('an oversized entrypoint fails the native package gate', (t) => {
   copy.write(rel, copy.read(rel).padEnd(20000, ' '));
   assertFails(copy.validate(), /skills\/why\/SKILL.md: 20000 bytes/);
 });
+
+test('Antigravity agent manifests stay aligned with canonical agents and valid tiers', async (t) => {
+  const agyAgent = 'plugins/workbench/.antigravity-plugin/agents/ci-watcher.md';
+  const agentsJson = 'plugins/workbench/agents.json';
+  for (const [label, edit, pattern] of [
+    ['missing agents.json fails', (c) => unlinkSync(c.file(agentsJson)), /missing JSON file: plugins\/workbench\/agents\.json/],
+    ['wrong agents.json path fails', (c) => c.write(agentsJson, '{"entries":[{"path":"other"}]}\n'), /Antigravity workbench agents\.json must declare a single entry/],
+    ['invalid model tier fails', (c) => c.write(agyAgent, c.read(agyAgent).replace('model: flash', 'model: claude-sonnet-5-5')), /Antigravity agent ci-watcher\.md model must be one of inherit, flash_lite, flash, pro/],
+    ['missing subagent: true fails', (c) => c.write(agyAgent, c.read(agyAgent).replace('subagent: true\n', '')), /Antigravity agent ci-watcher\.md must set subagent: true/],
+    ['drifted body fails', (c) => c.write(agyAgent, c.read(agyAgent) + '\nextra line\n'), /Antigravity agent ci-watcher\.md body drifted from canonical/],
+    ['unexpected toolkit agents.json fails', (c) => c.write('plugins/toolkit/agents.json', '{"entries":[]}\n'), /toolkit must not contain agents\.json/],
+  ]) {
+    await t.test(label, (t) => {
+      const copy = copyRepo(t);
+      edit(copy);
+      assertFails(copy.validate(), pattern);
+    });
+  }
+});

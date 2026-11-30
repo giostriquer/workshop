@@ -41,6 +41,18 @@
         "file": "globals/MUSE.md",
         "target": ".config/muse/AGENTS.md"
       }
+    },
+    {
+      "id": "antigravity",
+      "label": "Antigravity",
+      "detect": ".gemini/config",
+      "mode": "file",
+      "target": ".gemini/config/AGENTS.md",
+      "globalDoc": {
+        "file": "globals/ANTIGRAVITY.md",
+        "target": ".gemini/config/AGENTS.md"
+      },
+      "mcpConfigs": [".gemini/config/mcp_config.json"]
     }
   ],
   "rules": [

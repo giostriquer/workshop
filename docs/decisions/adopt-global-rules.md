@@ -2,6 +2,12 @@
 
 This is the rationale for the toolkit plugin's `adopt-global-rules` skill and its root `bin/` launcher; superseded choices are omitted, and git history keeps the originals.
 
+## Antigravity ships as a host target and transcript exclusion (2026-11-29)
+
+Antigravity joins Claude Code, Codex, and Muse as an `adopt-global-rules` host target (`detect: ".gemini/config"`, `mode: "file"`, `target: ".gemini/config/AGENTS.md"`, `globals/ANTIGRAVITY.md`, `mcpConfigs: [".gemini/config/mcp_config.json"]`). Standalone `~/.gemini/config/AGENTS.md` loads unconditionally across Antigravity CLI, IDE, and desktop sessions without YAML frontmatter, whereas discrete files under `~/.gemini/config/rules/` require frontmatter `trigger` keys, so file mode fits the single-source rules without a second frontmatter format. Unlike Muse, Antigravity does not fall back to `~/.claude/CLAUDE.md`, so adoption causes no takeover.
+
+The `session-transcripts` core rule and `workspace-cleanup` both add `~/.gemini/antigravity-cli/brain`, `~/.gemini/antigravity-cli/conversations`, and `~/.gemini/antigravity-cli/history.jsonl` so Antigravity session history carries the same protection as Claude Code, Codex, and Muse.
+
 ## Session transcripts ship as a core rule (2026-11-04)
 
 A storage cleanup permanently deleted hundreds of transcripts after listing session history as a reclaimable item. `workspace-cleanup` now excludes transcripts, but that covers one skill, so the same prohibition ships as the `session-transcripts` core rule and reaches every session on every host.

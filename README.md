@@ -42,7 +42,14 @@ restores the policy per machine (see
 
 For Cursor, the plugin ships in the Cursor plugin format (`.cursor-plugin/`). Import this repo as a **Team Marketplace** (Teams/Enterprise, admin): **Dashboard → Settings → Plugins → Team Marketplaces → Add Marketplace → Import from Repo**, point it at `giostriquer/workshop`, then install `workbench` (and optionally `toolkit`) from **Customize** in the sidebar.
 
-For Google Antigravity, each plugin folder carries a native `plugin.json` manifest, which is what makes it installable. Antigravity discovers plugins by scanning two locations, so copy or link `plugins/workbench` (and optionally `plugins/toolkit`) into either: your workspace's `.agents/plugins/` directory, for that workspace only, or `~/.gemini/config/plugins/`, for every workspace. There is no registry file: a plugin folder is found because it sits in a scanned directory.
+For Google Antigravity, each plugin folder carries a native `plugin.json` manifest, and `workbench` registers its six subagents through `agents.json` pointing at `.antigravity-plugin/agents/` (preserving the Claude model pins in `agents/` for Claude Code and Muse). Install directly with the `agy` CLI:
+
+```sh
+agy plugin install https://github.com/giostriquer/workshop/tree/main/plugins/workbench
+agy plugin install https://github.com/giostriquer/workshop/tree/main/plugins/toolkit   # optional
+```
+
+You can also install from a local clone (`agy plugin install ./plugins/workbench`) or copy/link a plugin into a workspace's `.agents/plugins/` directory for workspace-only discovery. Global installs live in `~/.gemini/config/plugins/`.
 
 For OpenCode there is no marketplace or manifest to register: opencode loads skills by scanning directories. Clone this repo and point your global config at the two skill folders:
 
@@ -78,7 +85,7 @@ packaging them for submission. Repository-source checks still use
 
 ### Global Rules Adoption - Optional
 
-To install the workshop's shipped global agent configuration (its per-host instruction documents, rules, and Claude output styles, for Claude Code, Codex, and Muse) on a machine, additively, without overwriting what
+To install the workshop's shipped global agent configuration (its per-host instruction documents, rules, and Claude output styles, for Claude Code, Codex, Muse, and Antigravity) on a machine, additively, without overwriting what
 is already there: run `/adopt-global-rules` after installing `toolkit`. On a machine
 with no plugin installed, the same installer runs standalone:
 

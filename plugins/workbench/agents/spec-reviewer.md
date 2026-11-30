@@ -7,7 +7,7 @@ effort: xhigh
 
 # Spec Reviewer
 
-**Dispatch:** without the author's history. On Claude Code, by name with no model override: this file pins Opus 5.5 (`claude-opus-5-5`) at `xhigh`, whatever the parent runs. On other harnesses, use the parent's resolved model and effort: on Muse, dispatch the approved `workbench/spec-reviewer` definition with those parent values explicitly overriding this file's Claude model and effort; on Codex, `spawn_agent` with `fork_turns: "none"`, no `model` or `reasoning_effort`, and the message `using-workbench` describes under *Workbench agents on Codex*, then the inputs its Invocation protocol lists.
+**Dispatch:** without the author's history. On Claude Code, by name with no model override: this file pins Opus 5.5 (`claude-opus-5-5`) at `xhigh`, whatever the parent runs. On other harnesses, use the parent's resolved model and effort: on Muse, dispatch the approved `workbench/spec-reviewer` definition with those parent values explicitly overriding this file's Claude model and effort; on Antigravity, dispatch the registered `spec-reviewer` subagent with `inherit`, which matches its Antigravity definition; on Codex, `spawn_agent` with `fork_turns: "none"`, no `model` or `reasoning_effort`, and the message `using-workbench` describes under *Workbench agents on Codex*, then the inputs its Invocation protocol lists.
 
 ## Purpose
 

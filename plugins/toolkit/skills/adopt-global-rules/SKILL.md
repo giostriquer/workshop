@@ -38,17 +38,23 @@ document instead.
 Where each lands:
 
 ```
-claude   globals/CLAUDE.md → ~/.claude/CLAUDE.md    rules → ~/.claude/rules/<id>.md
-                                                    styles → ~/.claude/output-styles/<id>.md
-codex    globals/AGENTS.md → ~/.codex/AGENTS.md     rules → ~/.codex/AGENTS.md
-muse     globals/MUSE.md   → ~/.config/muse/AGENTS.md
-                                                    rules → ~/.config/muse/AGENTS.md
+claude       globals/CLAUDE.md      → ~/.claude/CLAUDE.md    rules → ~/.claude/rules/<id>.md
+                                                             styles → ~/.claude/output-styles/<id>.md
+codex        globals/AGENTS.md      → ~/.codex/AGENTS.md     rules → ~/.codex/AGENTS.md
+muse         globals/MUSE.md        → ~/.config/muse/AGENTS.md
+                                                             rules → ~/.config/muse/AGENTS.md
+antigravity  globals/ANTIGRAVITY.md → ~/.gemini/config/AGENTS.md
+                                                             rules → ~/.gemini/config/AGENTS.md
 ```
 
 Codex has no rules directory and no output styles, so everything it gets lands
 in `AGENTS.md` as separate blocks. Muse is the same shape: no rules directory
 and no output-style surface, so its document and rules land as blocks in its
-user `AGENTS.md`. That target assumes the default XDG config home
+user `AGENTS.md`. Antigravity supports a global `rules/` directory, but its
+discrete rule files require YAML frontmatter with a `trigger` field, whereas
+standalone `~/.gemini/config/AGENTS.md` is always active without frontmatter;
+its global document and shared rules therefore land as blocks in
+`~/.gemini/config/AGENTS.md`. That Muse target assumes the default XDG config home
 (`~/.config`); a machine that sets `XDG_CONFIG_HOME` elsewhere keeps its Muse
 configuration there instead, and the muse host will not find it. Muse reads
 `~/.claude/CLAUDE.md` only while `~/.config/muse/AGENTS.md` does not exist; once

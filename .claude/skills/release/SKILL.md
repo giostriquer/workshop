@@ -1,12 +1,12 @@
 ---
 name: release
-description: Use when the user asks to release in the Workshop repo, because workbench or toolkit changes are waiting to ship or this machine's global Claude Code and Codex plugin caches lag the pushed plugins. Not on the agent's own initiative.
+description: Use when the user asks to release in the Workshop repo, because workbench or toolkit changes are waiting to ship or this machine's global Claude Code, Codex, Muse and Antigravity plugin caches lag the pushed plugins. Not on the agent's own initiative.
 ---
 
 # Release
 
 Ship every plugin with unreleased changes, then bring this machine's global
-Claude Code, Codex and Muse installs up to the pushed release. The user's
+Claude Code, Codex, Muse and Antigravity installs up to the pushed release. The user's
 request to release authorizes what it lists: version bumps, release notes, one
 commit and push to `main`, updating the Workshop plugins this machine already
 has, and approving in Muse the agent definitions of a refreshed plugin whose
@@ -14,10 +14,11 @@ copy is the released one. It authorizes nothing else, such as installing or
 removing a plugin, approving any other definition, or changing a skill's
 invocation policy in Muse.
 
-Claude Code and Codex install Workshop from GitHub `main`. Claude Code keeps
-one cache folder per version; Codex keeps one folder per plugin, and `refresh`
-replaces it. Muse installs from whatever source its `workshop` marketplace was
-added with, which can be a local checkout, and keeps one folder per package.
+Claude Code, Codex and Antigravity install Workshop from GitHub `main`. Claude
+Code keeps one cache folder per version; Codex and Antigravity each keep one
+folder per plugin, and `refresh` replaces it. Muse installs from whatever source
+its `workshop` marketplace was added with, which can be a local checkout, and
+keeps one folder per package.
 `verify-caches` compares every host's copy with `origin/main`, so a Muse copy
 taken from a checkout holding unpushed or unshipped changes shows as a
 mismatch. A change pushed without a new version never reaches an installed copy:
@@ -110,9 +111,10 @@ is about to replace. The count is an estimate, since it includes Codex's
 helper processes and one process can host several threads: keep it for the
 report as one.
 
-Run `refresh`. For each host with its CLI on `PATH` (Claude Code, Codex and
-Muse), it updates the `workshop` marketplace, then each user-scope Workshop
-plugin that `origin/main` releases.
+Run `refresh`. For each host with its CLI on `PATH` (Claude Code, Codex, Muse
+and Antigravity), it updates the `workshop` marketplace where the host has one,
+then each user-scope Workshop plugin that `origin/main` releases (reinstalling
+from the GitHub `main` subpath on Antigravity).
 A project- or local-scope install is skipped, because it updates from its own
 project; report it.
 
@@ -165,10 +167,10 @@ reads as not on `PATH`.
   `review` and `policy` lists, with the command the user runs for each.
 - Gaps: missing decision notes or usage pages, changes kept out, anything not verified.
 - Running Claude Code sessions keep the version they loaded: restart to use the
-  update. Live Codex sessions lost that version's files: say whether Codex was
-  running, with step 5's count as an estimate, and that each of its sessions
-  needs a new session before it next reads a skill, reference or bundled
-  script.
+  update. Live Codex and Antigravity sessions read from the single plugin folder
+  `refresh` replaces: say whether Codex was running, with step 5's count as an
+  estimate, and that running Codex or Antigravity sessions need a new session
+  before they next read a skill, reference or bundled script.
 
 ## Maintenance
 

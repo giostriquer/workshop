@@ -138,7 +138,9 @@ parent passes no model and pastes nothing
 Code way: it registers each agent as a scoped definition (`workbench/<name>`)
 once you approve it with `muse plugins approve workbench`, and the parent
 dispatches that id with the model and effort its Dispatch line requires, and
-nothing pasted.
+nothing pasted. Antigravity registers all six through `agents.json` from
+`.antigravity-plugin/agents/` with Antigravity model tiers, and the parent
+dispatches each registered subagent by name with nothing pasted.
 
 ## Behavior and contract review
 
