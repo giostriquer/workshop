@@ -37,7 +37,7 @@ you want them, and skip to keep sessions lean.
 | The adversarial pass before PR-or-merge | [code quality](code-quality-review.md), [test quality](test-quality-review.md) for changed logic/tests, and [contract review](contract-review.md) for changed behavior, consumer contracts or wiring |
 | Checking whether existing tests protect the behavior they claim to | [test-quality-review](test-quality-review.md) |
 | An additional opinion on the original goal and finished scope at completion | [scope-review](scope-review.md), one Muse-only attempt; invocation problems skip without fallback or holding delivery |
-| Picking a model | [model-reference](model-reference.md) |
+| Picking a model, or invoking another harness CLI programmatically | [model-reference](model-reference.md) |
 | Turning a branch into a PR and seeing it green | [file-pr](file-pr.md) |
 | CI is red | [fix-ci](fix-ci.md) |
 | Review feedback arrived | [receiving-code-review](receiving-code-review.md) |

@@ -2,6 +2,43 @@
 
 Rationale for the workbench `model-reference` skill, including fleet calibration and harness routing. The skill owns the table; agent contracts own dispatch arguments.
 
+## Gemini 4 Neon, fleet grades, and programmatic cross-harness CLI reference (2026-12-02)
+
+`gemini-4-neon` joins the fleet table alongside operator-supplied illustrative
+scores for `gpt-6.2-astra`, `gpt-6.2-sol`, and `gemini-4-neon` (no recorded task
+set or method; still uncalibrated), and Neon is excluded from CI watching
+alongside Astra, Fable, and Haiku in both `model-reference` and
+`using-workbench`.
+
+The skill also adds a harness-agnostic *Invoking another harness
+programmatically* section covering `agy`, `muse`, `codex`, and `claude` (with
+matching discovery triggers in frontmatter). To keep the `SKILL.md` entrypoint
+lean for model-only lookups and avoid triplicating flag tuples, `SKILL.md`
+carries the authorization gate, shared process discipline, a non-shadowing
+overview table, and a conditional pointer to `references/harness-cli.md`, which
+holds the per-CLI recipes, gotchas, and output verification checks. The "Route
+inside the harness you are running in" hard invariant stays intact: agents never
+cross harnesses on their own as a routing move, and the CLI recipes apply only
+when the operator explicitly asks or an authorized skill (such as `scope-review`)
+directs it.
+
+The recipes reflect each CLI's verified headless behavior:
+
+- **`agy` always passes `--dangerously-skip-permissions`.** Headless `agy -p`
+  has no interactive approver and otherwise silently soft-denies unapproved
+  tools while exiting `0`. Model selection documents both effort-suffixed slugs
+  (`gemini-4-neon-xhigh`) and base slug plus `--effort` (`gemini-4-neon --effort
+  xhigh`), noting that a conflicting pair errors out.
+- **`muse`, `codex`, and `claude` show both scoped/read-only and autonomous
+  headless modes** so callers match permissions to the task instead of
+  defaulting to unrestricted execution everywhere. `muse` states accurately that
+  `:read-only` does not confine reads/searches to `--workspace` or strip
+  configured MCP tools and that `--no-foreign-personal-context` skips only the
+  `~/.claude/CLAUDE.md` fallback; `codex` documents `--approve-for-me` as a
+  standalone preset mutually exclusive with `-s` (`--sandbox`), verified against
+  the local `codex` binary; `scope-review` remains the canonical authority for
+  Muse scope reviews.
+
 ## Sol and Astra 6.2 (2026-11-17)
 
 The operator selected `gpt-6.2-sol` for the four Workbench agents that pin

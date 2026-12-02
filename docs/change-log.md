@@ -8,6 +8,11 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.70.1: 2026-12-02
+
+- **Add Gemini 4 Neon and updated illustrative fleet grades to `model-reference`.** `model-reference` adds `gemini-4-neon` alongside updated operator-supplied illustrative grades for `gpt-6.2-astra`, `gpt-6.2-sol`, and `gemini-4-neon`, and both `model-reference` and `using-workbench` exclude Neon from CI watching alongside Astra, Fable, and Haiku. ([decision](decisions/model-reference.md#gemini-4-neon-fleet-grades-and-programmatic-cross-harness-cli-reference-2026-12-02))
+- **Add harness-agnostic programmatic CLI invocation recipes to `model-reference`.** `model-reference` adds a cross-harness invocation section and linked `references/harness-cli.md` covering `agy` (always with `--dangerously-skip-permissions`), `muse`, `codex`, and `claude` across scoped/read-only and autonomous headless modes while keeping the stay-in-your-harness invariant intact. ([decision](decisions/model-reference.md#gemini-4-neon-fleet-grades-and-programmatic-cross-harness-cli-reference-2026-12-02))
+
 ## workbench 0.70.0: 2026-11-30
 
 - **Ship native Antigravity subagents alongside canonical agent definitions.** `workbench` adds `agents.json` and six Antigravity mirrors under `.antigravity-plugin/agents/` using valid Antigravity model tiers (`flash`, `pro`, `inherit`) and bodies kept byte-identical to `agents/*.md`, so `agy plugin install` loads all 25 skills and all six agents cleanly. `using-workbench`, `fix-ci`, and each canonical agent's Dispatch line now name Antigravity native dispatch directly. ([decision](decisions/plugin-surfaces.md#antigravity-a-root-manifest-cli-install-and-native-agent-mirrors-2026-11-29))
@@ -77,7 +82,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 ## workbench 0.64.1: 2026-11-09
 
 - **Ask the open question and the choice questions in one plain-text message.** While the user has not yet said what they want a thing for, `brainstorming` asks that open question together with any questions whose choices it can name, in plain text, and waits for the reply. A structured prompt returns once its own questions are answered, which left the open question unanswered; it is used once the purpose is known. ([decision](decisions/skill-wording-hardening.md#brainstorming-takes-three-question-techniques-from-upstream-v702-2026-11-09))
-
-## toolkit 0.23.1: 2026-11-09
-
-- **Tighten `recall`'s host reference.** It checks for the `zstd` binary before searching compressed Codex history, since `rg -z` finds nothing and reports nothing without it. A session started outside the workspace counts only when its directory contains the workspace, so another project's sessions stay out unless the user names that project. The Muse entry names the record that holds the working directory and says not to open the session index database. ([decision](decisions/recall.md#checked-2026-11-09))

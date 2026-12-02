@@ -1,21 +1,23 @@
 ---
 name: model-reference
-description: Use when a model choice needs grounding and is not already settled, or when the fleet changes. Not a step before every dispatch.
+description: Use when a model choice needs grounding and is not already settled, when the fleet changes, or when invoking another agent harness CLI programmatically (agy, muse, codex, claude). Not a step before every dispatch.
 ---
 
 # Model Reference
 
-The model reference table: consult it when picking a model, update it when the
-fleet changes. The canonical copy lives here and nowhere else; the operator's
-always-injected rules file carries only the hard invariants and points here.
+The model reference table and cross-harness CLI lookup: consult it when picking
+a model, when the fleet changes, or when an operator or authorized skill asks
+you to invoke another harness CLI programmatically. The canonical copy lives
+here and nowhere else; the operator's always-injected rules file carries only
+the hard invariants and points here.
 
-This is a lookup, not a step before every dispatch, and it never dispatches
-anything.
+This is a lookup, not a step before every dispatch, and it never authorizes or
+dispatches a cross-harness run on its own.
 
 ## The table
 
-**Illustrative operator scores.** The 2026-11-05 grades have no recorded
-task set or method. Sol 6.2 and Astra 6.2 have no recorded grades (`n/a`).
+**Illustrative operator scores.** The 2026-12-02 grades have no recorded
+task set or method.
 A score-based routing decision needs a calibration for the model and effort
 in use (see Calibrating a row). Until then, use available host capabilities
 and the session's current model under standing routing instructions.
@@ -34,8 +36,8 @@ Scores are 1–10, higher is better.
 
 | model | cost | intelligence | taste | code | speed |
 |---|---|---|---|---|---|
-| gpt-6.2-astra | n/a | n/a | n/a | n/a | n/a |
-| gpt-6.2-sol | n/a | n/a | n/a | n/a | n/a |
+| gpt-6.2-astra | 4 | 8.5 | 8.5 | 8.5 | 8 |
+| gpt-6.2-sol | 8 | 8 | 8 | 8 | 9 |
 | gpt-6-luna | 10 | 3 | 3 | 3 | 9 |
 | fable-5.2 | 2 | 10 | 9.5 | 10 | 5 |
 | opus-5.5 | 7 | 9 | 9.5 | 9.5 | 6 |
@@ -43,6 +45,7 @@ Scores are 1–10, higher is better.
 | haiku-5.5 | 9 | 3.5 | 3.5 | 3.5 | 8 |
 | grok-4.7 | 5 | 7 | 7 | 7 | 7 |
 | muse-wonder-full-1.0 | 6 | 7.5 | 7.5 | 7.5 | 7 |
+| gemini-4-neon | 6 | 8 | 8 | 8 | 7 |
 
 **One row per model, graded at the effort that model is actually run at.**
 `n/a` there means none is recorded.
@@ -88,7 +91,9 @@ operator's fleet ships a policy its adopters never chose.
   reachable from this session, and starting another provider's CLI or harness to
   reach one is not a routing move: it leaves the user's session, permissions, and
   budget behind. When the fitting row is not reachable, take the best reachable one
-  and name the row you could not reach. Crossing harnesses is the operator's move.
+  and name the row you could not reach. Crossing harnesses is the operator's move;
+  use *Invoking another harness programmatically* below only when the user asks or
+  an authorized skill (such as `scope-review`) directs it.
 - Repo-local model policies override this table where they conflict.
 
 ## Reading a currently calibrated table
@@ -117,7 +122,7 @@ Every CI watch uses a separate **Sonnet 5.5 (`claude-sonnet-5-5`) agent at
 effort on Codex**, spawned
 without the parent's history. On Muse, dispatch the approved
 `workbench/ci-watcher` definition by its scoped id with no model override;
-Muse resolves the definition's model pin on its own fleet. Never use Astra, Fable, or Haiku to watch CI.
+Muse resolves the definition's model pin on its own fleet. Never use Astra, Neon, Fable, or Haiku to watch CI.
 Select the model and effort explicitly; do not inherit a more capable parent.
 Parents already using Sonnet/Sol still delegate to a separate designated agent.
 Missing dispatch is a reported monitoring gap, not permission for parent
@@ -151,3 +156,31 @@ required route leaves the review blocked; it does not select a fallback model.
 parent's model and effort; Muse overrides the shared definition's Claude
 settings with the parent's values. Each agent's Dispatch line is the source
 for exact arguments.
+
+## Invoking another harness programmatically
+
+Use this section **only** when the user explicitly asks to invoke another
+harness CLI or an authorized skill directs it. Never use these commands as a
+self-initiated routing move (see *Hard invariants* above). For a Muse scope
+review, follow `scope-review` instead: it adds host-native handlers, schema
+checks, and read-breach verification.
+
+These conventions apply independently of which harness is calling them
+(Antigravity, Muse, Codex, Claude Code, or a shell script). Run the target CLI
+through your host's native shell tool, trust its existing login and billing (do
+not inspect credentials or alter account settings), enforce a wall-clock
+deadline, keep one process handle until completion or cancellation, and verify
+the exit code plus structured output rather than assuming printed text
+succeeded.
+
+| Harness | Non-interactive entrypoint | Model discovery | Permission posture rule |
+|---|---|---|---|
+| `agy` | `agy -p "<prompt>"` | `agy models` | **Always** pass `--dangerously-skip-permissions` (optional `--sandbox`); without it, headless `agy -p` silently soft-denies unapproved tools while exiting `0` |
+| `muse` | `MUSE_NO_AUTO_UPDATE=1 MUSE_LOGIN=0 muse exec` | `muse exec --list-models` | Approval and sandbox are on by default; pass `--disable-request-user-input` and choose scoped read-only, sandboxed edits, or `--yolo` |
+| `codex` | `codex exec` | Fleet table / host config | Choose `-s read-only\|workspace-write`, standalone `--approve-for-me` (never paired with `-s`), or `--dangerously-bypass-approvals-and-sandbox` |
+| `claude` | `claude -p "<prompt>"` | Fleet table / aliases | Choose scoped `--restricted` / `--permission-mode` with `--permission-prompts none`, or `--dangerously-skip-permissions` (avoid `--bare` under subscription auth) |
+
+When constructing or verifying a programmatic `agy`, `muse`, `codex`, or
+`claude` command, read [Harness CLI reference](references/harness-cli.md) for
+exact flags, permission postures, verified gotchas, output checks, and runnable
+recipes.

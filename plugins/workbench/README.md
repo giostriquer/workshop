@@ -104,7 +104,7 @@ registered reviewer agent; code, test and contract review retain their gates.
 | [`epic-implementation`](skills/epic-implementation/SKILL.md) | uses the shared [lane report template](skills/epic-orchestration/references/lane-report.md) across amendments, recovery and delivery; only for lanes dispatched through epic-orchestration |
 | [`epic-auditor`](skills/epic-auditor/SKILL.md) | uses the shared [audit report template](skills/epic-orchestration/references/audit-report.md) across audit follow-ups, amendments and recovery; only for auditor lanes dispatched through epic-orchestration |
 | [`workspace-cleanup`](skills/workspace-cleanup/SKILL.md) | on request, reclaims project or machine development storage: worktrees, build caches, Docker, smolvm, `.workbench` and `.tmp`; a bare invocation discovers machine storage, preserves active work and measures approved removals |
-| [`model-reference`](skills/model-reference/SKILL.md) | reference table for the model fleet across cost, intelligence, taste, code, and speed, plus the hard routing invariants; a lookup, not a dispatch step |
+| [`model-reference`](skills/model-reference/SKILL.md) | reference table for the model fleet across cost, intelligence, taste, code, and speed, the hard routing invariants, and programmatic CLI invocation for `agy`, `muse`, `codex`, and `claude`; a lookup, not a dispatch step |
 
 ## Workbench: the process layer
 

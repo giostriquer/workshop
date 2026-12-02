@@ -49,7 +49,7 @@ dispatched to execute a specific task, which skips it.
 | Domain terms need to be settled or changed | `domain-modeling` |
 | About to claim done, fixed, or passing | `verification-before-completion` |
 | Implementation complete, before PR-or-merge | `trim-comments`, then the applicable code, test, and behavior/contract reviews |
-| Picking a model | `model-reference` |
+| Picking a model, or invoking another harness CLI programmatically | `model-reference` |
 | Requested project or machine disk cleanup | `workspace-cleanup` |
 
 ## The map
