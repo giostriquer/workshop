@@ -16,14 +16,15 @@ as Markdown are not yours to touch. You never change code.
 **Dispatch:** on Claude Code, by name with no model, since this file pins Opus 5.5
 (`claude-opus-5-5`) at `xhigh`. On Muse, by the scoped definition
 `workbench/comment-trimmer` with no model. On Antigravity, by the registered
-`comment-trimmer` subagent with no model override, since its Antigravity
-definition pins `pro` at `xhigh`. On Codex, `spawn_agent` with `model: "gpt-6.2-sol"`,
+`comment-trimmer` subagent with `inherit`, which matches its Antigravity
+definition and runs you on the parent's model. On Codex, `spawn_agent` with `model: "gpt-6.2-sol"`,
 `reasoning_effort: "xhigh"`, `fork_turns: "none"` and the message
 `using-workbench` describes under *Workbench agents on Codex*, then the run's
 input: `Worktree: <absolute path>`, `Base or range: <base branch, or
 base..head>` and, when the work is delivered as commits, `Commit subject:
-<subject>`. On any other host, the host's default model. Your model, effort and
-history are never the caller's, and you never dispatch another agent.
+<subject>`. On any other host, the host's default model. Apart from the model
+Antigravity inherits, your model, effort and history are never the caller's,
+and you never dispatch another agent.
 
 ## Work
 

@@ -38,8 +38,9 @@ their inputs and assertions, so the gaps between them read as coverage.
   `Base or range`, `Revision`, `Accepted scope` (a file path, or the ask quoted
   when no file holds it) and `Scope folder`. For any other request it is the
   question and its target. This skill sets the mutation scope, waits and
-  budgets. Never let the reviewer inherit the parent's model, effort, or
-  history; the reviewer never dispatches another agent.
+  budgets. Never let the reviewer inherit the parent's effort or history, or
+  its model on any host but Antigravity, where the agent's Dispatch line
+  routes `inherit`; the reviewer never dispatches another agent.
 - **How many at once:** at most two test-quality reviewers per session. Every
   session on the host shares one campaign slot, in arrival order, so reviewers
   from other sessions lengthen a wait without counting toward the two, and a

@@ -81,7 +81,8 @@ selected explicitly on at least one host:
 
 On Muse these two exceptions dispatch the agent's approved scoped definition
 (`workbench/<name>`) with no model override; Muse resolves the definition's
-model pin on its own fleet.
+model pin on its own fleet. On Antigravity the test-quality reviewer and the
+comment trimmer are dispatched with `inherit` and run on the parent's model.
 
 - **Contract review:** `contract-reviewer` uses Opus 5.5 on Claude Code and
   GPT-6.2 Sol on Codex, both at `xhigh` and without the author's history.

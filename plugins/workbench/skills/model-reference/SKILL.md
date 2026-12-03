@@ -137,7 +137,10 @@ parent's history, and the host's default model on any other host. On Muse,
 dispatch the approved `workbench/test-quality-reviewer` or
 `workbench/comment-trimmer` definition by its scoped id with no model
 override; Muse likewise resolves the definition's model pin on its own fleet.
-Select the model and effort explicitly; do not inherit the parent's. See
+On Antigravity, dispatch the registered `test-quality-reviewer` or
+`comment-trimmer` subagent with `inherit`: there alone these two run on the
+parent's model. Elsewhere, select the model and effort explicitly; do not
+inherit the parent's. See
 `test-quality-review` and `trim-comments` for when each runs.
 
 ## Contract-review exception
