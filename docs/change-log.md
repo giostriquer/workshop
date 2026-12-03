@@ -8,6 +8,10 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.70.3: 2026-12-03
+
+- **Correct the Antigravity notes in the `workbench` README.** The README said Antigravity does not load the review agents. It now says the six agents register as subagents through `agents.json` from `.antigravity-plugin/agents/`, as they have since 0.70.0, and names `agy plugin install`.
+
 ## workbench 0.70.2: 2026-12-03
 
 - **Run the comment trimmer and the test-quality reviewer on the parent's model on Antigravity.** The Antigravity definitions of `comment-trimmer` and `test-quality-reviewer` pin `inherit` instead of `pro`. On an account without the model behind `pro`, every dispatch of either agent failed at start with a 404, whatever model the dispatch passed. Both agents' Dispatch lines, `model-reference` and `test-quality-review` now name the `inherit` route. ([decision](decisions/plugin-surfaces.md#comment-trim-and-test-quality-agents-inherit-on-antigravity-2026-12-03))
@@ -76,9 +80,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 ## workbench 0.65.1: 2026-11-10
 
 - **Pin test-quality review and the comment trim to Opus 5.5 on Claude Code.** `test-quality-reviewer` and `comment-trimmer` name `claude-opus-5-5` in place of the `opus` alias, so all five Opus agents carry the same exact model and a new Opus release reaches none of them until the pin is edited. Effort stays `xhigh`, dispatch is still by name with no model override, and the Codex `gpt-6.1-sol` pin is unchanged. ([decision](decisions/model-reference.md#test-quality-review-and-comment-trim-pin-opus-55-2026-11-10))
-
-## workbench 0.65.0: 2026-11-10
-
-- **Hold every lane PR until the owner has accepted the work.** `epic-orchestration` fixes the delivery order: the lane's completion round ends in a `ready-for-validation` handback with its branch unpushed and no PR, the owner validates that head, and a separate delivery authorization names the accepted revision. A brief, amendment or correction never carries that authorization, and a corrected head is validated before it is authorized. ([decision](decisions/epic-orchestration.md#a-lane-publishes-nothing-before-owner-acceptance-2026-11-10))
-- **Check only what was added after acceptance.** At green CI the owner reads each commit added since the accepted revision that is not a clean integration merge and confirms terminal CI, without a second full validation. A PR already open at a head the owner never accepted is validated at once, with a hold line asking the operator not to merge. ([decision](decisions/epic-orchestration.md#a-lane-publishes-nothing-before-owner-acceptance-2026-11-10))
-- **Keep the hold on the lane side too.** `epic-implementation` pushes or opens a PR only under a delivery authorization, and answers a dispatch step that orders either before one has arrived with the unpublished handback. The report's `CHECKS` field gains a `delivery` slot: `unpublished (awaiting authorization)`, or the PR, CI and merge state with each commit added since acceptance and its kind. ([decision](decisions/epic-implementation.md#publication-waits-for-acceptance-2026-11-10))

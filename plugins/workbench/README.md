@@ -49,7 +49,7 @@ for skills marked user-invoked only below.
 Plugins → Team Marketplaces → Add Marketplace → Import from Repo**
 (`giostriquer/workshop`), then install `workbench` from **Customize**.
 
-**Google Antigravity:** Copy or link this folder into your workspace's `.agents/plugins/workbench/` (that workspace only) or into `~/.gemini/config/plugins/workbench/` (every workspace). Antigravity scans both; there is no registry file to edit. The skills are discovered and loaded on demand; the review agents are not: Antigravity's plugin format covers skills, rules, MCP servers, and hooks.
+**Google Antigravity:** Copy or link this folder into your workspace's `.agents/plugins/workbench/` (that workspace only) or into `~/.gemini/config/plugins/workbench/` (every workspace). Antigravity scans both; there is no registry file to edit. The skills are discovered and loaded on demand, and the six agents register as subagents through `agents.json` from `.antigravity-plugin/agents/`. `agy plugin install` with this folder's path or its GitHub URL does the every-workspace install for you.
 
 **OpenCode:** No marketplace file exists on this surface; opencode loads skills by scanning directories. Point your global config's `"skills": { "paths": [...] }` at this folder's `skills/` directory in a clone of the repo, or copy individual skill folders into `~/.config/opencode/skill/`. The agents are not carried on this surface.
 
@@ -61,7 +61,7 @@ On Claude Code, agents resolve as `workbench:<agent>`; on Muse, approved
 definitions use `workbench/<agent>`. Skills are invoked by name.
 Codex exposes the skills but registers no plugin agents, so a Codex
 parent reads an agent file from the installed plugin and pastes its body into
-the spawn message (`using-workbench`, *Workbench agents on Codex*). Antigravity discovers and progressively loads the skills from `skills/`. OpenCode loads the same skills from its `skills.paths` scan roots.
+the spawn message (`using-workbench`, *Workbench agents on Codex*). Antigravity registers the six agents as subagents, dispatched by name, and discovers and progressively loads the skills from `skills/`. OpenCode loads the same skills from its `skills.paths` scan roots.
 
 ## Agents: read-only reviewers and the comment-trimmer
 
