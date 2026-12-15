@@ -2,6 +2,17 @@
 
 Rationale for the workbench `model-reference` skill, including fleet calibration and harness routing. The skill owns the table; agent contracts own dispatch arguments.
 
+## Astra 6.3 (2026-12-15)
+
+The fleet table and Codex example use `gpt-6.3-astra`. The operator kept cost
+at 4 and set every other grade half a point above Fable 5.2. Intelligence and
+code therefore exceed 10. These are illustrative grades. The four Codex
+dispatches that pin Sol 6.2 at `xhigh` keep that route.
+
+The example for judgment-heavy work now refers to the current fleet instead
+of a retired Fable row. The table contains five scores. Effort belongs with
+the calibration and the applicable dispatch instructions.
+
 ## Gemini 4 Neon, fleet grades, and programmatic cross-harness CLI reference (2026-12-02)
 
 `gemini-4-neon` joins the fleet table alongside operator-supplied illustrative

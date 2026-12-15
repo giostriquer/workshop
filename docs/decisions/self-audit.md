@@ -50,3 +50,8 @@ justify more instructions. Propose the smallest supported ownership, interface,
 check, or wording change. The retrospective remains report-only. Cross-session
 statistics belong to the repo-local transcript-mining tool; repository prevention
 can use `correct` under its own request and authority.
+
+## Require a changed action (2026-12-15)
+
+Restating a rule that already covers the case adds reading cost without
+preventing a repeat. Trace what prevented that rule from being applied.

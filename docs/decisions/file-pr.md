@@ -376,3 +376,10 @@ conditions. Shared authority, preservation and completion gates remain inline.
 The [repo tooling decision](repo-tooling.md#bounded-skill-entrypoints-2026-10-30)
 records the observed truncation and validation boundary. No delivery or review
 requirement is relaxed by this layout change.
+
+## Choose PR state before publishing (2026-12-15)
+
+A draft can postpone review even after the delivery gate has passed. Ordinary
+filing opens ready. An explicit draft instruction applies to its target only.
+Keep an existing PR’s state unless authorized to change it, then read back
+the state and head together. This preserves operator choices across updates.

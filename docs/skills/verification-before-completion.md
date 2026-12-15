@@ -5,8 +5,8 @@
 ## What it does
 
 This skill requires evidence before any claim that work is complete, fixed, or
-passing: "NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE." Identify
-the check that backs the claim. Run it, or reuse a result that is still valid.
+passing. Identify the check that backs the claim. Run it or reuse a result
+that is still valid.
 Read the full output, and claim only what the output supports. If the check
 fails, report the actual status with evidence. Any repair that is in scope and
 already authorized continues after that.
@@ -66,6 +66,10 @@ evidence limits the claim; it does not require a benchmark campaign or Toolkit.
 To prove a regression test, use a disposable checkout. Remove only the fix,
 inspect the diff against pristine source to confirm the change landed, watch
 the intended assertion fail, then restore the fix and watch it pass.
+
+An implementation lane records the actual consumer, revision, observation
+and gaps in its existing `CHECKS` field. A working earlier build leaves the
+new revision unchecked.
 
 ## Common questions
 

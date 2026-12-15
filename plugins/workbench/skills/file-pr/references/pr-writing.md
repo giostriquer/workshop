@@ -225,12 +225,12 @@ repository's rules give another limit or sample size, pass `--percent`,
 **Place the section last in the body, above any footer, attribution or
 bot-managed block.** Reuse, in place, a section the template already has for CI
 or check timing. At each update, read the PR's current body first (`gh pr view
-<number> --json headRefOid,body`), because bots and people edit it. Check that
+<number> --json headRefOid,isDraft,body`), because bots and people edit it. Check that
 the report belongs to that head, replace the timing content and send the body
 with `gh pr edit <number> --body-file <file>`. Publish the generated comparison
 as soon as it is available, including any unresolved slowdown markers. Read back
-the head and body from GitHub and confirm the comparison appears once for that
-head. If the head moved, refresh the section for the new head. Use the same
+the head, draft state and body. Confirm the comparison appears once for that
+head and preserve concurrent edits, including any state transition. If the head moved, refresh the section for the new head. Use the same
 read, edit and readback when adding findings. Preserve the generated rows and
 any template timing heading.
 

@@ -72,7 +72,9 @@ whole contract. Check:
 
 - **Split ownership:** independently writable copies of the same state let
   rules diverge. Give the invariant one authoritative owner; replicas and
-  caches need an explicit synchronization contract.
+  caches need an explicit synchronization contract. Before adding a lock,
+  identify each writer and separate independent state. For retried writes,
+  show what prevents duplicate effects after a lost acknowledgment.
 - **Equivalent competing paths:** callers keep copying both. Converge on one
   supported path while preserving required compatibility and distinct adapters.
 - **Reachable internals:** a private convention does not stop an import. Use

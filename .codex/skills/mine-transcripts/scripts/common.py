@@ -65,6 +65,20 @@ STRONG_FLAGS = {
 WEAK_FLAGS = {"dont": r"\b(don'?t|do not|never)\b", "again": r"\b(again|still|de novo)\b"}
 FLAG_RES = {k: re.compile(v, re.I | re.M) for k, v in {**STRONG_FLAGS, **WEAK_FLAGS}.items()}
 PASTE_LEN = 2500
+RELAY_HEADER = re.compile(
+    r"(?:The orchestrator(?: of [^\r\n]+)? sends lane [^\r\n]+ this handoff:"
+    r"|Lane [^\r\n]+ reports back:|so \S+ from [^\r\n]+ \([^\r\n]+\))"
+    r"\r?\n(?:To answer, run: so post [^\r\n]+\r?\n)?\r?\n"
+)
+
+
+def prompt_source(text, typed):
+    """Classify framing only. Even a complete relay can be pasted by a human."""
+    if RELAY_HEADER.match(text.strip()):
+        return "relay"
+    if not typed or len(text) > PASTE_LEN or re.search(r"(?m)^[ \t]*(?:>|```|~~~|## .+ REPORT\b)", text):
+        return "uncertain"
+    return "likely-operator"
 
 
 def _find_repo_root():
@@ -226,6 +240,7 @@ class Thread:
         self.versions = []         # (ts, plugin, version, 'skills'|'agents', name)
         self.agent_hints = set()   # local agent definitions read (Codex)
         self.skills = []           # (ts, qualified, how); how: model | user | read
+        self.prompt_counts = Counter()  # (source, flagged), without retaining text
         self.prompts = []          # (ts, strong_flags, weak_flags, length, text-or-None)
         self.interrupts = []
         self.rejections = []
@@ -279,13 +294,15 @@ class Thread:
         if m:
             self.agent_hints.add(m.group(1))
 
-    def note_prompt(self, ts, text, keep_text):
+    def note_prompt(self, ts, text, keep_text, *, typed):
+        source = prompt_source(text, typed)
         head = text[:600]
         if len(text) > PASTE_LEN:
             strong, weak = (), ()
         else:
             strong = tuple(k for k in STRONG_FLAGS if FLAG_RES[k].search(head))
             weak = tuple(k for k in WEAK_FLAGS if FLAG_RES[k].search(head))
+        self.prompt_counts[source, bool(strong)] += 1
         self.prompts.append((ts, strong, weak, len(text), head if keep_text else None))
 
     def active(self):

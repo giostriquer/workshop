@@ -284,3 +284,9 @@ three helper paths and reused those helpers for related follow-ups. It kept
 source facts separate from the parent's preferred answer and left open product
 decisions with the user. This was a bounded dispatch-shape probe, not a measured
 quality comparison of the resulting designs.
+
+## One interview per request (2026-12-15)
+
+An explicit interview and the architecture survey both use the same loop.
+Describe exactly when the helper enters so a factual question or an
+unselected survey candidate does not start an interview.

@@ -108,3 +108,15 @@ shipped attribution alongside its standard MIT `LICENSE`; repo-only adaptations
 use the root notices and license. Skill provenance and the drift manifests
 preserve the source mapping. Toolkit's separate adaptations carry their own
 attribution. Usage pages explain how to use a skill, not its origin story.
+
+## Test the premise and simplify bounded proposals (2026-12-15)
+
+Repeated fixes may share a false assumption. A discriminating observation
+is cheaper than another speculative change. The waiting helper now supports
+the one-argument examples. For a bounded design, pair the inferred goal with
+the proposal and reserve questions for choices that change the result.
+
+## Check ownership before serialization (2026-12-15)
+
+A lock can hide two writers for the same fact. Identify the owner, separate
+independent state and check retries after a lost acknowledgment.

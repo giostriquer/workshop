@@ -18,13 +18,12 @@ The lane, not the owner, attempts `scope-review`, once, through that skill's
 Muse-only invocation directions for the current host. It supplies the epic goal
 and journey step from its dispatch, the accepted increment and exclusions, and
 what it claims against what it verified. It records `REVIEWED` with its triage,
-or `SKIPPED` with the reason, in the report's `REVIEW` scope slot, and triages
+or `SKIPPED` with the category and evidence pointer, in the report's `REVIEW` scope slot, and triages
 advisory findings without another Muse pass. Invocation problems never trigger
 fallback, setup repair or a delivery hold.
 
-The round ends with a `ready-for-validation` handback at the reviewed head. The
-lane has pushed nothing and opened no PR, its `CHECKS` field reads
-`delivery: unpublished`, and it holds there until the authorization arrives.
+At the verified, reviewed head the lane returns `ready-for-validation` with
+`delivery: unpublished (awaiting authorization)`. No push or filing yet.
 
 **The review record.** Retain the reviewed revision and the review record:
 finding IDs, dispositions, reviewer confirmations, evidence for rejections and
@@ -39,8 +38,11 @@ A correction moves the head, so the corrected head is validated before any
 authorization names it. Reference the active
 contract, scope the tickets and range, and state which gates are satisfied with
 evidence or still pending. Require the actual integration branch to be merged,
-never rebased, affected checks/local gates to run, and `file-pr` to prepare the
-PR and tend it to green and mergeable. Specify the jobs the change touches.
+never rebased, affected checks/local gates to run, and `file-pr` to prepare and tend the PR.
+State the repository, base, branch, permitted writes and current holds.
+Open ready for review unless this PR was explicitly requested as a draft.
+Keep an existing PR's state unless a change was authorized. A later pause
+suspends only affected writes until released. Specify the jobs touched.
 Assign `file-pr` step 11 to publish its bundled comparison in the PR body
 when checks finish, including slow jobs awaiting a ruling. Put any additional
 suite timings below the bundled comparison. The authorization covers that PR until it
@@ -58,8 +60,10 @@ gate.
 the accepted revision. The delivery handback lists each commit added since,
 with its kind: integration merge, conflict resolution, CI fix or correction.
 Read every commit that is not a clean merge of the integration branch, and
-confirm the terminal CI result on that head yourself. Read the live PR body
-and head. For a head that ran Actions jobs, verify the generated comparison is
+confirm the terminal CI result on that head yourself. Read the live PR body,
+head and `isDraft` together. Reconcile unexpected state with the lane. A draft
+cannot be recommended for merge regardless of CI. For a head that ran
+Actions jobs, verify the generated comparison is
 present for that head and every slowdown has a disposition. Return missing or
 stale timings to the lane before reporting readiness. When no Actions jobs ran,
 confirm that from the head's checks. A commit that changes

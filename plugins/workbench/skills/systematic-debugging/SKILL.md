@@ -5,31 +5,15 @@ description: Use for an unresolved failure requiring sustained investigation, su
 
 # Systematic Debugging
 
-## Overview
+**No root-cause claim without investigation evidence.** Apply the phases
+when inspection leaves a failure unexplained, it is intermittent, spans components
+or resists a supported fix, or the user requests this investigation.
+An authorized temporary mitigation may come first. Label it and keep the
+diagnosis open.
 
-**Core principle:** Diagnose the cause of an unresolved failure before claiming a repair. An authorized temporary mitigation may precede diagnosis; label it as mitigation and retain the investigation gap.
-
-**Violating the letter of this process is violating the spirit of debugging.**
-
-## The Iron Law
-
-```
-NO ROOT-CAUSE CLAIM WITHOUT INVESTIGATION EVIDENCE
-```
-
-For failures that meet the trigger below, complete Phase 1 before choosing a causal repair. Ordinary inspection and an obvious supported fix do not need this full protocol.
-
-## When to Use
-
-Use when basic inspection has not explained the failure, it is intermittent,
-causes span components, or earlier fixes failed without a supported explanation.
-An explicit request also invokes the protocol. Applicable surfaces include tests,
-production behavior, performance, builds, and integrations.
-
-Expected TDD RED, an obvious localized defect with a supported fix, or noticing an
-unrelated bug does not activate this skill. Handle those in the ordinary task.
-Escalate into the phases if the cause remains unclear or verification contradicts
-the direct fix. Urgency alone does not force the protocol.
+Handle expected TDD RED, obvious supported fixes and incidental unrelated
+bugs in their ordinary workflow. Escalate if verification contradicts a
+direct fix. Urgency alone changes neither rule.
 
 ## The Four Phases
 
@@ -182,12 +166,12 @@ You MUST complete each phase before proceeding to the next.
    - Issue actually resolved?
    - Use the `verification-before-completion` skill before claiming success
 
-4. **If Fix Doesn't Work**
-   - STOP
-   - Compare the new evidence with the hypothesis; return to Phase 1 if it was falsified
-   - Repeated failures require reassessing assumptions, environment, and method
-   - If recurring coupling or invalid boundaries explain the failures, examine step 5
-   - Do not repeat unsupported attempts; continue when a new evidenced hypothesis exists
+4. **If the fix fails**, compare the result with the hypothesis. Return to
+   Phase 1 when it fails. When attempts share a premise, test something
+   that could disprove it before another repair. For example, trace whether
+   the event ever arrives before increasing a timeout again. Recheck the
+   environment and observation method. Continue only with new evidence.
+   Follow step 5 when the evidence points to coupling or a broken boundary.
 
 5. **If Evidence Implicates Architecture: Question It**
 
@@ -204,48 +188,15 @@ You MUST complete each phase before proceeding to the next.
    Discuss an architectural change when it needs a new scope or product decision.
    A count of failed attempts alone does not establish a wrong architecture.
 
-## Red Flags - STOP and Follow Process
+## When to return to Phase 1
 
-If you catch yourself thinking:
-- "I will call a temporary mitigation a root-cause fix"
-- "Just try changing X and see if it works"
-- "Add multiple changes, run tests"
-- "Skip the test, I'll manually verify"
-- "It's probably X, let me fix that"
-- "I don't fully understand but this might work"
-- "Pattern says X but I'll adapt it differently"
-- "Here are the main problems: [lists fixes without investigation]"
-- Proposing solutions before tracing data flow
-- **"One more fix attempt" without new evidence or a testable hypothesis**
-- **Each fix reveals new problem in different place**
-
-**ALL of these mean: STOP. Return to Phase 1.**
-
-If failures implicate recurring coupling, inspect architecture (Phase 4, step 5); otherwise investigate the supported alternatives.
-
-## User Signals You're Missing Evidence
-
-**Watch for these redirections:**
-- "Is that not happening?" - You assumed without verifying
-- "Will it show us...?" - You should have added evidence gathering
-- "Stop guessing" - You're proposing fixes without understanding
-- "Ultra-think this" - Question fundamentals, not just symptoms
-- "We're stuck?" (frustrated) - Your approach isn't working
-
-**When you see these:** STOP. Return to Phase 1.
-
-## Common Rationalizations
-
-| Excuse | Reality |
-|--------|---------|
-| "Issue is simple, don't need process" | An obvious supported fix can proceed directly. An unexplained failure still needs investigation. |
-| "Emergency, no time for process" | Systematic debugging is FASTER than guess-and-check thrashing. |
-| "Just try this first, then investigate" | First fix sets the pattern. Do it right from the start. |
-| "I'll write test after confirming fix works" | Untested fixes don't stick. Test first proves it. |
-| "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |
-| "Reference too long, I'll adapt the pattern" | Partial understanding guarantees bugs. Read it completely. |
-| "I see the problem, let me fix it" | Seeing symptoms ≠ understanding root cause. |
-| "One more fix attempt" | New attempts need evidence and a testable hypothesis. Investigate architecture when the failure pattern implicates it. |
+| Warning | Next check |
+|---|---|
+| “Probably X”, “just try it”, or another attempt without new evidence | Trace the symptom to its source. Test one hypothesis at a time. |
+| Several fixes at once, skipping the test or adapting a half-read reference | Isolate the change, read the full pattern and establish a failing case. |
+| A temporary workaround is being called a fix | Separate mitigation from the evidence needed to diagnose the cause. |
+| Each fix creates another problem elsewhere | Trace the shared boundary and consider Phase 4, step 5. |
+| “Is that happening?”, “Will it show us?”, “Stop guessing” or “We're stuck” | Recheck the premise, observation method and alternatives before proceeding. |
 
 ## Quick Reference
 
@@ -258,14 +209,10 @@ If failures implicate recurring coupling, inspect architecture (Phase 4, step 5)
 
 ## When Process Reveals "No Root Cause"
 
-If systematic investigation reveals issue is truly environmental, timing-dependent, or external:
-
-1. You've completed the process
-2. Document what you investigated
-3. Implement appropriate handling (retry, timeout, error message)
-4. Add monitoring/logging for future investigation
-
-Distinguish an evidenced external cause from an unresolved cause. Record what was tested, what remains unknown, and the next useful observation.
+For a demonstrated external, timing or environmental cause, record the
+evidence and apply appropriate handling and diagnostics within scope. If the
+cause remains unknown, state what was tested, the gap and the next useful
+observation. Never present a timeout increase as proof of the cause.
 
 ## Supporting Techniques
 

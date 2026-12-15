@@ -99,11 +99,10 @@ it: facts are cheap to write down before there is a verdict riding on them.
    be encoded economically. The trace supports a proposal, not authority to
    change the repository or investigate product code.
 
-4. **Apply the bar.** A proposal survives only if making the change would have
-   altered what happened here, or would alter the next session of this shape.
-   Phrasing nits that cost nothing don't survive. Few load-bearing proposals
-   beat a long list, and **no findings is a legitimate result**: report it as
-   one rather than padding to look thorough.
+4. **Apply the bar.** Name the next action each proposal would change.
+   Check the active skill first. Drop duplicate instructions and costless
+   phrasing nits. For a repeated miss, fix the delivery of the existing rule.
+   Report no findings when nothing would change.
 
 5. **Name the target and the shape of the change.** Each surviving proposal
    names one piece (a skill by name, or *the absence of one*) and one shape:

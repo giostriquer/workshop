@@ -4,7 +4,7 @@
 
 ## What it does
 
-This skill investigates an unresolved failure through four phases (root-cause investigation, pattern analysis, hypothesis testing, implementation) and carries through to the fix: a failing test, a single fix at the root cause, and verification. Its rule is **"NO ROOT-CAUSE CLAIM WITHOUT INVESTIGATION EVIDENCE."** An authorized temporary mitigation may come before diagnosis, labeled as mitigation, with the investigation still owed.
+This skill investigates an unresolved failure through four phases (root-cause investigation, pattern analysis, hypothesis testing, implementation) and carries through to the fix: a failing test, a single fix at the root cause, and verification. A root-cause claim requires investigation evidence. An authorized temporary mitigation may come before diagnosis, labeled as mitigation, with the investigation still owed.
 
 ## When to reach for it
 
@@ -33,6 +33,10 @@ It does not activate for expected TDD RED, an obvious localized defect with a su
 **Phase 4: implementation.** Write a failing test case first (a one-off script counts when there's no framework), make one fix at the root cause with no bundled refactoring, and verify before claiming success.
 
 If the fix doesn't work, compare the new evidence with the hypothesis and return to Phase 1 if it was falsified. Repeated failures call for reassessing assumptions, environment, and method; a count of failed attempts alone does not establish an architectural problem. Question the architecture when evidence shows each fix revealing new coupling elsewhere, needing massive refactoring, or creating new symptoms, and discuss the change when it needs a new scope or product decision.
+
+If repeated fixes assume the same thing, look for a test that could disprove
+it. For a suspected slow event, check whether it ever arrives. The waiting
+helper accepts a condition alone or a condition with a timeout description.
 
 ## The bundled techniques
 

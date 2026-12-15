@@ -177,7 +177,7 @@ def _user(th, d, ts, last_slash, keep_text):
         return last_slash
     if d.get("promptSource") in ("system", "sdk"):
         return last_slash
-    th.note_prompt(ts, text, keep_text)
+    th.note_prompt(ts, text, keep_text, typed=origin_kind == "human" or d.get("promptSource") == "typed")
     th.named = inline_slash_names(text)
     return last_slash
 

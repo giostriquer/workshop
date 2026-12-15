@@ -87,3 +87,10 @@ The skill reads one person's Claude Code and Codex history on one machine, and i
 `tests/test_mine.py` builds a small Claude Code and Codex tree under a temporary `HOME` and runs every command in a subprocess, because `common.py` reads the environment at import. It checks the `--rows` output field by field, the Codex token arithmetic, and that default output holds none of the fixture's path, prompt text or custom names while `--local-detail` holds each of them. Run it from the repo root with `python3 -B -m unittest discover -s .claude/skills/mine-transcripts/tests`; `-B` keeps `__pycache__` out of the skill folder. An independent test-quality review had found eight mutants that changed the reviewer numbers or leaked the project path with nothing to notice. The fixture's project is `/Users/me/acme`, outside the temp directories and the repo, because those label as `scratch` or `self`, empty the reviewer table, and would let every assertion pass on nothing.
 
 The same review found the later-pass patterns matching substrings: `pre-review`, `around 2`, Codex task names that merely contain `delta` or `second`, and an initial prompt that quoted the correction-batch rule. The patterns now match whole words, task names need a pass word (`tq_second_pass`, not `tq_second_opinion`), and only the first 300 characters of a Claude prompt count, since a later pass says what it is up front and quoted rules come further down. A table in the test pins each case. From workbench 0.42.0 a Codex agent's spawn message opens `You are the <name>. Your contract:`, so a Codex dispatch with that header is classified by the name alone, and one naming a non-reviewer such as pattern-reviewer counts as no reviewer; spawns without it keep the task-name heuristics.
+
+## Report relays separately (2026-12-15)
+
+A handoff can contain correction language from another session. Preserve
+the raw weekly table for comparisons and split likely operator prompts,
+recognized relay formats and uncertain input before interpreting the flags.
+The split estimates origin and cannot authenticate who wrote a message.

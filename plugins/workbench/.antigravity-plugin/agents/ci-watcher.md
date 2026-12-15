@@ -153,7 +153,8 @@ A rerun waits for a newer attempt and reads that exact attempt's jobs, while
 still reporting unrelated failures. It never mistakes the old attempt for the new.
 
 Return the JSON verdict in a concise report: status, target and observed SHA,
-PR/run link, explicit mergeability, required coverage, failed and pending checks,
+PR/run link, run ID and attempt where observed, actual model (unknown if
+unavailable), explicit mergeability, required coverage, failed and pending checks,
 skip/cancellation counts, observation time, and the parent's next step. Full check
 rows remain in the state file; do not copy them all into the handback. A `GitHub mergeability` row in any verdict's pending checks is not a CI
 check: GitHub had not finished computing whether the PR can merge. Failure links are enough; missing logs do not delay the return.

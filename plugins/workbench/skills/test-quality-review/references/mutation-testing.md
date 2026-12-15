@@ -1,5 +1,16 @@
 ### Mutation-testing lane
 
+For the report's `Mutation run` line, use the outcomes for the runner used:
+
+- Stryker: killed, timeout, survived, no coverage (unavailable with the command runner), errors.
+- mutest-rs: detected, timed out, crashed, undetected and total per target.
+- cargo-mutants: why mutest-rs could not run, caught, missed, timeout and
+  unviable. Explain timeouts and inconclusive outcomes. Separate fresh and reused results.
+- Bazel: caught, missed, timeout, unviable, not applied, not run, inconclusive and Bazel exit.
+
+For a platform gap name the platform and a capable host's command, or the host
+and run ID if results arrived. Preserve counts even when coverage is partial.
+
 Use mutation thinking on every review: ask which obvious mutant would survive the tests.
 Examples: invert a predicate, remove a guard, change a threshold, skip a branch, return an
 empty result, ignore a permission check, or no-op a state mutation.
@@ -61,9 +72,10 @@ named tests.
    evidence. Keep evidence in the scope's scratch location, verified to be outside
    the commit set and outside the copy. Never reset the checkout or delete
    unrelated files for cleanup.
-   The disposable copy has one owner at a time. When this round's verdict is
-   `PASS`, remove the copy before reporting: type its absolute path out in the
-   command (`rm -rf /abs/scratch/tq.Ab12Cd/tree`, then `rmdir` on its emptied
+   The disposable copy has one owner. Respect cleanup authority. If removal
+   requires permission you lack, retain the copy and report the unresolved
+   cleanup under step 3. Otherwise, before `PASS`, remove the copy using its
+   absolute path in the command (`rm -rf /abs/scratch/tq.Ab12Cd/tree`, then `rmdir` on its emptied
    `mktemp` directory; `git worktree remove --force /abs/path` for a worktree
    copy), with no variable, glob or substitution, and report `Disposable copy:
    removed`. On any other verdict keep it for the next

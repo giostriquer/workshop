@@ -66,8 +66,10 @@ exit and valid terminal report before recording `REVIEWED`.
 
 ## What happens if Muse is unavailable?
 
-It records `SKIPPED` and continues. The same applies to timeouts, usage/auth
-errors, unavailable models and malformed reports. There is no retry, setup repair,
+Look for `SKIPPED` with a reason and evidence location. For example, HTTP 429
+is `quota`. A changed checkout is `stale`. Timeouts, invalid reports, unexpected
+models, prohibited tools and read breaches stay distinct.
+There is no retry, setup repair,
 fallback model or delivery hold. A skip is not a pass. An already configured Muse
 is assumed. The skill neither inspects credentials nor chooses API
 versus subscription billing.

@@ -192,14 +192,12 @@ removing the worktree needs the operator's separate approval. Before writing an
 acceptance, hold or closeout file, read [Dispatching](references/dispatching.md)
 for what each records.
 
-**Holds stop one step.** Missing authority, a dependency or unfinished review
-holds only the step that consumes it. Name that step, its release owner and its
-governing source, quoting its exact words; a wider reading is your own ruling.
-Re-observe the release condition in every turn that repeats a hold; one that no
-longer holds is released in that reply. Advance independent authorized work. A
-later operator review is a gate only when the operator says so. Resolve your own
-delivery gate, preserve operator-reserved decisions, and do not infer merge
-authority or issue work whose trigger has not fired.
+**Holds stop one step.** In the ledger, record the affected action and scope,
+the release owner and condition, and the latest pause or release with its exact
+source. Label broader interpretations as your own rulings. Recheck each hold
+you repeat and release it in that reply when its condition clears. Advance
+independent authorized work. A later operator review blocks only when the
+operator says so. Never infer merge authority or dispatch before the trigger.
 
 ## Completion review and delivery
 
@@ -212,25 +210,19 @@ A lane publishes nothing before you accept its work. The order is fixed:
 2. **Acceptance.** You validate that head. A pending required review or
    unconfirmed blocking disposition holds delivery unless the operator
    explicitly waives it or repository rules supersede the gate.
-3. **Delivery authorization.** A separate dispatch naming the accepted revision
-   lets the lane push, open or update its PR, and monitor/fix CI. A brief,
-   amendment or correction never carries it.
-4. **Delivery check.** At green CI, read each commit added since the accepted
-   revision other than clean integration merges. Verify terminal CI, delivery
-   state and the PR body's CI run time for that head per the delivery check.
+3. **Authorize routine delivery yourself** once step 2 passes. Send a separate
+   dispatch naming the accepted head, target, permitted writes, effective holds
+   and PR state. It covers push, filing or updating, and tending CI. A brief,
+   amendment or correction never grants it. Your own “await authorization”
+   language creates no operator gate. Ask only for an explicit reservation or
+   action outside delegated authority and cite the source. The operator merges.
+4. **Check delivery.** At green CI inspect added commits except clean integration
+   merges. Verify the live head, draft state, terminal CI and published timing.
+   Never recommend merging a draft.
 
-Before accepting a delivery range or writing an authorization, read
-[Delivery](references/delivery.md) for the range inspection, reviewer inputs,
-review record, authorization contents, lane latitude and delivery check.
-
-**You decide routine lane delivery authorization within the approved epic.**
-Issue it once step 2 is satisfied. A dispatch's "not yet authorized" or "await
-delivery authorization" is your staged gate to release, not a request for
-another operator approval. Ask the operator only when a governing instruction
-explicitly reserves that publication decision or the action exceeds delegated
-scope or authority; identify that source or boundary. Your own dispatch, ledger
-or recovery note cannot create such a reservation. Merge decisions remain with
-the operator.
+Read [Delivery](references/delivery.md) before accepting a range or issuing
+authorization for reviewer inputs, range inspection, publication scope and
+delivery checks.
 
 ## Rulings and findings
 

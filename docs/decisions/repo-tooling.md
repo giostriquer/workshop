@@ -261,3 +261,9 @@ byte for byte against `origin/main` like the other hosts. Like Codex, `agy`
 replaces one folder per plugin in place, so the skill reports that running
 Antigravity sessions need a new session before their next skill, reference or
 script read.
+
+## Check the authoring examples (2026-12-15)
+
+The diagram renderer skipped CRLF fences and reported success on failed
+renders. Exercise both output modes and propagate failures. Group unmapped
+upstream paths by size for triage while retaining the exact file inventory.

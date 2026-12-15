@@ -4,7 +4,9 @@ import { loadSource } from './template.mjs';
 
 export const MUTANTS = {
   'cancel-passes': ["if (result === 'cancelled') return 'cancel';", "if (result === 'cancelled') return 'pass';"],
-  'ignore-child-failure': ["return [check({ ...run, name: run.name || `Run ${run.databaseId}` }), ...jobs];", "return [check({ ...run, name: run.name || `Run ${run.databaseId}` })];"],
+  'ignore-child-failure': ['return [runCheck(run), ...jobs];', 'return [runCheck(run)];'],
+  'mislabel-attempt': ['runId: run.databaseId, attempt: run.attempt,', 'runId: run.databaseId, attempt: 1,'],
+  'wrong-rerun-id': ['String(attempt.databaseId) !== c.rerun || ', ''],
   'accept-old-attempt': ['run.attempt <= c.afterAttempt', 'run.attempt < c.afterAttempt'],
   'ignore-expected-checks': ["if (c.expected.some(name => !rows.some(row => row.name === name && row.bucket === 'pass'))) return null;", 'if (false) return null;'],
   'never-block-read-errors': ['if (state.errors >= 4)', 'if (state.errors >= 400)'],

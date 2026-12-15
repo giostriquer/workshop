@@ -5,44 +5,26 @@ description: Use while finishing a change or before reporting it complete, fixed
 
 # Verification Before Completion
 
-## Overview
-
-**Core principle:** Evidence before claims, always.
-
-**Violating the letter of this rule is violating the spirit of this rule.**
-
-In the workbench flow, this skill defines **"deemed ready"**: an implementation may
-proceed to its adversarial review only once the claims about it carry fresh
-verification evidence. For behavioral changes, use `empirical-proof` to check
-the affected user or consumer boundary before claiming completion or readiness.
-This is the default, without another offer or permission exchange. Existing
-checks can satisfy it when they exercise the relevant boundary and artifact.
-
-## The Iron Law
-
-```
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
-```
-
-Evidence stays fresh while its relevant revision, inputs, dependencies, configuration, and runtime state remain unchanged. Reuse it across messages and unrelated edits. Rerun affected checks when that state changes, and bind the claim to what was actually checked.
+**No completion claims without fresh verification evidence.** Apply this
+before declaring readiness for independent review, committing, pushing,
+opening a PR, accepting delegated work or moving on. It covers implied
+success too, including “Done!” or “Great!” before verification.
 
 ## The Gate Function
 
-```
-BEFORE claiming completion, correctness, or a passing check:
+1. Identify the outcome and the boundary or artifact that demonstrates it.
+2. Run the complete relevant check or reuse fresh evidence. Messages and
+   unrelated edits leave evidence valid. Rerun affected checks when the
+   revision, inputs, dependencies, configuration or runtime state they
+   depend on changes.
+3. Read the full output, exit code and failure count.
+4. Compare the observed result with the claim. Continue authorized repairs
+   after failures and verify each fix.
+5. Report only what the evidence supports, including any failure or gap.
+   Confidence, fatigue and deadlines cannot waive a check.
 
-1. IDENTIFY: What outcome is claimed, and what boundary or artifact can demonstrate it?
-2. RUN or REUSE: Run the complete relevant check, or reuse valid evidence for unchanged relevant state
-3. READ: Full output, check exit code, count failures
-4. VERIFY: Does output confirm the claim?
-   - If NO: State actual status with evidence
-   - If YES: State claim WITH evidence
-5. ONLY THEN: Make the claim
-
-Skip any step = lying, not verifying
-```
-
-Use focused local checks and required local gates. Full suites normally run in PR CI; expand locally for an explicit requirement or a specific unresolved risk. A failed check does not end an already-authorized repair: fix the in-scope defect and verify it.
+Run focused checks and required local gates. Full suites normally run in PR
+CI. Expand locally for an explicit requirement or a specific unresolved risk.
 
 ## Match proof to the deliverable
 
@@ -52,10 +34,11 @@ check must be able to fail on the defect: it uses the reported trigger, or it
 was seen failing before the fix (a later pre-fix run follows Seen failing before
 the fix). A pass on input not shown to reach the defect leaves the fix
 unverified. For a refactor, compare the preserved behavior at the affected
-boundary. Check the result and relevant side effects. A real public-interface
-test can suffice for a library claim; a mocked component test cannot establish
-what a running app shows. Use `empirical-proof` for the surface-specific route
-and artifact identity checks.
+boundary. Check results and relevant side effects. A public-interface test
+can verify a library. A mock cannot verify the running app. Use `empirical-proof`
+to check artifact identity and the observation method. In an implementation
+lane, put the consumer, tested revision, observation and any gaps in `CHECKS`
+once. A stale client proves only what that older build did.
 
 Reuse evidence that already meets this bar. No extra run, recording, agent team,
 full suite, or permanent harness is required merely to invoke the skill.
@@ -93,37 +76,10 @@ An unknown cause limits causal and adoption claims. A requested one-run
 ballpark may report a validated observation labeled as one run. This floor
 does not require Toolkit, profiling, or a benchmark campaign for unrelated work.
 
-## Red Flags - STOP
+## Examples
 
-- Using "should", "probably", "seems to"
-- Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
-- About to commit/push/PR without verification
-- Trusting agent success reports
-- Relying on partial verification
-- Thinking "just this once"
-- Tired and wanting work over
-- **ANY wording implying success without valid verification evidence**
-
-## Rationalization Prevention
-
-| Excuse | Reality |
-|--------|---------|
-| "Should work now" | Run the relevant check or inspect valid existing evidence |
-| "I'm confident" | Confidence ≠ evidence |
-| "Just this once" | Convenience does not waive a required check |
-| "Linter passed" | Linter ≠ compiler |
-| "Agent said success" | Verify independently |
-| "I'm tired" | Exhaustion ≠ excuse |
-| "Partial check is enough" | A focused check supports its covered scope, not a full-suite or whole-app claim |
-| "Different words so rule doesn't apply" | Spirit over letter |
-
-## Key Patterns
-
-**Tests:**
-```
-✅ [Run test command] [See: 34/34 pass] "All tests pass"
-❌ "Should pass now" / "Looks correct"
-```
+**Tests:** `34/34 focused tests passed` supports a focused result. It says
+nothing about the rest of the suite. A clean lint run cannot establish a build.
 
 **Seen failing before the fix (regression tests and boundary checks):**
 ```
@@ -134,12 +90,6 @@ does not require Toolkit, profiling, or a benchmark campaign for unrelated work.
 ❌ "Fixed and verified" from a pass on input never seen to reach the defect
 ```
 
-**Build:**
-```
-✅ [Run build] [See: exit 0] "Build passes"
-❌ "Linter passed" (linter doesn't check compilation)
-```
-
 **App or UI state:**
 ```
 ✅ [Drove the flow in the running build] [Screenshot: Export visible] "Seen in the running build: admins get the Export button (screenshot)"
@@ -147,29 +97,6 @@ does not require Toolkit, profiling, or a benchmark campaign for unrelated work.
 ❌ "Admins now get the Export button" (from a unit test and a mock screen)
 ```
 
-**Requirements:**
-```
-✅ Re-read plan → Create checklist → Verify each → Report gaps or completion
-❌ "Tests pass, phase complete"
-```
-
-**Agent delegation:**
-```
-✅ Agent reports success → Check VCS diff → Verify changes → Report actual state
-❌ Trust agent report
-```
-
-## When To Apply
-
-**ALWAYS before:**
-- ANY variation of success/completion claims
-- Statements that imply verified correctness or completion
-- Committing, PR creation, task completion
-- Moving to next task
-- Accepting an agent's completion report
-
-**Rule applies to:**
-- Exact phrases
-- Paraphrases and synonyms
-- Implications of success
-- ANY communication suggesting completion/correctness
+**Requirements and delegated work:** reread the plan and check off each
+criterion against the diff and acceptance evidence. Report gaps explicitly.
+An agent's success message alone establishes no result.

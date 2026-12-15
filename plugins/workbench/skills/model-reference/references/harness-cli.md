@@ -122,7 +122,7 @@ codex exec -C /path/to/repo \
 
 # Autonomous (no approvals or sandbox)
 codex exec -C /path/to/repo \
-  -m gpt-6.2-astra -c model_reasoning_effort="xhigh" \
+  -m gpt-6.3-astra -c model_reasoning_effort="xhigh" \
   --dangerously-bypass-approvals-and-sandbox --ephemeral --json - < prompt.txt
 ```
 

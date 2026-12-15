@@ -19,7 +19,7 @@ import { execFileSync } from 'child_process';
 
 function extractDotBlocks(markdown) {
   const blocks = [];
-  const regex = /```dot\n([\s\S]*?)```/g;
+  const regex = /```dot[ \t]*\r?\n([\s\S]*?)```/g;
   let match;
 
   while ((match = regex.exec(markdown)) !== null) {
@@ -133,33 +133,21 @@ function main() {
     fs.mkdirSync(outputDir);
   }
 
-  if (combine) {
-    // Combine all graphs into one
-    const combined = combineGraphs(blocks, skillName);
-    const svg = renderToSvg(combined);
-    if (svg) {
-      const outputPath = path.join(outputDir, `${skillName}_combined.svg`);
-      fs.writeFileSync(outputPath, svg);
-      console.log(`  Rendered: ${skillName}_combined.svg`);
-
-      // Also write the dot source for debugging
-      const dotPath = path.join(outputDir, `${skillName}_combined.dot`);
-      fs.writeFileSync(dotPath, combined);
-      console.log(`  Source: ${skillName}_combined.dot`);
-    } else {
-      console.error('  Failed to render combined diagram');
+  const diagrams = combine
+    ? [{ name: `${skillName}_combined`, content: combineGraphs(blocks, skillName) }]
+    : blocks;
+  for (const { name, content } of diagrams) {
+    const svg = renderToSvg(content);
+    if (!svg) {
+      console.error(`  Failed: ${name}`);
+      process.exitCode = 1;
+      continue;
     }
-  } else {
-    // Render each separately
-    for (const block of blocks) {
-      const svg = renderToSvg(block.content);
-      if (svg) {
-        const outputPath = path.join(outputDir, `${block.name}.svg`);
-        fs.writeFileSync(outputPath, svg);
-        console.log(`  Rendered: ${block.name}.svg`);
-      } else {
-        console.error(`  Failed: ${block.name}`);
-      }
+    fs.writeFileSync(path.join(outputDir, `${name}.svg`), svg);
+    console.log(`  Rendered: ${name}.svg`);
+    if (combine) {
+      fs.writeFileSync(path.join(outputDir, `${name}.dot`), content);
+      console.log(`  Source: ${name}.dot`);
     }
   }
 

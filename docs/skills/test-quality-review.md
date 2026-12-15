@@ -121,6 +121,11 @@ A spawn that names a model but no effort runs at that model's default effort, an
 **Can one prompt ask for code and test quality together?**
 No. The reviewer answers `## Verdict: REFUSED - out-of-scope dispatch`; each stage is a separate dispatch.
 
+Read execution or workspace blockers separately from test weaknesses.
+A budget-limited partial run can accompany a sound review. A required run
+that never started remains blocked. Cleanup follows the governing permissions.
+If cleanup must wait, the reviewer retains the path and reports the gap.
+
 ## It's working if
 
 - Every PR that changed logic or tests had this review, run by a context that did not write the tests.
@@ -129,7 +134,7 @@ No. The reviewer answers `## Verdict: REFUSED - out-of-scope dispatch`; each sta
 - Every round's report opens with its verdict line and fills the `Disposable copy` line, and no copy outlives the review.
 - Issues name concrete mutants and the assertions that kill them.
 
-It's misapplied if the author's session ran it, missing tools produced a qualitative PASS, a pure move's bodies were mutated, a whole file was swept because one of its tests changed, a test file was mutated, a completed campaign was rerun under another runner, two campaigns ran at once, a follow-up round rebuilt the copy and reran the initial scope, a copy was cloned into a folder another reviewer held, a custom harness was built for unparsed files, the lane ran past its budget, another platform's code was recorded as `waived`, an implementer ran the campaign a review left blocked, a busy host produced an Issue, a dispatch's limit turned a required run into a silent PASS, a wait hung on a log line, or a mutation decision was sent to the caller or an epic owner.
+It's misapplied if the author's session ran it, missing tools produced a qualitative PASS, a pure move's bodies were mutated, a whole file was swept because one of its tests changed, a test file was mutated, a completed campaign was rerun under another runner, two campaigns ran at once, a follow-up round rebuilt the copy and reran the initial scope, a copy was cloned into a folder another reviewer held, a custom harness was built for unparsed files, the lane ran past its budget, another platform's code was recorded as `waived`, an implementer ran the campaign a review left blocked, host load alone was reported as a code defect, a dispatch's limit turned a required run into a silent PASS, a wait hung on a log line, or a mutation decision was sent to the caller or an epic owner.
 
 ## Where it fits
 

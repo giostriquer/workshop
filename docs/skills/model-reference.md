@@ -35,18 +35,16 @@ here. Do not invoke it before every dispatch.
 
 The [table and axis definitions](../../plugins/workbench/skills/model-reference/SKILL.md#the-table)
 live only in the canonical skill. Its scores are the operator's illustrative
-grades, last revised 2026-12-02 with no recorded task set or method: they rank
-rows against each other and are not a basis for a routing rule. The explicit Sol
-dispatches below apply independently of those grades. A row counts as calibrated
+grades. Higher is better and scores can exceed 10, as they do for Astra 6.3.
+The explicit Sol dispatches below apply independently of those grades.
+A row counts as calibrated
 once it has a date, a task set with an outcome check per task, a method run at
 two or three effort levels, and the observed score against spend. Until then,
 use available host capabilities and the session's model under standing rules.
 
 Cost means subscription-limit burn, speed means turnaround on the same task,
-code means implementation quality, and taste covers user-facing work. The
-`effort` column records the level each row is graded at. Changing a model's
-effort means re-grading its row and updating that column, not adding a second
-row.
+code means implementation quality, and taste covers user-facing work.
+Record the effort with the calibration for each model.
 
 ## The invariants
 
@@ -105,8 +103,8 @@ No. You read the table and make the call ([decision](../decisions/model-referenc
 
 **What effort should I run these at?**
 
-The effort in the row's `effort` column. If you change a model's habitual
-effort, re-grade its row and update the column rather than adding a second row.
+Follow the applicable dispatch instructions or your host settings. If you
+change a model's habitual effort, re-grade its existing row.
 
 **The output missed the bar. Do I jump to a bigger model?**
 
@@ -117,7 +115,7 @@ lower effort than the current one.
 **Two models tie on intelligence. Which do I pick?**
 
 Look at the axis the work loads: code for implementation, taste for user-facing
-work. Between rows level on that axis, take the faster one.
+work. When those grades tie, compare cost, then speed.
 
 **Does the programmatic CLI section let an agent invoke another harness on its own?**
 

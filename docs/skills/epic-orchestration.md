@@ -273,6 +273,12 @@ amendment or correction never carries that authorization, so nobody reviews or
 merges work the coordinator has not accepted. A correction moves the head, and
 the corrected head is validated before it is authorized.
 
+The ledger tracks the latest pause or release, its owner and what it covers.
+A delivery dispatch names the accepted revision, target, permitted writes and
+intended PR state. Routine new PRs open ready. An existing draft stays a
+draft unless you authorize promotion. Green CI alone cannot make it ready
+for a merge recommendation.
+
 **What does the coordinator check after CI is green?**
 
 Only what was added since the revision it accepted. The lane's delivery

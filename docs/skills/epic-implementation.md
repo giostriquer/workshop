@@ -85,6 +85,13 @@ dispatches, the trim's commit and the one scope-review attempt, then runs the
 round. The contract supplies the epic goal, the journey step and the trim's
 commit subject.
 
+**What proves the change reached the user?**
+
+Look in `CHECKS` for the actual consumer, tested revision, observation
+method and result, retained evidence and gaps. A working older build leaves
+the changed build unverified. Once delivery is authorized, the same field
+shows the live PR head and draft state. Later pauses still apply.
+
 **When does the lane push or open its PR?**
 
 Only after the coordinator's delivery authorization, a dispatch naming the

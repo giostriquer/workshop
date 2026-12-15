@@ -145,3 +145,9 @@ finding: each prompt it wrote was the labelled lines and nothing else. Each scen
 ## Standard 7 covers unwind points under a lock (2026-11-27)
 
 A Rust change shipped through a passed review with two lock defects. A checkpoint barrier set `closed = true` and then computed `Instant::now() + wait` under its mutex, so an overflow panic left the barrier closed, and poison recovery (`unwrap_or_else(PoisonError::into_inner)`) handed that state to every later caller. A save held its mutex across a store call that could commit and then panic. Another pass had credited "poisoned mutexes recovered" as panic safety. Standard 7 asked for atomic updates but named no unwind point, so reviewers read the recovery as a safety feature. It now lists the calls that can panic or throw between the first write under a lock and its release, treats recovery as a claim to verify, and makes a point that leaves invalid state for a later caller a blocking correctness finding. The lenses carry the matching question, smell and remedy. In fresh single-shot reviews of the change's own barrier and capture files, the previous wording made the defect blocking in none of three runs: one credited the recovery, and two called the overflow advisory. The new wording made it blocking in three of three. That is regression evidence from three runs per wording on Opus 5.5, kept in local scratch, not a reliability claim.
+
+## Keep follow-up evidence attributable (2026-12-15)
+
+Stable IDs distinguish prior blockers from discoveries in a correction. Group
+symptoms by cause, reproduce safe counterexamples and preserve valid static
+evidence when the example cannot be run.

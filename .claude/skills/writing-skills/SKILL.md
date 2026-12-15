@@ -78,26 +78,11 @@ Way of thinking about problems (flatten-with-flags, test-invariants)
 ### Reference
 API docs, syntax guides, tool documentation (office docs)
 
-## Directory Structure
+## Directory structure
 
-
-```
-skills/
-  skill-name/
-    SKILL.md              # Main reference (required)
-    supporting-file.*     # Only if needed
-```
-
-**Flat namespace** - all skills in one searchable namespace
-
-**Separate files for:**
-1. **Heavy reference** (100+ lines) - API docs, comprehensive syntax
-2. **Reusable tools** - Scripts, utilities, templates
-
-**Keep inline:**
-- Principles and concepts
-- Code patterns (< 50 lines)
-- Everything else
+Each skill lives at `skill-name/SKILL.md`. Keep shared rules, principles
+and short examples inline. Add adjacent files only for reusable tools or
+substantial conditional references.
 
 ## Authoring format and discovery
 
@@ -141,30 +126,9 @@ definition, rules and exceptions together under one heading; avoid scattering
 them across the workflow. File length alone does not justify hiding a shared
 requirement or creating another document.
 
-### Self-Contained Skill
-```
-defense-in-depth/
-  SKILL.md    # Everything inline
-```
-When: All content fits, no heavy reference needed
-
-### Skill with Reusable Tool
-```
-condition-based-waiting/
-  SKILL.md    # Overview + patterns
-  example.ts  # Working helpers to adapt
-```
-When: Tool is reusable code, not just narrative
-
-### Skill with Heavy Reference
-```
-pptx/
-  SKILL.md       # Overview + workflows
-  pptxgenjs.md   # 600 lines API reference
-  ooxml.md       # 500 lines XML structure
-  scripts/       # Executable tools
-```
-When: Reference material too large for inline
+A simple skill needs only `SKILL.md`. For a reusable tool like a condition
+waiter, include its runnable source. For a large API surface, link directly
+to the relevant reference and say when to read it.
 
 Keep each active `SKILL.md` under 20,000 UTF-8 bytes so compaction can retain the
 entrypoint. Run `node scripts/check-skill-size.mjs` from the repository root.
@@ -341,8 +305,8 @@ When writing a discipline scenario or counter, read
 [persuasion-principles.md](persuasion-principles.md) for why pressure wording
 works. When adding or changing a flowchart, read `graphviz-conventions.dot` for
 node and edge conventions. To view one, `node render-graphs.js <skill dir>`
-needs Graphviz's `dot` and writes `<skill dir>/diagrams/`: delete that folder
-after viewing.
+needs Graphviz's `dot`. Use a scratch copy for `diagrams/`. Any failed render
+returns nonzero, including with `--combine`.
 
 ## STOP: Before Moving to Next Skill
 
@@ -367,7 +331,7 @@ Use the checklist below to track the checks relevant to this change.
 - [ ] Identify patterns in rationalizations/failures
 
 **GREEN Phase - Write Minimal Skill:**
-- [ ] Name is lowercase letters, numbers and hyphens, at most 64 chars, and matches the folder
+- [ ] Name matches the folder and `^[a-z0-9]+(-[a-z0-9]+)*$`, at most 64 characters
 - [ ] YAML frontmatter with required `name` and `description` fields (description at most 1024 chars; see [spec](https://agentskills.io/specification))
 - [ ] Description starts with "Use when..." and includes specific triggers/symptoms
 - [ ] Description written in third person

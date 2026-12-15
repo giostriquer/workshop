@@ -139,18 +139,17 @@ result from outside the checkout or from a secret-bearing file is a breach: reje
 the run, record `SKIPPED`, and tell the user the path, because the model, the
 saved events and Muse's session log now hold its contents.
 
-Record `REVIEWED` with the checkout fingerprint, report and source-read coverage,
-or `SKIPPED` with a short reason such as timeout, invocation failure, wrong model,
-invalid report, unexpected tool use or read breach. If the checkout fingerprint
-changed during the run, record the review as stale, not current clearance. No side effects, missing proof or later changes become certified by a
-successful model turn. Preserve the parent workflow's existing review gates.
+Record `REVIEWED` with the checkout fingerprint, report, source-read coverage
+and triage. A changed fingerprint means `SKIPPED (stale, <evidence location>)`.
+For an unusable attempt give `SKIPPED (<category>, <evidence location>)`. Use `quota` for
+provider limits or HTTP 429, `timeout`, `invalid-report`, `wrong-model`,
+`unauthorized-tool`, `read-breach`, `stale` or `invocation` as the evidence
+supports. Name any read breach even if another error also occurred.
 
-On any invocation problem, stop this optional attempt and continue: no retries,
-installation, login, setup repair, model/provider/route fallback or delivery hold.
-A skip is not a pass. Do not rerun automatically after corrections or during PR
-filing. An explicit new user request can start a new review. The parent verifies
-and accepts or rejects findings against governing scope and source; no Muse
-clearance loop is required. Confirmed defects receive ordinary fixes and proof.
+One attempt only. No retries, installation, login, setup repair, fallback or automatic
+rerun during corrections or filing. A skip neither clears nor blocks delivery.
+Keep required gates. The parent checks findings against scope and source and
+verifies fixes. Only an explicit new request starts another review.
 
 ## Reviewer contract
 

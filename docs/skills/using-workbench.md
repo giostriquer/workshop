@@ -43,6 +43,7 @@ dispatched to execute a specific task, which skips it.
 | The problem | The skill |
 | --- | --- |
 | Which skill owns this moment? | `using-workbench` |
+| Implementing a dispatched lane | [epic-implementation](epic-implementation.md) links proof, handback and delivery |
 | Something to verify, hunt, or check | `audit` |
 | Designing a feature or a refactor | `brainstorming` |
 | An unresolved module, interface, ownership, or dependency choice | `codebase-design`, before defining dependent work |

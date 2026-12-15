@@ -456,6 +456,43 @@ class CodexCoverage(unittest.TestCase):
         self.assertNotIn("rollout-", out)
 
 
+class FrictionSources(CodexCoverage):
+    def test_split_preserves_totals_without_attributing_pastes_and_relays_to_the_user(self):
+        prompts = [
+            ("The orchestrator of ABC-123 sends lane Demo this handoff:\n\nwrong", ["user.text"]),
+            ("so 42 from Demo (lane)\nTo answer, run: so post --to Lead --text '…'\n\nwrong", ["user.text"]),
+            ("wrong value in the export", ["user.text"]),
+            ("wrong, here is a quote:\n> The orchestrator of ABC-123 sends lane Demo this handoff:", ["user.text"]),
+            ("wrong, missing provenance", []),
+            ("wrong" + "x" * 2600, ["user.text"]),
+        ]
+        write_jsonl(os.path.join(self.day, "rollout-source.jsonl"), [
+            x_meta(at(9, 0), "source", "cli", subagent_history_start_ordinal=2),
+            x_user(at(9, 0), 1, "wrong inherited prompt", ["user.text"]),
+            *(x_user(at(9, n), n, text, kinds) for n, (text, kinds) in enumerate(prompts, 2)),
+        ])
+        out = self.mine()
+        self.assertRegex(out, r"08-31\*\s+6\s+5\s+83%")
+        self.assertRegex(out, r"likely-operator\s+1\s+1")
+        self.assertRegex(out, r"relay\s+2\s+2")
+        self.assertRegex(out, r"uncertain\s+3\s+2")
+        self.assertNotIn("Demo", out)
+        if zstd:
+            with open(os.path.join(self.day, "rollout-source.jsonl"), "rb") as src:
+                with zstd.open(os.path.join(self.day, "rollout-copy.jsonl.zst"), "wb") as dst:
+                    dst.write(src.read().replace(b'"source","cwd"', b'"copy","cwd"'))
+            self.assertRegex(self.mine(), r"relay\s+4\s+4")
+
+    def test_claude_reports_have_the_same_split(self):
+        path = os.path.join(self.env["CLAUDE_CONFIG_DIR"], "projects", "acme", "main.jsonl")
+        write_jsonl(path, [c_user(at(9, 1), "Lane Demo reports back:\n\nwrong"),
+                           c_user(at(9, 2), "why did you revert it?", origin={"kind": "human"}),
+                           c_user(at(9, 3), "Here is a pasted report:\n```\nwrong\n```")])
+        out = self.mine(host="claude")
+        for source in ("likely-operator", "relay", "uncertain"):
+            self.assertRegex(out, source + r"\s+1\s+1")
+
+
 class NoZstdInterpreter(CodexCoverage):
     def test_it_says_so_instead_of_undercounting(self):
         self.session("rollout-plain.jsonl", "c-plain")

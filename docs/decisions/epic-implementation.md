@@ -126,3 +126,9 @@ reads that reference's completion-round section before dispatching the round,
 and the contract carries the inputs it needs. A closeout for withdrawn work
 has no accepted revision, so the lane's acknowledgment says `withdrawn` in its
 place.
+
+## Show the proof in the handback (2026-12-15)
+
+Test totals alone cannot distinguish a working client from an old installed
+build. Put the consumer, tested revision, observation and gaps in CHECKS.
+Existing dispatches keep their field names and the same publication gate.

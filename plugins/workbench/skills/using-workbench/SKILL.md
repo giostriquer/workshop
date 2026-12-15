@@ -12,39 +12,21 @@ implemented, and lands.
 
 ## When orienting work
 
-Skim the flow and the ownership table below before diving into the work. When
-the task at hand matches a moment with an owning skill, invoke that skill
-rather than improvising the process, and say so briefly ("Using audit to size
-this investigation"). If a skill turns out wrong for the situation, you don't
-have to follow it. Most of these are defaults the user configured rather than
-gates: they fire on relevance, not compulsion.
+Use the flow and ownership table to pick the relevant skill and briefly
+name it. Drop mismatched guidance. For a dispatched implementation lane,
+`epic-implementation` covers the route from consumer proof through handback
+and authorized delivery. The owner and auditor use their own role skills.
 
-**Two completion requirements apply by default:** `verification-before-completion`
-at each done/fixed/passing claim, and independent review before PR-or-merge:
-first the comment trim (`trim-comments`, run by the dispatched `comment-trimmer`
-agent), then, on the trimmed diff, `code-quality-review`, plus `test-quality-review` (a separate Opus 5.5 agent on Claude,
-`gpt-6.2-sol` on Codex) when the diff changes production logic or tests, and
-`contract-review` for changed observable behavior, consumer contracts or
-cross-component wiring. Run each applicable stage unless **the user explicitly declines it**, or **the repo's
-own process supersedes it**. Those are the only two outs: a small diff, a
-confident implementation, a tidy-looking change, or time pressure are not
-among them, and neither is the session's own judgment that this one looks
-fine.
+**Two default gates.** Verify every completion claim with
+`verification-before-completion`. Before shipping, run the independent trim
+and applicable reviews in the order below. Only an explicit user decline
+or a superseding repository process displaces a required stage. Neither
+urgency nor confidence waives one. The one Muse `scope-review` attempt is
+advisory. If unavailable, record `SKIPPED` with evidence and continue
+without retry, substitution, setup repair or delivery hold.
 
-**Muse scope opinion:** at the initial completion round, also attempt
-`scope-review` once on the same revision through Muse, using its host-native
-invocation directions.
-It is advisory and explicitly optional on failure: record `SKIPPED` and continue
-if invocation fails. Never substitute another model, retry, repair setup, or hold
-delivery for it. This exception does not waive any required review above.
-
-**Repo process takes precedence, in both directions.** When the repo carries
-its own process document (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING`), follow it
-for worktrees, test discipline, and completion gates rather than re-running the
-flow's version of the same ceremony. Precedence is not only subtraction: a repo
-gate can also require wider verification than the focused consumer proof in
-`verification-before-completion`. Existing scope and delivery authorization carries forward. Independent review
-before PR-or-merge follows the explicit waiver/repository exceptions below.
+Follow repository worktree, test and completion rules, including any wider
+proof they require. Retain existing scope and delivery authority.
 
 ## The flow at a glance
 
@@ -154,23 +136,13 @@ prove the deliverable the way its real consumer would exercise it, and
 record the evidence. The protocols are checkpoints, not reading
 assignments: load one when its moment arrives, not preemptively.
 
-**Cost and authority:** two pieces are always-on:
-`verification-before-completion` at every done-claim, and the comment trim
-followed by the applicable adversarial reviews (code quality; test quality for
-logic or tests; behavior and contracts through `contract-review` for observable
-behavior, consumer contracts or cross-component wiring) once the implementation is complete and about to ship
-through a PR or the repo's delivery process. Both are default-on
-and stop only for an explicit user decline or a superseding repo process.
-Focused `empirical-proof` is part of the verification gate for behavioral
-changes. Reuse adequate evidence for unchanged relevant state; select the
-smallest real consumer check that supports the claim. It does not automatically
-add a full suite, recording, agent team, or permanent harness. A blocked route
-leaves verification incomplete and names the attempts and concrete gap while
-independent work continues. Explicit user declines and superseding repo rules
-still apply, and no verification rule grants external-write authority.
-Broad `qa-sweep` remains user-optioned: offer it and run only on an explicit
-ask, immediate or standing. Research, document edits, and narrow test/build
-status claims use evidence appropriate to their deliverable.
+For changed behavior, use the smallest real consumer check that supports
+the claim. Reuse evidence for unchanged relevant state. A blocked route
+leaves verification incomplete. Name the attempts and gap, then continue
+independent checks. Verification grants no external writes and adds no
+automatic full suite, recording, agent team or permanent harness. Offer
+`qa-sweep` and run it only on an explicit immediate or standing request.
+Use appropriate evidence for research, documents and narrow build or test claims.
 
 ## Temporary artifacts and their lifecycle
 

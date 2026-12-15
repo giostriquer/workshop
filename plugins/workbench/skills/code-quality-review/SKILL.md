@@ -107,30 +107,23 @@ scope states it. Findings outside it are classified, not chased:
 
 ## Bounded correction review
 
-Use one initial review round plus focused correction verification. The implementer owns
-fixes and focused tests; the independent reviewer owns closure of blocking findings.
-This section is the reviewer's half. The dispatching session's half (what it
-returns, which reviewers see a later delta, when it holds delivery) is in
-`receiving-code-review`.
+The implementer fixes and tests. You own confirmation of blockers.
+`receiving-code-review` covers the dispatcher's part.
 
-1. **Close blockers yourself.** A follow-up arrives in the same reviewer session
-   with finding IDs, the reviewed and current revisions, the correction delta
-   and focused test evidence, including evidence-based rejections. A one-line
-   correction or passing test does not close a blocker without reviewer
-   confirmation. A replacement reviewer works from the prior findings,
-   dispositions and rejections.
-2. **Keep follow-up focused.** A follow-up pass's focus is the open blockers,
-   the correction delta (the change since the last reviewed revision), and the
-   callers, contracts, and behavior it affects, plus the full affected scope
-   when a correction broadly invalidates the initial review. Trace outside
-   changed lines when needed to assess effects. New blockers need a concrete
-   failure path, violated requirement, or demonstrated material maintainability
-   consequence. Cosmetic preferences, alternative designs alone, and unrelated
-   cleanup remain advisory or follow-up work. On a follow-up pass, the reviewer
-   labels a finding outside this focus out-of-scope (follow-up) unless it proves
-   the change unsafe or incorrect as shipped, which still blocks: an
-   out-of-scope finding never makes the verdict ISSUES_FOUND, never justifies
-   another pass, and never holds delivery.
+1. **Continue the same reviewer session.** Check open IDs, previous and
+   current revisions, correction diff, focused tests and evidence-based
+   rejections. A replacement reviewer needs the same record. No change or
+   passing test closes a blocker without confirmation.
+2. **Separate new findings from prior IDs.** Group symptoms by root cause.
+   Reproduce an executable counterexample when safe and feasible. Keep sound
+   static evidence and label any untested assumption. Follow the delta through affected
+   callers, contracts and behavior, even outside changed lines. Revisit the
+   full affected scope if the correction invalidates the initial review.
+   New blockers need a concrete failure path, violated requirement or material
+   maintainability consequence. Preferences, alternative designs and unrelated
+   cleanup remain advisory or follow-up. Label other discoveries out-of-scope
+   unless they prove the change unsafe or incorrect as shipped. Out-of-scope
+   items never change the verdict, trigger a pass or hold delivery.
 3. **Answer a delta outside this review's ground in one line.** After this
    review's PASS, a later delta is this review's only when it changes structure
    outside the lines a finding named: a file, function, type or module added,

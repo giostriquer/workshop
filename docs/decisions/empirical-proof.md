@@ -225,3 +225,9 @@ whose check already used the trigger. Three cases whose evidence never touched
 the trigger gained one check each: a rerun of the original input, a real
 interaction in a scratch build, or pre-fix runs of stand-in probes. That cost is
 the intended effect.
+
+## Keep the observation usable (2026-12-15)
+
+An initialized environment can hide a setup failure. A link can disappear
+with its temporary home. Check the claimed setup path and read back retained
+evidence after cleanup when handing it off.

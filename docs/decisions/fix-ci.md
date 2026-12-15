@@ -337,3 +337,10 @@ One scenario probe covered the parent's side: it filled all seven slots of the
 dispatch block, sized the deadline from the last successful run, answered a
 `pending` verdict with a `Resume` on the same state file and a new deadline,
 and reported a second unchanged `pending` as a stalled run without resuming. It ran once, in a fresh context on Opus 5.5, before the last round of review corrections: regression evidence for this scenario, not a reliability estimate.
+
+## Keep approval evidence separate from failures (2026-12-15)
+
+An approval gate can look like a stalled or failed check. The parent can
+identify it only from current repository evidence. Keep the raw verdict,
+run and attempt alongside the blocker so an earlier attempt cannot supply
+the diagnosis or erase an independent failure.

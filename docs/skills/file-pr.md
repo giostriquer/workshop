@@ -117,6 +117,14 @@ end state until its cause and decision are written. It stops at green and
 mergeable with that section complete, when a CI cause exhausts its two fix
 attempts, or when a genuine blocker prevents delivery, and reports why.
 
+**Which state will the PR open in?**
+
+A new PR opens ready for review unless you specifically requested a draft for
+that target. An update preserves the existing state and auto-merge setting.
+Changing draft status needs its own authorization. The agent checks the head
+and draft flag together after the write and reports any mismatch. A pause
+suspends the affected writes, even when the earlier authorization is valid.
+
 ## Common questions
 
 **What makes a useful title?** It tells a reader what this particular PR changes
@@ -303,7 +311,7 @@ several candidates or the template requires one.
   without loading `file-pr`.
 - The PR URL arrives before the tending report.
 - The report, in the session's required handback format or verdict-first, gives
-  the end state (green and mergeable, merged, still red, conflicted, or blocked),
+  the observed head, draft state, CI result and mergeability or terminal state,
   gate results, fixes, attempts and re-syncs.
 - A PR whose head ran CI jobs has one `## CI run time` section, last in the
   body above any footer, for the current head, with every line complete.

@@ -127,6 +127,13 @@ checks should be seen through to green.
    there is a new cause with its own two attempts; the same check failing after
    its second fix ends the loop.
 
+**Why did the agent stop for approval?**
+
+An explicit approval requirement for the current head and attempt pauses
+that step. The report names the gate, link and approver when known, alongside
+the watcher verdict, observed model, run and attempt. A job name or a
+pending status alone is insufficient. Independent failures still get diagnosed.
+
 ## Common questions
 
 **What stops duplicate watches or stale runner results?** Every invocation and

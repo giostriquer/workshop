@@ -69,6 +69,10 @@ The report leads with what was verified, what failed, or what could not be
 checked. It names the unrun cases and any temporary resources left running.
 A failed result stays visible when an authorized repair and new check follow.
 
+When first-run setup is part of the change, check it from a clean start.
+For a handoff, reopen the evidence after teardown so the next person can
+still inspect it.
+
 ## Common questions
 
 For performance claims, evidence includes workload and configurations, completed

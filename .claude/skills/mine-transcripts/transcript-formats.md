@@ -84,7 +84,8 @@ and are never parsed.
   `token_count` carries `info.total_token_usage`, cumulative per thread, where
   `input_tokens` includes `cached_input_tokens`.
 - **`response_item` `message`, role user**: `internal_chat_message_metadata_passthrough.content_item_kinds`
-  says what it is. `user.text` is a typed prompt; `skills.selected_skill_instructions`
+  describes the content. `user.text` can be a typed prompt or a relay.
+  `skills.selected_skill_instructions`
   is a `$skill` mention with `<name>` and `<path>`; `goal.internal_context`,
   `agents_md.instructions` and `environments.environment_context` are injected.
 - **`response_item` `function_call` / `custom_tool_call`**: `exec`, `exec_command`,

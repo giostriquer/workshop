@@ -27,6 +27,14 @@ Run from the repo root, always through the interpreter:
 Every command takes `--days N` (default 30) or `--since YYYY-MM-DD [--until YYYY-MM-DD]`
 (local dates, inclusive) and `--host claude|codex|all`. `--help` lists the rest.
 
+## Reading friction
+
+Keep the weekly totals for comparison. Use the `likely-operator` row for
+candidate corrections. `relay` identifies handoffs, reports and posts by
+their opening envelope. `uncertain` covers missing provenance, long pastes,
+quotes and fenced examples. Anyone can paste a relay. Inspect flagged text
+locally before attributing intent. A keyword hit alone proves no correction.
+
 ## Reading the reviewer table
 
 - One table each for `tq` (test-quality-reviewer), `cq` (code-quality-reviewer),
@@ -98,7 +106,7 @@ change there, with placeholder strings only, and run from the repo root:
 | --- | --- |
 | Writing a one-off parser for a new question | Add a subcommand; the schema work is done |
 | Quoting a median from a run still in progress | The newest rows grow as runs finish; rerun and say when |
-| Reporting friction flags as corrections | They are regex candidates and a lower bound (a hand-read Codex sample held about three corrections per flag); read them with `--local-detail` first |
+| Reporting friction flags as corrections | Compare sources and read candidates locally with `--local-detail` before drawing conclusions |
 | Reading a trend off a week marked `*` | That week is partial; pick `--since`/`--until` on whole weeks or compare equal spans |
 | Comparing Claude and Codex numbers directly | Compare within a host |
 | Pasting `--local-detail` output into a note | Quote the default output only |

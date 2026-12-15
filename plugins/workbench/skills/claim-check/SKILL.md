@@ -208,7 +208,9 @@ buries the verdict). It has three parts and nothing else:
    plus where to start when there is one. The substance follows as short
    labeled bullets: one per candidate direction with its one-line trade-off
    (mark the recommendation when you have one), one per gotcha, dependency, or
-   open unknown, each anchored to the relevant code or docs.
+   open unknown, each anchored to the relevant code or docs. Include material
+   consumers checked and cleared, with the observation or negative search
+   that supports each. Leave unexamined consumers explicit.
 
 `confirmed-but-blocked` is not a sixth bucket. It is a `confirmed` verdict whose
 **Readiness** call opens `blocked` and names what blocks it: surface that when it

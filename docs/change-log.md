@@ -8,6 +8,26 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.71.0: 2026-12-15
+
+- **Use Astra 6.3 in the fleet table and CLI example.** Each illustrative capability grade is half a point above Fable 5.2. Cost stays at 4 and existing Sol dispatches stay pinned. ([decision](decisions/model-reference.md#astra-63-2026-12-15))
+- **Open authorized new PRs ready for review.** Draft instructions apply only to the specified PR. Updates preserve existing draft and auto-merge choices and check the live head and draft state. ([decision](decisions/file-pr.md#choose-pr-state-before-publishing-2026-12-15))
+- **Carry scoped pauses through delivery.** Record the affected action, owner and latest release instruction so independent work can continue. Verify the delivered head, PR state and published CI times before recommending merge. ([decision](decisions/epic-orchestration.md#carry-publication-scope-through-delivery-2026-12-15))
+- **Show what the implementation lane tested.** The handoff identifies the consumer, revision, observation, result, retained evidence and remaining gaps. ([decision](decisions/epic-implementation.md#show-the-proof-in-the-handback-2026-12-15))
+- **Keep verification evidence usable.** Shorter completion checks cover clean setup when claimed and confirm that shared evidence still opens after cleanup. ([decision](decisions/empirical-proof.md#keep-the-observation-usable-2026-12-15))
+- **Tie CI results to the observed run and attempt.** The watcher rejects mismatched reruns. A confirmed approval hold preserves the raw verdict and any independent failures. ([decision](decisions/fix-ci.md#keep-approval-evidence-separate-from-failures-2026-12-15))
+- **Explain skipped scope reviews.** Record the reason and supporting evidence after one advisory attempt. A skip leaves the review unverified and allows delivery to continue. ([decision](decisions/scope-review.md#distinguish-unavailable-opinions-2026-12-15))
+- **Keep review findings traceable.** Follow existing blocker IDs through corrections and record newly discovered defects separately. ([decision](decisions/code-quality-review.md#keep-follow-up-evidence-attributable-2026-12-15))
+- **Separate mutation coverage from test defects.** Report incomplete or unavailable runs explicitly. Runner-specific counts now sit beside the tool instructions. ([decision](decisions/test-shape-and-mutation-review.md#separate-run-limits-from-test-defects-2026-12-15))
+- **Show which consumers passed a claim check.** Cite the test or search that cleared each material candidate. ([decision](decisions/claim-check.md#account-for-cleared-consumers-2026-12-15))
+- **Keep proposals and debugging focused.** For bounded work, pair the inferred goal with the proposed edit. Test the premise before another fix. The waiting helper now accepts the one-argument examples. ([decision](decisions/workbench-system.md#test-the-premise-and-simplify-bounded-proposals-2026-12-15))
+- **Check state ownership before adding locks.** Trace competing writers and retries after a lost acknowledgment. ([decision](decisions/workbench-system.md#check-ownership-before-serialization-2026-12-15))
+- **Avoid duplicate guidance in self-audits.** Identify the action a proposed rule would change and check why existing guidance was missed. ([decision](decisions/self-audit.md#require-a-changed-action-2026-12-15))
+
+## toolkit 0.24.1: 2026-12-15
+
+- **Run one decision interview per request.** Grilling answers factual questions directly and waits for a candidate selection after an architecture survey. Dependent questions wait for their prerequisites. ([decision](decisions/mattpocock-skills.md#one-interview-per-request-2026-12-15))
+
 ## workbench 0.70.3: 2026-12-03
 
 - **Correct the Antigravity notes in the `workbench` README.** The README said Antigravity does not load the review agents. It now says the six agents register as subagents through `agents.json` from `.antigravity-plugin/agents/`, as they have since 0.70.0, and names `agy plugin install`.
@@ -71,12 +91,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 
 - **Give the Bazel mutation runner a help.** `rust-mutants-runner.mjs --help` or `-h` prints the usage, every option, the verdicts and the exit codes, and exits 0; the same flags after `--` still go to Bazel. A wrong or missing option exits 1 and says to run with `--help`. The slot helper runs the runner's `--help` at once, as a listing. ([decision](decisions/mutation-scope-and-budget.md#rust-built-by-bazel-with-no-cargo-manifest-2026-11-11))
 - **Test the runner's budget guard exactly.** The rule that no mutant starts which the slowest one so far would carry past `--budget` now counts whole milliseconds on a clock its tests replace, so a guard that rounds a mutant's time, moves the boundary by a millisecond or mixes seconds with milliseconds fails a test; the real-time test could not tell a rounded guard apart. That test also no longer assumes mutants take equal time, which failed it on a heavily loaded machine. ([decision](decisions/mutation-scope-and-budget.md#rust-built-by-bazel-with-no-cargo-manifest-2026-11-11))
-
-## workbench 0.66.0: 2026-11-11
-
-- **Mutation-test Rust that Bazel builds with no Cargo manifest.** `test-quality-review` bundles `scripts/rust-mutants-runner.mjs`: cargo-mutants only lists the mutants, from a scratch copy of the crate under a stand-in `Cargo.toml`, and Bazel tests each one in the review's copy, which gets the file restored and its digest checked after every mutant. Only a crate with no `Cargo.toml` up to the repository root, in a repository with Bazel files, takes this route; every crate with a Cargo manifest keeps `cargo mutants --in-place`, even when Bazel also builds it. The run keeps to changed lines (`--base`, or `--in-diff` where the copy has no git), at most 10 mutants and a budget the runner enforces, and the Mutation run line reports `CAUGHT`, `MISSED`, `TIMEOUT`, `UNVIABLE` and the inconclusive outcomes. ([decision](decisions/mutation-scope-and-budget.md#rust-built-by-bazel-with-no-cargo-manifest-2026-11-11))
-- **Queue the Bazel runner and clean up after it.** The slot helper counts the runner as a campaign and its `--list` as a listing. The reviewer shuts the copy's Bazel server down when the lane ends, and whoever removes the copy first runs `bazelisk clean --expunge` in it, since Bazel keeps that build tree outside the copy; `receiving-code-review` says so for the session's removal. `test-driven-development` names the runner among the sweeps that belong to the review. ([decision](decisions/mutation-scope-and-budget.md#rust-built-by-bazel-with-no-cargo-manifest-2026-11-11))
-
-## workbench 0.65.1: 2026-11-10
-
-- **Pin test-quality review and the comment trim to Opus 5.5 on Claude Code.** `test-quality-reviewer` and `comment-trimmer` name `claude-opus-5-5` in place of the `opus` alias, so all five Opus agents carry the same exact model and a new Opus release reaches none of them until the pin is edited. Effort stays `xhigh`, dispatch is still by name with no model override, and the Codex `gpt-6.1-sol` pin is unchanged. ([decision](decisions/model-reference.md#test-quality-review-and-comment-trim-pin-opus-55-2026-11-10))

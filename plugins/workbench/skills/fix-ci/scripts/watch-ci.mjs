@@ -37,10 +37,21 @@ function array(value, label) {
   return value;
 }
 
+function runCheck(run) {
+  const row = check({ ...run, name: run.name || `Run ${run.databaseId}` });
+  if (Number.isSafeInteger(run.attempt) && run.attempt > 0) {
+    row.runId = run.databaseId;
+    row.attempt = run.attempt;
+  }
+  return row;
+}
+
 function runChecks(run, sha) {
   if (run.headSha !== sha) throw new Error('Workflow run belongs to another revision');
-  const jobs = array(run.jobs, 'Workflow jobs').map(check);
-  return [check({ ...run, name: run.name || `Run ${run.databaseId}` }), ...jobs];
+  const jobs = array(run.jobs, 'Workflow jobs').map(job => ({
+    ...check(job), runId: run.databaseId, attempt: run.attempt,
+  }));
+  return [runCheck(run), ...jobs];
 }
 
 function summary(state, status, reason) {
@@ -135,7 +146,7 @@ async function snapshot(state, read) {
       if (!latest.has(key) || latest.get(key).databaseId < run.databaseId) latest.set(key, run);
     }
     const selected = [...latest.values()].filter(run => String(run.databaseId) !== c.rerun);
-    const summaries = selected.map(run => check({ ...run, name: run.name || `Run ${run.databaseId}` }));
+    const summaries = selected.map(runCheck);
     rows = [...summaries];
     state.checks = rows;
     if (rows.some(row => row.bucket === 'fail')) return summary(state, 'failed', 'Workflow failed');
@@ -151,13 +162,18 @@ async function snapshot(state, read) {
     state.checks = rows;
     if (rows.some(row => row.bucket === 'fail')) return summary(state, 'failed', 'Another check failed during the rerun');
     const run = await read(['run', 'view', c.rerun, ...repo, '--json', `${RUN_FIELDS},jobs`]);
-    if (run.headSha !== c.sha || !Number.isSafeInteger(run.attempt)) throw new Error('Rerun identity is not verified');
+    if (run.headSha !== c.sha || String(run.databaseId) !== c.rerun ||
+        !Number.isSafeInteger(run.attempt) || run.attempt < 1) {
+      throw new Error('Rerun identity is not verified');
+    }
     if (run.attempt <= c.afterAttempt) {
       rows.push({ name: `Run ${c.rerun}: awaiting a newer attempt`, bucket: 'pending', link: run.url || '' });
     } else {
       const attempt = await read(['run', 'view', c.rerun, ...repo, '--attempt', String(run.attempt),
         '--json', `${RUN_FIELDS},jobs`]);
-      if (attempt.attempt !== run.attempt) throw new Error('Rerun attempt changed during the snapshot');
+      if (String(attempt.databaseId) !== c.rerun || attempt.attempt !== run.attempt) {
+        throw new Error('Rerun identity or attempt changed during the snapshot');
+      }
       const current = runChecks(attempt, c.sha);
       const retained = array(run.jobs, 'Workflow jobs').map(check)
         .filter(job => job.bucket === 'pass' && !current.some(row => row.name === job.name));

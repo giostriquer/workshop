@@ -184,7 +184,7 @@ def _user_message(th, raw, ts, keep_text):
     legacy = not kinds and texts and not texts[0].startswith("# AGENTS.md")
     # A text that still opens with a tag is machine-sent: <heartbeat> automations, picker replies.
     if (human or legacy) and text and not text.startswith("<"):
-        th.note_prompt(ts, text, keep_text)
+        th.note_prompt(ts, text, keep_text, typed=bool(human))
 
 
 def _contract(th, payload):

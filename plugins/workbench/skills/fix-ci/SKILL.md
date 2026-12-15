@@ -82,17 +82,12 @@ Host notes, of which only the first is Claude Code behavior:
 - **Other hosts.** The parent dispatches the watcher and waits for its return
   through the host's mechanism; it does not poll `gh` itself.
 
-**One watcher per pinned head.** Reading the state and watching it are one
-dispatch, not two. Never dispatch a second watcher on a head whose watcher is
-still running or has returned red; the checks it listed as pending are not
-watched further, since they rerun on the next head. A re-watch after a push is
-a new head and therefore a new watcher. The step 5 rerun is the one same-head
-re-watch: step 5 dispatches one watcher for the head, naming the rerun's run
-id and the attempt that failed, and that watcher waits for the new attempt,
-then watches every check on the head. No other second watcher on a red head.
-A `Resume` dispatch (step 2) continues a saved watch that ended `pending` or
-`blocked` by failed reads; it is the same watch, not a second one.
-The runner additionally shares ownership across filenames for the same target,
+**One watcher per pinned head.** One dispatch reads and watches. Never
+duplicate a live watch or wait for the remaining checks after red. A fix
+push starts a new head. Only a step 5 rerun re-watches red on the same
+head, naming the run ID and failed attempt so the watcher waits for the new
+attempt and watches every check. A step 2 `Resume` continues a saved
+`pending` or read-error `blocked` watch. Preserve the saved target,
 including its GitHub host. A resume with a changed `GH_HOST` is blocked.
 A `watching` response names the original owner's state file: await that owner's
 handback, or report an unavailable owner rather than polling it. A `resumable`
@@ -142,17 +137,18 @@ is not polling and the parent runs it itself.
      Report green only when the caller's known required checks also passed on
      the target SHA.
      Unspecified required coverage is a reported gap, not proof of merge readiness.
-   - Pending → the bundled command polls the PR state and its checks every
-     thirty seconds (including child jobs for branch-only CI),
-     within its bounded window. Completed job details are cached only while fresh
-     metadata matches their SHA, run and attempt; running jobs are still read.
-     Rate limiting pauses reads within the same deadline. **The watcher returns at the first failed check or
-     job, a merge conflict, or the moment the PR merges or closes**, naming the check or the
-     state and listing the checks still pending. Neither the watcher nor the parent waits for the
-     remaining checks: any check still running when the fix is pushed reruns
-     on the new head anyway, so waiting buys nothing and a failure visible in
-     the first minute is acted on in the first minute.
-   - `pending` at the deadline → dispatch a `Resume` for the same head with
+   - The runner polls every 30 seconds, including child jobs. Rate limits
+     consume the same deadline. Only completed details with matching SHA,
+     run, attempt and state can be reused. Act on the first failure.
+   - **Approval holds.** Keep the runner verdict. Before treating a pending
+     or failed check as an approval gate, verify the repository or provider
+     explicitly requires approval on this head and attempt. A name, `waiting`
+     or `action_required` alone proves nothing. Report the affected step as
+     blocked with its link, approver (or unknown) and release condition.
+     Never approve, rerun or patch around it. Diagnose independent failures.
+     A released pending watch uses `Resume`. Recheck a terminal result against
+     fresh evidence before claiming progress.
+   - Other `pending` at the deadline → dispatch a `Resume` for the same head with
      the returned state file and a new `Deadline` sized the same way. The
      runner keeps the saved target and expected checks. A resumed watch that returns `pending` again with the same
      pending checks, none newly settled, is a stalled run: report it with the
@@ -165,7 +161,8 @@ is not polling and the parent runs it itself.
      no passing check is a verdict: report it.
    - Old-head, missing, cancelled, or superseded checks → report that state,
      not green. A new push requires a newly pinned target SHA.
-3. **Red → the parent collects evidence.** GitHub Actions: `gh run view <run-id>
+3. **Red → the parent collects evidence.** Exclude confirmed approval holds
+   from repair and rerun decisions. GitHub Actions: `gh run view <run-id>
    --log-failed` and read the failing step's actual output. External checks: surface
    the link; if the cause isn't reachable from the repo, report rather than guess.
 4. **Diagnose in repo context.** The branch's own recent commits are the prime
@@ -257,8 +254,10 @@ is not polling and the parent runs it itself.
 
 ## Output
 
-- Final CI verdict (green / conflicted / still red / pending / superseded / blocked), target
-  SHA, expected checks, watcher model, and PR/run link. Name the immediate next step.
+- Give the CI verdict, pinned and observed SHA, required coverage, PR/run
+  link, run ID and attempt, actual watcher model and next step. Mark unavailable
+  values unknown. Connect each resume to its saved watch. Keep approval holds
+  distinct from defects and unknown states unverified.
 - Per attempt: what failed, the root cause, and what changed (files + commit).
 - Per rerun: the job and its step 5 row. For another owner's broken test, add
   the test's name, its failure and the run link, as a defect that still needs

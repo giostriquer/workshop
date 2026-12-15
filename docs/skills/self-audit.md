@@ -67,6 +67,10 @@ paste-ready block per proposal with the skill and version, the exact
 instruction or dispatch line, observed versus intended behavior, and the
 transcript pointer. A finding without a transcript citation is dropped.
 
+A useful proposal names what the agent would do differently next time.
+When guidance already covers the case, look for why the session missed it
+before adding another rule.
+
 ## Common questions
 
 **Can a session grade itself honestly?**

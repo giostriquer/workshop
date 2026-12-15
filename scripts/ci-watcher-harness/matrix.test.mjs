@@ -460,6 +460,19 @@ test('a rerun ignores old linked failures until a newer attempt exists', async (
   ]);
 });
 
+for (const stage of ['listing', 'detail']) {
+  test(`a rerun with the wrong run ID in its ${stage} cannot certify the requested attempt`, async () => {
+    const r = rig([args => {
+      if (args[0] === 'pr') return pr();
+      const current = args.includes('--attempt') ? 'detail' : 'listing';
+      return run({ attempt: 2, databaseId: stage === current ? 12 : 11 });
+    }], { rerun: '11', afterAttempt: 1 });
+    const result = await watch(r.state, r.deps);
+    assert.equal(result.status, 'blocked');
+    assert.match(result.reason, /identity|attempt/i);
+  });
+}
+
 test('an old rerun attempt cannot pass just because an unrelated check passed', async () => {
   const r = rig([args => args[0] === 'pr' ? pr([check('other')]) : run()],
     { rerun: '11', afterAttempt: 1, deadline: 1060 });
@@ -1357,4 +1370,14 @@ test('resuming a copied snapshot returns the registered owner terminal evidence'
   assert.equal(verdict.stateFile, state);
   assert.equal(readFileSync(trace, 'utf8').trim().split('\n').length, 2);
   assert.equal(JSON.parse(readFileSync(fixture, 'utf8')).length, 1);
+});
+
+test('a pending check carries its observed run and attempt without inferring an approval', async () => {
+  const waiting = run({ status: 'waiting', conclusion: null, attempt: 3,
+    jobs: [check('approval', null, { status: 'WAITING' })] });
+  const r = rig([pr([check('CI', null, { detailsUrl: link })]), waiting, waiting], { deadline: 1001 });
+  const result = await watch(r.state, r.deps);
+  assert.equal(result.status, 'pending');
+  assert.deepEqual(result.pending.map(({ name, runId, attempt }) => [name, runId, attempt]),
+    [['CI', 11, 3], ['approval', 11, 3]]);
 });

@@ -253,26 +253,12 @@ Follow-up pass: [0 initial, or the follow-up's number]
 - Coverage target: [project target or "not declared"]
 - CRAP target: [project target or "default <= 6"] / availability: [artifact summary]
 - Notes: [short metric caveat, or "metrics absent; qualitative review performed"]
-- Mutation run: [tool/version, runner, mutation scope, test scope, estimate
-  (mutants × baseline ÷ concurrency) and any narrowing, setup and run
-  commands, lane time as minutes of the round's budget, report path and outcome
-  counts; Stryker: killed / timeout / survived /
-  no coverage (unavailable with the command runner) / errors; mutest-rs:
-  detected / timed out / crashed / undetected / total per target; cargo-mutants,
-  with the reason mutest-rs could not run:
-  caught / missed / timeout / unviable, timeout reasons and inconclusive outcomes,
-  with fresh and reused results separated; Bazel runner: the same four, then not
-  applied / not run / inconclusive with Bazel's exit; and any campaign wait in minutes and
-  whether the process listing could see other sessions; or "partial: <covered
-  scope> / <uncovered scope>" when the budget, the estimate rule, the wait limit
-  (a busy host included) or a handback stopped the lane, or shared-host timeouts
-  left lines unproven; or "blocked: <failure, attempted repair, remaining
-  scope>", naming the platform and a capable host's command when this host
-  cannot build it, or the host and run id when its results came back; or
-  "blocked: dispatch restriction <the dispatch's words>"; or
-  "waived: <authority and scope>"; or
-  "not applicable: <source evidence of no executable behavior, or files the
-  tool does not parse>"]
+- Mutation run: [tool/version, runner, mutation and test scope, estimate and
+  narrowing, setup and run commands, lane minutes against budget, wait and
+  process visibility, report path, outcome counts per the mutation reference.
+  Otherwise give partial (covered / uncovered), blocked (failure, attempted
+  repair and remaining scope or exact dispatch restriction), waived (authority
+  and scope) or not applicable (source evidence). Keep any measured results.]
 - Workspace preservation: [verified against pre-run staged, unstaged, and untracked
   state and isolated runtime destinations; or "unresolved: <paths and reason>";
   or "not applicable: no setup or run"]
@@ -303,8 +289,10 @@ Follow-up pass: [0 initial, or the follow-up's number]
   merge, the required run is complete or `partial` within its budget and wait
   limit, or is `not applicable` or `waived` by rule, and workspace preservation
   is verified after setup or runs.
-- `ISSUES_FOUND` - at least one such issue, a required run that never happened
-  (`blocked`), or unresolved mutation workspace preservation.
+- `ISSUES_FOUND` - a concrete test weakness, a required run that never happened
+  (`blocked`), or unresolved mutation workspace preservation. Label an execution
+  or preservation blocker separately from behavioral defects. A bounded partial
+  run or timeout alone creates no issue.
 - Observations and Strategy notes are non-blocking unless explicitly tied to an Issue.
 
 ## Refuse combined-review dispatches

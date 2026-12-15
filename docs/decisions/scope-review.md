@@ -161,3 +161,9 @@ lands in the work scope's scratch folder and is retired with it. The operator
 asked to drop the flag. A direct review now leaves an ordinary Muse session,
 which also holds the content of every read and search result, so the breach
 report names Muse's session log alongside the saved events.
+
+## Distinguish unavailable opinions (2026-12-15)
+
+Quota exhaustion, timeouts, policy breaches and stale reports need different
+follow-up. A category and evidence pointer in the existing skip reason preserve
+that distinction without a retry or an extra gate.

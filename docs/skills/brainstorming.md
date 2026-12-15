@@ -33,7 +33,7 @@ you can override it.
 | Path | What it is | What you get |
 | --- | --- | --- |
 | **Spike** | An explicit feasibility investigation ("quick and dirty is fine"); the output is an answer, not code | The probe in two or three sentences, then a recommendation. Anything built is throwaway. No design doc, no route pick. |
-| **Bounded** | A well-scoped change to existing code (a flag, a small endpoint, a one-file fix), or a small new project with settled choices | Key questions, a short design **in chat**, then the route. No design doc. |
+| **Bounded** | A well-scoped change to existing code (a flag, a small endpoint, a one-file fix), or a small new project with settled choices | Goal, proposed change and test together **in chat**, then the route. No design doc. |
 | **Architectural** | Substantial unresolved structure, or changes to interfaces others depend on | Questions, approaches, a sectioned and written design, self-review, your review, the route. |
 
 Classification follows actual constraints and interfaces, not familiarity with
@@ -58,18 +58,16 @@ start an architecture survey or grilling interview.
 
 ## The dialogue
 
-Bounded work stops at context, a few questions, and the in-chat design;
-approaches onward are architectural depth.
+For bounded work, the agent pairs a well-supported inference about your goal
+with its proposed edit. It asks only when the answer would change the result.
 
 **Understanding the idea.** It reads files, docs, and recent commits first. A
 request spanning multiple independent subsystems is flagged immediately and
 decomposed before any detail work; each sub-project gets its own design, route,
 and implementation cycle. Independent questions are batched, dependent ones
 stay sequential, and anything the codebase can establish it answers itself.
-Until you have said what you want the thing for, it asks that as an open
-question with no options attached, in one plain-text message with any
-questions whose choices it can name, and waits for your reply. Each question
-says what your answer would change.
+When the purpose is unclear and affects the design, expect an open question
+alongside any independent choices and an explanation of what each answer changes.
 
 **Exploring approaches.** Weak alternatives are dropped first. Two or three
 that remain, with trade-offs, recommendation first; or one, with the reason

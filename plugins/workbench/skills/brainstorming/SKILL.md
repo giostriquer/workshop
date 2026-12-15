@@ -5,34 +5,20 @@ description: Use when designing a feature or refactor, making architectural deci
 
 # Brainstorming Ideas Into Designs
 
-Help turn ideas into fully formed designs through natural collaborative dialogue.
-
-Start by classifying how much process the request actually needs, then work that
-path: understand the context, refine the idea, present a design, get the user's
-approval, and hand them the route decision.
-
-**Rule:** resolve outcome-changing design choices before dependent implementation.
-Existing approval or a request that already settles the design remains valid; do
-not ask again merely because this skill was loaded. Continue independent work
-while a needed decision is pending.
+Resolve choices that affect the outcome before dependent work. Preserve
+settled decisions and approvals. Continue independent work.
 
 ## Three paths
 
-Before the first question, classify the request and say the classification out
-loud: "this looks bounded, so I'll present a short design here rather than write
-one up", so the user can override it.
+Name the path before asking questions so the user can redirect it.
 
-- **Spike**: an explicit feasibility investigation ("is this feasible?", "quick and
-  dirty is fine") whose output is an answer, not code you keep. Present the
-  question and what you'll try in two or three sentences, confirm any unresolved scope, then find
-  out as cheaply as correctness allows. No design doc. Report findings as a
-  recommendation, and label anything you built throwaway.
-- **Bounded**: a well-scoped change to code that already exists here: a new
-  flag, a small endpoint, a one-file fix. Understanding the *kind* of app is not
-  enough: ground the change in actual constraints and interfaces. A small new
-  project can also be bounded when those choices are settled. Ask the
-  clarifying questions that matter, present a short design **in chat** (a few
-  sentences to a few short paragraphs), and ask only for unresolved decisions. No design doc.
+- **Spike**: for a feasibility question, state the question and cheapest
+  reliable probe in two or three sentences. Resolve gaps in scope, investigate
+  and recommend. Label experimental work throwaway. No design document.
+- **Bounded**: for a small change or project with settled interfaces, inspect
+  the actual constraints. Present the inferred goal, proposed change, affected
+  files and test together in chat. Ask only about unsettled choices that
+  would change the result. No design document.
 - **Architectural**: projects or subsystems with substantial unresolved structure, changes that restructure how
   components fit together or alter interfaces others depend on. The full process
   below: questions, approaches, sectioned design, a written design, self-review.
@@ -64,17 +50,9 @@ loads design guidance, not the user-invoked architecture survey or grilling.
 
 ## Where this sits in the workbench flow
 
-- **Scope:** features, refactors, and architectural decisions with unsettled design choices get this treatment. Confirmed small
-  fixes (e.g. a bug an audit already pinned down) skip it; work whose design was
-  already settled elsewhere skips it. Entering does not mean the full ceremony:
-  the path classification above decides how much, and most bounded work is a few
-  questions and a short design in chat.
-- **Entering from an idea:** ground the idea first: a couple of questions, most
-  answerable from the codebase itself. Brainstorming owns the rest: the
-  questions only the user can answer (intent, priorities, taste, constraints the
-  code doesn't record).
-- **Entering from an audit:** the findings and the user's confirmed flags are
-  your context: don't re-derive them.
+- Skip confirmed small fixes and settled designs. Reuse accepted audit
+  findings. For new ideas, check the code first and leave questions about
+  intent, priorities, taste or missing constraints to the user.
 - **Resolve the route under existing authorization:** **direct** implements from
   session context; **plan** uses the user's planning mechanism (plugin/repo skill,
   repository convention, or harness plan mode). Follow an already chosen
@@ -98,20 +76,7 @@ loads design guidance, not the user-invoked architecture survey or grilling.
 
 ## Process
 
-Classify first, announce the path, then work the checklist for that path in
-order.
-
-**Spike:** explore just enough to frame the probe → present the question and
-probe plan in two or three sentences → resolve missing scope if any → investigate as cheaply as
-correctness allows → report a recommendation, labelling anything built
-throwaway.
-
-**Bounded:** explore project context (files, docs, recent commits) → ask the
-clarifying questions that matter, batching independent ones → present a short
-design in chat covering approach, files touched, and testing → resolve any
-unanswered outcome-changing decision → follow the authorized route.
-
-**Architectural:** the full sequence below.
+Use the path above. The expanded design steps apply to architectural work.
 
 ```dot
 digraph brainstorming {
@@ -147,11 +112,6 @@ digraph brainstorming {
 }
 ```
 
-The subsections below serve the bounded and architectural paths; a spike stops
-at "present the probe, resolve missing scope." Everything from **Exploring approaches**
-onward adds architectural depth. For bounded work, context plus a few questions
-plus a short in-chat design is the whole process.
-
 **Understanding the idea:**
 
 - Check out the current project state first (files, docs, recent commits)
@@ -167,12 +127,10 @@ plus a short in-chat design is the whole process.
 - **Batch independent questions** in one message. Ask sequentially when a
   later question depends on an earlier answer. Answer from the codebase what
   it can establish; spend the user's attention on missing decisions.
-- Until the user has said what they want it for, in the request or an answer,
-  ask that as a plain-text open question with no options: their own words
-  carry intent that offered options steer away from. While it is pending, ask
-  it and any questions with nameable choices in plain text in one message,
-  each choice listed with what it trades off and which you would pick, and
-  wait for the reply. Use the structured prompt once the purpose is known.
+- If the purpose is unclear and changes the design, ask an open question in
+  the user's own terms, without options. Batch independent choices with it
+  in plain text, giving trade-offs and a recommendation, then wait. When
+  purpose is settled use the structured prompt for any remaining choices.
 - Say why you are asking: what the answer would change about what gets built.
 - Focus on understanding: purpose, constraints, success criteria
 
@@ -182,8 +140,7 @@ plus a short in-chat design is the whole process.
   any that work against why the user wants it and any the existing work rules
   out. Propose the two or three that remain, with trade-offs. When there is
   one sensible way, say so and say why the others do not fit.
-- Present options conversationally with your recommendation and reasoning
-- Lead with your recommended option and explain why
+- Lead with the recommended option and explain why.
 - YAGNI ruthlessly: remove unnecessary features from every approach and design
 
 **Presenting the design:**

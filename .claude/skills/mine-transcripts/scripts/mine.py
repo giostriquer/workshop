@@ -309,6 +309,7 @@ def cmd_friction(args):
     for host in sorted({th.host for th in threads}):
         per = defaultdict(Counter)
         flags = Counter()
+        sources = Counter()
         flagged_sessions = set()
         detail = []
         for th in threads:
@@ -319,6 +320,7 @@ def cmd_friction(args):
                     per[window.week(ts)]["rejections"] += 1
             if th.origin != "main":
                 continue
+            sources.update(th.prompt_counts)
             for ts in th.interrupts:
                 per[window.week(ts)]["interrupts"] += 1
             for ts, strong, weak, length, text in th.prompts:
@@ -341,12 +343,18 @@ def cmd_friction(args):
         print(table(["week", "prompts", "flagged", "rate", "interrupts", "rejections", "pasted"], rows))
         print("flag hits: " + (", ".join(f"{k} {v}" for k, v in flags.most_common()) or "none")
               + f"; sessions with a flagged prompt: {len(flagged_sessions)}")
+        rows = []
+        for source in ("likely-operator", "relay", "uncertain"):
+            count = sources[source, True]
+            rows.append([source, count + sources[source, False], count])
+        print(table(["source", "prompts", "flagged"], rows))
         for ts, project, strong, text in sorted(detail):
             one_line = " ".join(text.split())[:200]
             print(f"  {dt.datetime.fromtimestamp(ts):%m-%d %H:%M} {project} [{','.join(strong)}] {one_line}")
     print("\nflagged = a strong pattern (negation, why, i_said, wrong, still_broken, you_didnt, revert) in the first "
-          f"600 chars of a typed prompt under {PASTE_LEN} chars; prompts include reports the user relays by paste. "
-          "Candidates and a lower bound: read them (--local-detail) before concluding. * marks a partial week.")
+          f"600 chars of a prompt up to {PASTE_LEN} chars. Weekly counts include all sources. "
+          "The split estimates message origin from host metadata and framing. "
+          "Review candidates locally (--local-detail) before attributing corrections. * marks a partial week.")
 
 
 # ---------------------------------------------------------------- spend

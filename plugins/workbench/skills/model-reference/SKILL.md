@@ -16,13 +16,13 @@ dispatches a cross-harness run on its own.
 
 ## The table
 
-**Illustrative operator scores.** The 2026-12-02 grades have no recorded
-task set or method.
+**Illustrative operator scores.** The Astra 6.3 grades are from 2026-12-15.
+The other grades were last revised on 2026-12-02. No task set or method is recorded.
 A score-based routing decision needs a calibration for the model and effort
 in use (see Calibrating a row). Until then, use available host capabilities
 and the session's current model under standing routing instructions.
 
-Scores are 1–10, higher is better.
+Higher scores are better. Scores can exceed 10.
 
 - **Cost** is subscription-limit burn, not dollars. The fleet runs on
   subscriptions, so a low cost score means "eats the weekly limit fast," not
@@ -36,7 +36,7 @@ Scores are 1–10, higher is better.
 
 | model | cost | intelligence | taste | code | speed |
 |---|---|---|---|---|---|
-| gpt-6.2-astra | 4 | 8.5 | 8.5 | 8.5 | 8 |
+| gpt-6.3-astra | 4 | 10.5 | 10 | 10.5 | 5.5 |
 | gpt-6.2-sol | 8 | 8 | 8 | 8 | 9 |
 | gpt-6-luna | 10 | 3 | 3 | 3 | 9 |
 | fable-5.2 | 2 | 10 | 9.5 | 10 | 5 |
@@ -48,10 +48,8 @@ Scores are 1–10, higher is better.
 | gemini-4-neon | 6 | 8 | 8 | 8 | 7 |
 
 **One row per model, graded at the effort that model is actually run at.**
-`n/a` there means none is recorded.
-Effort is not a separate axis here: if you change the effort you habitually
-run a model at, re-grade its row and update the column rather than adding a
-row.
+Record the effort with the calibration. If you change the effort you habitually
+use, re-grade the same row. A missing grade is shown as `n/a`.
 
 ## Calibrating a row
 
@@ -104,9 +102,9 @@ verified for the current fleet; the illustrative rows above do not establish tha
 - Routine, well-specified work → the cheap end: luna only for truly
   mechanical bulk. For routine work that needs judgment, use Sol if its
   calibrated grades meet the task's requirements.
-- Judgment-heavy, taste-critical, or silent-failure work → the frontier:
-  opus-5.5 by default, graded at or above fable-5.1 on intelligence, taste
-  and code at a fraction of the burn. For ungraded models, use the operator's
+- For judgment-heavy, taste-critical, or silent-failure work, compare the
+  strongest reachable models on intelligence and the relevant quality axis.
+  For ungraded models, use the operator's
   explicit routes or the session's current model. Putting high-tier judgment
   at the plan while a cheaper tier implements is often the better spend.
 - A shipping taste surface needs taste ≥ 7: rows below it (luna and

@@ -108,35 +108,19 @@ and running behavior. A healthy old server, installed app, PATH executable, or
 connected MCP server can still exercise old code. Git HEAD alone does not
 identify an already running process.
 
-Readiness means the affected journey is usable, not just that a process answers.
-Check required initialization, migrations, and seed data before driving it;
-a database health check can pass while application setup is still running.
-Use a surface-appropriate observation: an app window, CLI invocation, MCP
-exchange, or service response that establishes the needed state. There is no
-universal health endpoint or requirement to start with empty data. Reuse a
-suitable instance or prefer an isolated one. Restarting someone else's session
-still needs authority.
+Drive the affected journey after required initialization, migrations and seed
+data are ready. A healthy process alone cannot prove usability. If the claim
+includes installation or first run, exercise documented setup from a clean,
+isolated start. Otherwise reuse a suitable instance. Check that the observation
+would distinguish the changed behavior from the old one.
 
-Try documented setup and reasonable retries within existing task authority,
-including real local dependencies.
-Report unavailable credentials, services, platforms, or tools and continue
-independent checks. A fake dependency supports a narrower test, not proof of
-the real integration. Distinguish app failures from verifier or environment
-failures before attributing a defect.
-
-If data or another prerequisite is missing, complete authorized setup and retry
-the intended journey. If it remains unavailable, record the failed prerequisite
-and leave that check incomplete; do not weaken the journey to get a pass.
-When using a stand-in for the target, list the setup it supplies that the real
-target will not, such as preinstalled dependencies or initialized data. Those
-steps remain unverified until exercised on the real target; a passing flow in
-the stand-in establishes only the behavior it actually covered.
-
-An unavailable route leaves that behavior's verification incomplete. Name the
-attempts, concrete blocker, and remaining check; continue independent work.
-Do not stop at the first setup failure, substitute a mock for missing real
-integration evidence, or use an unauthorized account. A requirement to verify
-does not grant external-write or user-session restart authority.
+Try documented setup and reasonable retries within authority. Never use an
+unauthorized account, restart someone else's session or make an external write
+without permission. Separate verifier and environment failures from product
+failures. For a stand-in, name the steps it supplies (such as preinstalled
+dependencies) and limit the claim to what ran. A mock cannot prove integration.
+If the real route stays unavailable, report attempts, the concrete blocker and
+remaining check. Continue independent work.
 
 ## Keep evidence proportional to the claim
 
@@ -175,5 +159,6 @@ proof supports the covered behavior, not a whole-app claim.
 
 A verification-only assignment ends with findings. Existing repair authority
 allows fixes followed by a new check. Dispose of owned temporary resources,
-confirm cleanup where relevant, retain useful evidence, and report anything
-left running. Preserve user-owned sessions and data.
+preserving user sessions and data. Verify cleanup and report anything left
+running. Keep handoff evidence outside temporary resources and reopen it
+after teardown. Report a broken or missing artifact as a gap.

@@ -73,3 +73,8 @@ A lived run rendered readiness, which implementers return to, as one dense parag
 ## Bulleted verdict evidence and a prior-work status (2026-07-07)
 
 The next run wove repro cases, a root-cause chain, and a caveat into one verdict paragraph, hiding the comparison. The verdict now gives a headline and rationale, then labeled bullets per repro case, the `file:line` chain, and each caveat. Prior/parallel work opens with one status word (`clean`, `in-flight`, `related`, or `blocked`), because operators glance at it to learn whether anyone already owns the work.
+
+## Account for cleared consumers (2026-12-15)
+
+A list of risks alone leaves it unclear which consumers were checked. Cite
+the test or search that cleared each material candidate.

@@ -234,7 +234,18 @@ console.log(`\n## Intentionally dropped (FYI only): ${result.intentionallyDroppe
 for (const d of result.intentionallyDropped) {
   console.log(`- ${d.upstreamPath}: ${d.changedFiles} changed file(s); disposition stands unless the operator reopens it`);
 }
-console.log(`\n## Unmapped: ${result.unmapped.length} new upstream piece(s) needing a disposition\n`);
+console.log(`\n## Unmapped: ${result.unmapped.length} changed file(s) needing a disposition\n`);
+const counts = new Map();
+for (const { path } of result.unmapped) {
+  const parts = path.split("/");
+  const depth = parts[1] === "skills" || parts[1] === "automations" ? 3 : 2;
+  const group = parts.slice(0, depth).join("/");
+  counts.set(group, (counts.get(group) ?? 0) + 1);
+}
+for (const [group, count] of [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b))) {
+  console.log(`- ${count} file(s) in ${group}`);
+}
+if (counts.size) console.log("\n### All unmapped paths\n");
 for (const u of result.unmapped) {
   console.log(`- ${u.status} ${u.path}`);
 }

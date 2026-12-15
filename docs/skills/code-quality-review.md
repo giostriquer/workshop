@@ -75,6 +75,10 @@ The `trim-comments` stage, run by the `comment-trimmer` agent before this round,
 **Can I run it inline in the session that wrote the code?**
 No. That session holds every justification behind the code, so a fresh reviewer tests those assumptions independently. Dispatch the `code-quality-reviewer` agent, which loads this skill as its rubric and gathers the diff itself: the working tree against the base's merge base, untracked files included. The dispatch is six labelled lines and nothing else: `Worktree`, `Base or range`, `Revision`, `Accepted scope`, `Scope folder` and `Encoding offers`. The accepted scope is a path to the ask as the ticket or plan put it, not your view of the code. On Claude Code it runs on Opus 5.5 at `xhigh` whatever your session runs; on Codex and other hosts, on your session's model; never with your history. On Codex, spawn it as the agent file's Dispatch line says, which forks none of your history, and paste the file's body into the spawn message ahead of those lines, since Codex registers no plugin agents. With no subagent mechanism, hand the diff to a fresh session and say so in the report. An author's own pass is never this gate.
 
+A follow-up keeps prior finding IDs and lists new blockers separately.
+Related symptoms share a cause. Look for a reproduced counterexample where
+feasible and clear limits on what the reviewer established statically.
+
 ## It's working if
 
 - The review fired at completion unrequested, and every report opens with a verdict line.

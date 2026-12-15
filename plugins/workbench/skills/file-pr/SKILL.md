@@ -39,64 +39,23 @@ fallback or holding filing. Do not repeat
 an earlier attempt or require Muse confirmation of findings. This optional
 opinion is outside the required-stage gate below.
 
-If verification or a required stage is missing, hold filing and return that gap
-to the completion workflow; a verification gap is closed by loading
-`verification-before-completion`. Resume landing after it is resolved; do not restart
-completed stages. Carry the trim's encoding offers as `trim-comments` describes.
-Record each required verdict against the revision its record covers;
-each review discipline owns its own findings, follow-ups, and pass record.
+Resume at the missing check or review. Use `verification-before-completion`
+for proof gaps and return findings to the reviewer who owns them. Retain each
+stage's scope, revision, verdict, confirmed dispositions and the trim's encoding
+offers. Repeat only invalidated work. A later comment trim preserves coverage
+as `trim-comments` describes.
 
-**Violating the letter of this gate is violating the spirit of it.** The
-review exists to be run by someone who did not write the code; a session that
-reasons its way past it has produced the exact outcome the gate prevents.
+Honor explicit user waivers and superseding repository rules. Otherwise skip a
+new review only for a nonbehavioral docs, comments or config diff, or when the
+whole scope already has reviewer-confirmed closure. Hold filing on a missing
+gate and report the gap through the governing workflow.
 
-Honor an explicit user waiver or superseding repository process. Otherwise the
-following cases do not require a new review:
-
-- **The branch changes no code.** Documentation, comments, and config-only
-  edits with no behavior change. Measured on the diff, not on how routine the
-  work felt.
-- **The agreed scope already has completed review.** Each required stage returned
-  and its reviewer confirmed every blocking disposition. Preserve the reviewed
-  scope, revision, and closure evidence. Pending findings return to their owning
-  review discipline, which owns follow-up and closure. Filing or updating the PR does
-  not itself repeat a completed stage. A later comment trim preserves review
-  coverage as its skill states.
-
-Nothing else is an exemption. Not a deadline, not a reviewer waiting, not a
-branch that has been open a long time, not the user asking for the PR
-directly. If the gate cannot be satisfied, say so and ask; do not file and
-mention it afterward.
-
-### What the exemptions are not
-
-| The reasoning | What is actually true |
+| Temptation | Required action |
 |---|---|
-| "This is trivial: one file, small diff." | Trivial is not an exemption. Only *no code changed* is. A one-line change to a conditional is code. |
-| "It's just a refactor, behavior is identical." | Behavior-preserving refactors still need code-quality review of structure. The behavior/contract stage has its own trigger. |
-| "It's config / a version bump / generated output." | Config that changes behavior is code. If the diff changes what runs, the gate applies. |
-| "I reviewed it carefully as I wrote it." | The author is the one context that cannot run this review. That is stated in `code-quality-review`, not implied. |
-| "I ran the rubric over my own diff and found nothing." | A self-served pass is not this gate. It is reported as an author's pass or not at all. |
-| "The review ran earlier in this work-stream." | Check that its scope and reviewer-confirmed closure cover the work being filed; preserve completed stages. |
-| "The user asked for a PR now, so they've accepted the trade." | Asking for a PR is not waiving the gate. If time is the constraint, surface it and let them waive it explicitly. |
-| "CI is green and the tests pass." | Passing tests say the code works. This review asks whether it should be built this way. |
-| "The reviews passed; the trim is only cosmetic." | The trim is a gate stage with the same outs as the review. Run it; `trim-comments` says why the review still covers the revision. |
-| "I'll open it as a draft and get the review after." | A draft PR is a filed PR. The gate is before filing. |
-
-### Red flags: stop and dispatch the review
-
-- Reaching for a synonym of "trivial" to describe a diff that changes code.
-- Counting your own pass over your own diff as the review.
-- Counting an earlier review without checking whether later changes invalidate it.
-- Treating urgency, a waiting reviewer, or a direct "open the PR" as a waiver.
-- Filing as a draft to defer the gate.
-
-**Each of these means: complete the missing gate before resuming filing.**
-
-File a finished branch as a PR and see it through: a template-true body, `gh pr
-create`, then an autonomous tend loop that fixes red CI (via the `fix-ci` skill) and
-merge conflicts until the PR is **green and mergeable**, or reports precisely why it
-stopped.
+| Tiny fix, refactor, generated change or version bump | Review code and behavior-changing configuration. Apply each stage's trigger, even on a one-line diff. |
+| Green CI or a careful self-review | Get independent review. Passing tests and the author's own assessment cannot close it. |
+| Urgency, a waiting reviewer, a direct PR request or a draft | Complete the gates before filing. Only an explicit waiver changes them. |
+| Earlier review or a cosmetic trim | Check scope and closure on the revision being filed. Trim still runs when required. |
 
 ## When to use
 
@@ -230,7 +189,17 @@ Reusing the merged head branch requires an explicit instruction.
 
 ### File
 
-8. **Push and open or update.** Pull the latest remote feature head using a merge,
+8. **Resolve publication state, then push and file.** Check the latest
+   authorization and any hold for this target before each write. A pause holds
+   the named action until its owner releases it. Continue independent work.
+
+   - **New PR:** open ready for review. Use `--draft` only under an explicit
+     draft instruction for this PR. Pending CI alone never calls for a draft.
+   - **Existing PR:** read its head and `isDraft`. Update in place and preserve
+     its state unless a transition is expressly authorized. Leave operator
+     auto-merge settings alone in either state.
+
+   Pull the latest remote feature head using a merge,
    then perform step 2's target sync; a first push skips only the nonexistent-head
    pull. Refresh the scope check, diff, title and body for the combined result,
    and run affected validation and any invalidated review. Immediately before
@@ -245,22 +214,20 @@ Reusing the merged head branch requires an explicit instruction.
    target or head updates. These rounds neither consume nor reset `fix-ci`'s
    per-cause fix attempts. Push per the repo's conventions
    (use its push skill if it ships one). Update an associated open PR in
-   place; otherwise use `gh pr create --base <base> --head <branch>` with the title
-   and body, adding one `--attach` per screenshot when the Screenshots rule holds.
-   Report the PR URL as soon as it exists: the tending continues after.
+   place or create with `gh pr create --base <base> --head <branch>`, title,
+   body, the chosen state and one `--attach` per required screenshot.
+   Report the URL immediately. Read back
+   `gh pr view <number> --json headRefOid,isDraft` after filing or updating.
+   Compare both with the intended result. Reconcile a moved head before using
+   its checks. Report unexpected state without overriding another person's edit.
 
 ### See it through
 
-9. **Watch to a verdict.** Checks run through the **`fix-ci` skill's loop**; it
-   owns the failing-log diagnosis, rerun-or-repair triage, minimal in-session fixes,
-   the per-cause two-attempt cap, and the never-weaken-a-check rule. The watcher
-   returns at the first failed check or job on the pinned revision, including
-   checks not listed as required, at a merge conflict, or the moment the PR
-   merges or closes. It
-   reports before collecting logs; the parent starts diagnosis then. Watching always runs in the
-   `ci-watcher` agent, dispatched as `fix-ci` says, never in the
-   parent's own turns; accept only results for the target SHA, with required-check coverage stated. A merge conflict
-   ends the watch as `conflicted`, which step 10 handles.
+9. **Watch to a verdict.** Use `fix-ci` and its designated `ci-watcher` for
+   the pinned head, with required coverage stated. The watcher returns at the
+   first failure (including optional jobs), conflict, merge or close. The
+   parent diagnoses failures and runs the bounded repair loop. Report a
+   confirmed approval hold with its owner. Handle `conflicted` in step 10.
 10. **If conflicts appear while tending**, including a `conflicted` watcher
     verdict, use steps 2 and 8 to integrate the
     target, resolve them, validate, and push. Every push still integrates the
@@ -270,23 +237,23 @@ Reusing the merged head branch requires an explicit instruction.
     `--job <name text>` per job that builds or tests a path the diff changes.
     The command prints Markdown. Edit the live PR description with that output
     before investigating slow jobs or waiting for a ruling. Read back
-    `gh pr view <number> --json headRefOid,body` and verify the published
-    comparison matches the current head. Complete each slowdown line in place
+    `gh pr view <number> --json headRefOid,isDraft,body` and verify the
+    comparison matches the current head and the PR state was preserved. Complete each slowdown line in place
     under [PR writing](references/pr-writing.md#ci-run-time-in-the-pr-body).
     Repeat for each pushed head. On exit 3 with settled checks, clear the
     pending text and record “no GitHub Actions jobs” in the handback.
-12. **Stop when the PR is green and mergeable and its `## CI run time` section
-    is complete and verified for the head (or no Actions jobs ran), or when a
-    CI cause exhausts its two fix attempts**, and report either way. Report access, synchronization,
-    or unresolved-decision blockers when they prevent delivery; concurrent branch
-    movement alone is work to complete.
+12. **Report the verified state.** Require passing CI, a mergeable head and
+    either verified timing or confirmed absence of Actions jobs. Report a
+    draft as a draft even on green CI. Never call it ready to merge. Stop
+    on an actual blocker or an exhausted two-attempt repair budget, naming
+    the pending action. Keep syncing through concurrent branch movement.
 
 ## Output
 
 Use the session's required handback format and include all information below
 in its existing fields. If no format is required, use a verdict-first report.
 
-- PR URL and end state: **green and mergeable** / merged / still red / conflicted / blocked.
+- PR URL, observed head, draft or ready state, CI and mergeability or terminal state.
 - Validation provenance: the discovered gate commands and each result, by kind
   (format / lint / type-check / tests); this lives in the report, and lands in the
   PR body only where the template has a testing/QA field for it.
@@ -300,8 +267,7 @@ in its existing fields. If no format is required, use a verdict-first report.
 
 ## Boundaries
 
-- Files and tends the PR; **never merges it**, never enables auto-merge, never
-  closes or re-targets it.
+- Never merge, enable or disable auto-merge, close or retarget the PR.
 - Never force-pushes, rebases published commits, or rewrites history: conflict
   resolution is merge-based.
 - Never deletes, skips, or weakens a failing check to get to green; a red check that

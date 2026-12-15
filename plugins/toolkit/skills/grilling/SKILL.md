@@ -1,13 +1,16 @@
 ---
 name: grilling
-description: Use when the user wants a plan, decision, or idea stress-tested by relentless questioning before anyone acts on it, uses a "grill" phrase ("grill me", "grill this plan"), or another skill hands over a decision tree to walk with the user.
+description: Use when the user asks for a decision interview in plain language, invokes grilling directly, or another skill hands off a decision tree. A factual question or architecture survey alone does not start an interview.
 ---
 
 # Grilling
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+`grill-me` delegates an explicit interview here. Run one interview. For an
+architecture survey, wait for the user to choose a candidate first.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Map the decisions and their dependencies. Each round, ask all questions whose
+prerequisites are settled (the **frontier**). Number them, recommend an answer
+to each, and wait for replies.
 
 Format a round like so:
 
@@ -27,9 +30,9 @@ For a yes/no decision, word the question so "yes" accepts the recommended
 answer. Keep genuine multi-option decisions as explicit choices with the
 recommendation identified; do not force them into yes/no questions.
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
-
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (files, tools, docs), look it up yourself, through a sub-agent where the host has one; don't ask the user for anything you could look up. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the answer; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
+Recompute the frontier after each round. Look up facts yourself, using a
+helper where available and authorized. While it runs, ask independent
+questions. Leave decisions to the user and defer dependent questions.
 
 Start each new independent fact-finding helper with fresh context (Codex
 `fork_turns: "none"`, or the host equivalent when available). Pass the factual

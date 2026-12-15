@@ -23,11 +23,9 @@ understanding. It does not act before that.
 
 ## When to reach for it
 
-It is model-invocable: the agent reaches for it when you ask to be grilled or
-to have a plan stress-tested, and the toolkit's entry points load it by name.
-You rarely type it; [grill-me](grill-me.md) is the front door that the agent
-never fires on its own. Type `/grilling` directly when you want the bare
-interview from inside another task.
+Use [grill-me](grill-me.md) for an explicit interview or ask in plain
+language to be interviewed. Both run the same loop once. A survey waits
+for you to select a candidate. A factual question gets a direct answer.
 
 | The problem | The skill |
 | --- | --- |

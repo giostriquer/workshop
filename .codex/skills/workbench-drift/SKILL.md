@@ -74,8 +74,9 @@ scoped watch does not claim a full audit of the Cursor catalog.
    to a disposition with the operator, fix any stale mappings, then set
    `upstream.lastReviewed.commit` to the reported head. No diffs are judged on
    this run.
-3. **Judge each review-required block** (changes to adopted pieces). Read the
-   diff, not the commit messages. Classify it:
+3. **Judge each review-required block** (changes to adopted pieces).
+   Use the unmapped directory counts for triage and the full path list for
+   dispositions. Read each adopted diff before classifying it:
    - **Content improvement**: better technique, fixed error, sharper example in
      material we carry → candidate to adopt.
    - **Pressure tuning**: stronger imperatives, dispatcher coupling, pipeline

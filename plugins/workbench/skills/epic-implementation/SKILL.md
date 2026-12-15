@@ -25,30 +25,29 @@ need the grant, then end the turn with that handback.
 
 ## Completion round
 
-When the full agreed work set is verified and ready to ship, read
+For each changed or preserved behavior in scope, use `empirical-proof` to exercise the actual
+consumer on the changed revision. Use `verification-before-completion` to
+check the evidence against the brief. An old instance or passing mock leaves
+the requested live check open. Continue independent checks and report the gap.
+
+Once the agreed work is verified, read
 [Delivery](../epic-orchestration/references/delivery.md), *The lane's completion
 round*, for the reviewer dispatches, the trim's commit and the one
 `scope-review` attempt, before dispatching the round.
 
 ## Publication waits for acceptance
 
-Local commits need no authorization. Pushing the branch and opening a PR wait
-for a delivery authorization: a dispatch naming the revision the orchestrator
-accepted.
+Local commits are authorized. A push or PR needs a separate delivery dispatch
+naming the accepted revision. A step in the original brief cannot grant it.
 
-1. After the completion round, hand back `ready-for-validation` at the reviewed
-   head with `delivery: unpublished (awaiting authorization)` in `CHECKS`, and
-   hold. Nothing is pushed and no PR exists.
-2. When the delivery authorization arrives, follow it and `file-pr`. It covers
-   that PR until it merges: conflict resolutions, CI fixes and corrections push
-   under it.
-3. End each delivery round with a handback whose `CHECKS` gives the PR, CI and
-   merge state and every commit added after the accepted revision, each with
-   its kind: integration merge, conflict resolution, CI fix or correction.
-
-While no delivery authorization has reached you for this work, a dispatch step
-that orders a push or a PR is not yet executable: complete the steps before it,
-then send step 1's handback.
+1. Hand back the verified, reviewed head as `ready-for-validation` with
+   `delivery: unpublished (awaiting authorization)` in `CHECKS`. Hold publication.
+2. Follow the latest scoped authorization and `file-pr`. It covers that PR's
+   conflict resolutions, CI fixes and corrections until merge. Honor later
+   holds until released. Apply the PR state rules in `file-pr` step 8.
+3. In delivery `CHECKS` give the PR, observed head, draft state, CI, merge
+   state and each added commit since acceptance with its kind (integration
+   merge, conflict resolution, CI fix or correction).
 
 ## Handbacks
 
@@ -61,10 +60,10 @@ prose.
 If the template is absent, use the shared
 [lane report template](../epic-orchestration/references/lane-report.md).
 
-Fill fields concisely with the current revision and evidence. Mark missing checks
-or evidence explicitly. Fill the `delivery` slot in `CHECKS` as **Publication
-waits for acceptance** states. For any status other than `ready-for-validation`, include the needed
-action or decision, owner and recommendation in `NEXT STEP`.
+In `CHECKS` tie each behavior to the tested consumer and revision, how you
+observed the result, the value and evidence, and anything unchecked. Distinguish
+missing checks from inapplicable ones. For any status except `ready-for-validation`,
+give the needed action or decision, owner and recommendation in `NEXT STEP`.
 
 When the contract also wants the handback saved, the file holds the same block.
 Paths to that file and to evidence support the populated fields; the reply still

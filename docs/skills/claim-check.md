@@ -111,6 +111,9 @@ to `.workbench/<work_scope>/<slug>-claim-check.md` or a repo docs home, with
 any repro worth keeping next to it
 ([decision](../decisions/workbench-operator-decisions.md)).
 
+Look for the consumers the investigation cleared and the observation or
+search supporting each conclusion. An unchecked consumer remains a gap.
+
 ## Common questions
 
 **It asked me to paste the ticket body. Is it broken?**

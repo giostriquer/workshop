@@ -58,6 +58,9 @@ also loads the Workbench copy by name.
 | You don't know yet which module to redesign | [improve-codebase-architecture](improve-codebase-architecture.md) |
 | A feature or refactor to design end to end | [brainstorming](brainstorming.md) |
 
+For shared state, identify the writer before proposing a lock. Check what
+happens if an operation succeeded, its reply was lost and the caller retries.
+
 ## Common questions
 
 **I pointed a session at it and it ran off redesigning things.**
