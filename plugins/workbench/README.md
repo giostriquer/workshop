@@ -41,10 +41,6 @@ definition is listed but the runtime still reports it unavailable at spawn
 time, so dispatching skills report that gap until a Muse release admits
 them (see the repository's plugin-surfaces decision).
 
-Muse's native loader currently ignores user-invoked-only skill policy. See
-[the host limitation and per-machine workaround](https://github.com/giostriquer/workshop/blob/main/docs/decisions/plugin-surfaces.md#muse-implicit-invocation-hole-accepted-2026-10-14)
-for skills marked user-invoked only below.
-
 **Cursor**: Team Marketplace (Teams/Enterprise, admin): **Dashboard → Settings →
 Plugins → Team Marketplaces → Add Marketplace → Import from Repo**
 (`giostriquer/workshop`), then install `workbench` from **Customize**.
@@ -100,7 +96,7 @@ registered reviewer agent; code, test and contract review retain their gates.
 | [`scope-review`](skills/scope-review/SKILL.md) | original goal, accepted scope and evidence claims; one optional Muse-only opinion at completion |
 | [`test-quality-review`](skills/test-quality-review/SKILL.md) | test trustworthiness review: whether tests protect the behavior they claim, backed by a mutation run over the changed code; runs with the adversarial review when logic or tests changed |
 | [`trim-comments`](skills/trim-comments/SKILL.md) | the comment trim at completion, before the review round: removes code-comment slop (narration, banners, commented-out code, stale comments, workaround sermons) from the finished diff, keeps comments that carry what the code can't, offers encodings for constraint comments, and reports correctness-hiding suppressions; dispatched to `comment-trimmer` |
-| [`epic-orchestration`](skills/epic-orchestration/SKILL.md) | owns a multi-ticket epic: writes the lane prompts the operator dispatches by hand, validates each report against the repo, authorizes the PR; never implements; user-invoked only |
+| [`epic-orchestration`](skills/epic-orchestration/SKILL.md) | coordinates a multi-ticket epic, writes prompts for lanes the operator dispatches, validates reports and authorizes delivery. Other sessions implement the work. |
 | [`epic-implementation`](skills/epic-implementation/SKILL.md) | uses the shared [lane report template](skills/epic-orchestration/references/lane-report.md) across amendments, recovery and delivery; only for lanes dispatched through epic-orchestration |
 | [`epic-auditor`](skills/epic-auditor/SKILL.md) | uses the shared [audit report template](skills/epic-orchestration/references/audit-report.md) across audit follow-ups, amendments and recovery; only for auditor lanes dispatched through epic-orchestration |
 | [`workspace-cleanup`](skills/workspace-cleanup/SKILL.md) | on request, reclaims project or machine development storage: worktrees, build caches, Docker, smolvm, `.workbench` and `.tmp`; a bare invocation discovers machine storage, preserves active work and measures approved removals |

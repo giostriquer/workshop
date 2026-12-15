@@ -8,6 +8,10 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.72.0: 2026-12-15
+
+- **Let Claude Code and Codex select `epic-orchestration` automatically.** Ask either host to coordinate a multi-ticket epic in plain language. Direct invocation still works, and other sessions still implement the work. ([decision](decisions/epic-orchestration.md#discover-the-epic-owner-by-role-2026-12-15))
+
 ## workbench 0.71.0: 2026-12-15
 
 - **Use Astra 6.3 in the fleet table and CLI example.** Each illustrative capability grade is half a point above Fable 5.2. Cost stays at 4 and existing Sol dispatches stay pinned. ([decision](decisions/model-reference.md#astra-63-2026-12-15))
@@ -86,8 +90,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 ## workbench 0.66.2: 2026-11-13
 
 - **Stop rerunning flaky tests to green.** `fix-ci` step 5 is now "Rerun or repair?", a table read from the failing log and the branch's diff. Only a failure with no failed test (runner, checkout, install, download, a service the job calls) is rerun as infrastructure. A failed test the branch adds or changes, or whose code it changes, is the branch's fault and is repaired, whatever it does locally or on a rerun. A failed test outside the diff is rerun once and reported by name, with its failure and run link, as a defect that still needs an owner. A rerun is no longer counted beside the two fix attempts. ([decision](decisions/fix-ci.md#a-flaky-test-is-a-fault-not-a-rerun-2026-11-13))
-
-## workbench 0.66.1: 2026-11-11
-
-- **Give the Bazel mutation runner a help.** `rust-mutants-runner.mjs --help` or `-h` prints the usage, every option, the verdicts and the exit codes, and exits 0; the same flags after `--` still go to Bazel. A wrong or missing option exits 1 and says to run with `--help`. The slot helper runs the runner's `--help` at once, as a listing. ([decision](decisions/mutation-scope-and-budget.md#rust-built-by-bazel-with-no-cargo-manifest-2026-11-11))
-- **Test the runner's budget guard exactly.** The rule that no mutant starts which the slowest one so far would carry past `--budget` now counts whole milliseconds on a clock its tests replace, so a guard that rounds a mutant's time, moves the boundary by a millisecond or mixes seconds with milliseconds fails a test; the real-time test could not tell a rounded guard apart. That test also no longer assumes mutants take equal time, which failed it on a heavily loaded machine. ([decision](decisions/mutation-scope-and-budget.md#rust-built-by-bazel-with-no-cargo-manifest-2026-11-11))

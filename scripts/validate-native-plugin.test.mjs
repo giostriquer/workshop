@@ -20,7 +20,7 @@ const OK = 'native plugin validation ok';
 // SIGKILL, because the validator's TERM handler waits for its foreground child; a real hang leaves its temp dir.
 const VALIDATE_TIMEOUT_MS = 120000;
 
-const userOnly = 'plugins/workbench/skills/epic-orchestration';
+const userOnly = 'plugins/toolkit/skills/grill-me';
 const userOnlySkill = `${userOnly}/SKILL.md`;
 const userOnlySidecar = `${userOnly}/agents/openai.yaml`;
 
@@ -98,16 +98,24 @@ test('outside a git checkout the em dash scan fails instead of skipping', (t) =>
   assertFails(copyRepo(t, { git: false }).validate(), /git grep could not scan the tracked files for em dashes/);
 });
 
+test('Claude and Codex can discover epic orchestration without an explicit invocation', () => {
+  const dir = path.join(repoRoot, 'plugins/workbench/skills/epic-orchestration');
+  const frontmatter = readFileSync(path.join(dir, 'SKILL.md'), 'utf8').split(/^---\s*$/m)[1];
+  const sidecar = readFileSync(path.join(dir, 'agents/openai.yaml'), 'utf8');
+  assert.doesNotMatch(frontmatter, /^disable-model-invocation:/m);
+  assert.match(sidecar, /^policy:\r?\n  allow_implicit_invocation: true$/m);
+});
+
 test('a user-invoked-only skill needs its Codex sidecar with allow_implicit_invocation: false', (t) => {
   const copy = copyRepo(t);
   const sidecar = copy.read(userOnlySidecar);
   assert.match(sidecar, /^ {2}allow_implicit_invocation: false$/m, 'fixture precondition');
 
   copy.write(userOnlySidecar, sidecar.replace('allow_implicit_invocation: false', 'allow_implicit_invocation: true'));
-  assertFails(copy.validate(), /epic-orchestration\/agents\/openai\.yaml must set policy\.allow_implicit_invocation: false/);
+  assertFails(copy.validate(), /grill-me\/agents\/openai\.yaml must set policy\.allow_implicit_invocation: false/);
 
   unlinkSync(copy.file(userOnlySidecar));
-  assertFails(copy.validate(), /epic-orchestration\/SKILL\.md sets disable-model-invocation: true, which Codex ignores/);
+  assertFails(copy.validate(), /grill-me\/SKILL\.md sets disable-model-invocation: true, which Codex ignores/);
 });
 
 test('only a direct child of policy: sets allow_implicit_invocation', async (t) => {
@@ -134,7 +142,7 @@ test('only a direct child of policy: sets allow_implicit_invocation', async (t) 
       copy.write(userOnlySidecar, sidecar.slice(0, -tail.length) + block);
       const result = copy.validate();
       if (passes) assertPasses(result);
-      else assertFails(result, /epic-orchestration\/agents\/openai\.yaml must set policy\.allow_implicit_invocation: false/);
+      else assertFails(result, /grill-me\/agents\/openai\.yaml must set policy\.allow_implicit_invocation: false/);
     });
   }
 });

@@ -278,9 +278,10 @@ checks establish regression coverage, not a measured reliability improvement.
 
 Nothing covered an epic too large for one session whose lanes the operator dispatches by hand. The owning session becomes a persona that owns tickets, lane prompts, independent validation, rulings and authorization, and never implements, commits, pushes, opens PRs or merges; opening an editor on the implementation means leaving the seat. It was renamed from `epic-relay`: relaying prompts is one line of the job.
 
-## It ships in workbench and stays user-invoked (2026-09-04)
+## It ships in workbench (2026-09-04)
 
-Its load-bearing references, `code-quality-review` and `file-pr`, are workbench skills, and toolkit installs without workbench, so dependency direction, not rarity, decides the plugin. It stays user-invoked: running an epic this way is the operator's call. Its description states only triggers and boundary, so sessions read the body rather than a summary.
+It depends on `code-quality-review` and `file-pr`, which ship in Workbench.
+Toolkit can be installed independently.
 
 ## Validation is the job (2026-09-04)
 
@@ -610,3 +611,10 @@ A routine authorization can outlive a pause in the conversation. Keep the
 latest hold or release next to its scope and accepted revision. Include PR
 state in the authorization and the delivery check so a green draft cannot
 be mistaken for a merge recommendation.
+
+## Discover the epic owner by role (2026-12-15)
+
+An operator can assign coordination of a multi-ticket epic in plain language.
+Requiring the skill name hid the matching role from Claude Code and Codex.
+Allow both hosts to select it by description. The operator still decides
+scope and dispatches the lanes, and the owner still delegates implementation.

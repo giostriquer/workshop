@@ -1,7 +1,6 @@
 ---
 name: epic-orchestration
 description: Use when running a multi-ticket epic whose implementation you delegate to other sessions the operator dispatches by hand, and when closing such an epic on a blind re-audit rather than an empty ticket list. This session owns the epic and never implements deliverables, commits, or opens the PR itself. Not for implementing a change yourself, and not for a single ticket.
-disable-model-invocation: true
 ---
 
 # Epic Orchestration

@@ -24,13 +24,13 @@ merges. You carry prompts out and reports back, and retain merge decisions.
 | Auditor | a blind empirical audit, with repro and anchor per finding |
 | Operator (you) | lane dispatch, merges, product rulings |
 
-It is **user-invoked only**.
-
 ## When to reach for it
 
-Type `/epic-orchestration` when an epic spans more tickets than one session can
-carry and you dispatch the implementation sessions by hand, or to close such an
-epic on evidence rather than an empty ticket list.
+Ask Claude Code or Codex to coordinate a multi-ticket epic while you dispatch
+the implementation sessions, or to verify the finished epic before closure.
+Both hosts can select the skill automatically. You can also invoke it directly
+with `/workbench:epic-orchestration` in Claude Code or
+`$workbench:epic-orchestration` in Codex.
 
 | The problem | The skill |
 | --- | --- |
