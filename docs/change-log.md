@@ -8,6 +8,10 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.73.0: 2026-12-21
+
+- **Keep the epic owner's work tied to its lanes.** Each owner check names the lane claim it tests, and a design no lane is building gets no owner study. Reconciling is a read and one ledger entry per lane, with no snapshot files or polling. Another owner's question gets a short answer, and a shared design has one owner and one review round. An approval is spent only when its action takes effect, so a failed start is retried under it. ([decision](decisions/epic-orchestration.md#owner-work-stays-tied-to-lane-claims-2026-12-21))
+
 ## workbench 0.72.0: 2026-12-15
 
 - **Let Claude Code and Codex select `epic-orchestration` automatically.** Ask either host to coordinate a multi-ticket epic in plain language. Direct invocation still works, and other sessions still implement the work. ([decision](decisions/epic-orchestration.md#discover-the-epic-owner-by-role-2026-12-15))
@@ -86,7 +90,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 - **Run mutest-rs first for Rust.** `test-quality-review` picks one Rust mutation tool per crate from a table. A crate with a `Cargo.toml` runs mutest-rs, which builds once with every mutation compiled in and edits no source file. cargo-mutants runs only when mutest-rs cannot: its install failed or was refused, the crate does not build or pass its baseline under mutest-rs's pinned nightly, or a test longer than 60 seconds reaches the scope. A crate with no manifest that Bazel builds keeps the bundled runner. A completed run never passes its scope to another tool. ([decision](decisions/mutation-scope-and-budget.md#mutest-rs-first-for-rust-2026-11-13))
 - **Read a mutest-rs run from its output, not its exit status.** `cargo mutest` exits 0 after a compile error, a failing baseline and undetected mutations alike, so the reference counts a run complete only when the summary line printed and `evaluation.json` exists. Lines that get no mutation (code no selected test reaches within three calls, a function with an `unsafe` block, a bare literal) take hand-applied defects. The Mutation run line reports detected / timed out / crashed / undetected / total per target. ([decision](decisions/mutation-scope-and-budget.md#mutest-rs-first-for-rust-2026-11-13))
 - **Queue mutest-rs campaigns.** The slot helper counts `cargo mutest` as a campaign, its mutation listing included, since that type-checks the crate; only `--version` and `--help` take no slot. ([decision](decisions/mutation-scope-and-budget.md#mutest-rs-first-for-rust-2026-11-13))
-
-## workbench 0.66.2: 2026-11-13
-
-- **Stop rerunning flaky tests to green.** `fix-ci` step 5 is now "Rerun or repair?", a table read from the failing log and the branch's diff. Only a failure with no failed test (runner, checkout, install, download, a service the job calls) is rerun as infrastructure. A failed test the branch adds or changes, or whose code it changes, is the branch's fault and is repaired, whatever it does locally or on a rerun. A failed test outside the diff is rerun once and reported by name, with its failure and run link, as a defect that still needs an owner. A rerun is no longer counted beside the two fix attempts. ([decision](decisions/fix-ci.md#a-flaky-test-is-a-fault-not-a-rerun-2026-11-13))
