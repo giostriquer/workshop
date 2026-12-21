@@ -1,13 +1,13 @@
 ---
 name: spec-reviewer
 description: Use for a pre-implementation review of a design spec or implementation plan, before dispatching implementers; not for the completion review round. Dispatch with file paths only, the mode (spec or plan) and the spec path, plus the plan path and the source files it touches for a plan; no assessment, summary or authoring history.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: xhigh
 ---
 
 # Spec Reviewer
 
-**Dispatch:** without the author's history. On Claude Code, by name with no model override: this file pins Opus 5.5 (`claude-opus-5-5`) at `xhigh`, whatever the parent runs. On other harnesses, use the parent's resolved model and effort: on Muse, dispatch the approved `workbench/spec-reviewer` definition with those parent values explicitly overriding this file's Claude model and effort; on Antigravity, dispatch the registered `spec-reviewer` subagent with `inherit`, which matches its Antigravity definition; on Codex, `spawn_agent` with `fork_turns: "none"`, no `model` or `reasoning_effort`, and the message `using-workbench` describes under *Workbench agents on Codex*, then the inputs its Invocation protocol lists.
+**Dispatch:** without the author's history. On Claude Code, by name with no model override: this file pins Opus 5.6 (`claude-opus-5-6`) at `xhigh`, whatever the parent runs. On other harnesses, use the parent's resolved model and effort: on Muse, dispatch the approved `workbench/spec-reviewer` definition with those parent values explicitly overriding this file's Claude model and effort; on Antigravity, dispatch the registered `spec-reviewer` subagent with `inherit`, which matches its Antigravity definition; on Codex, `spawn_agent` with `fork_turns: "none"`, no `model` or `reasoning_effort`, and the message `using-workbench` describes under *Workbench agents on Codex*, then the inputs its Invocation protocol lists.
 
 ## Purpose
 

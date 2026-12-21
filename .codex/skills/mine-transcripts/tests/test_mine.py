@@ -67,7 +67,7 @@ def c_user(ts, text, **extra):
 
 def c_assistant(ts, rid, *blocks):
     return {"type": "assistant", "timestamp": ts, "cwd": CWD, "requestId": rid,
-            "message": {"id": rid, "model": "claude-opus-5-5", "usage": {"input_tokens": 10, "output_tokens": 5},
+            "message": {"id": rid, "model": "claude-opus-5-6", "usage": {"input_tokens": 10, "output_tokens": 5},
                         "content": list(blocks) or [{"type": "text", "text": "done"}]}}
 
 

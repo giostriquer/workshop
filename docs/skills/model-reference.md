@@ -67,13 +67,13 @@ rules file; `adopt-global-rules` ships one example, `model-floor.md`. The skill
 names models in four exceptions, for separate agents whose model is
 selected explicitly on at least one host:
 
-- **CI watching:** Sonnet 5.5 (`claude-sonnet-5-5`) on Claude Code or
+- **CI watching:** Sonnet 5.6 (`claude-sonnet-5-6`) on Claude Code or
   gpt-6.2-sol on Codex, both at `xhigh`
   effort and spawned without the parent's history. Never use Astra, Neon, Fable,
   or Haiku, and never poll in the parent. See `fix-ci`.
 - **Test-quality review and the comment trim:** the `test-quality-reviewer`
-  and `comment-trimmer` agents, at the same tier: Opus 5.5
-  (`claude-opus-5-5`) on Claude Code or gpt-6.2-sol on Codex, both at `xhigh`
+  and `comment-trimmer` agents, at the same tier: Opus 5.6
+  (`claude-opus-5-6`) on Claude Code or gpt-6.2-sol on Codex, both at `xhigh`
   effort and spawned without the parent's history; the host's default model
   elsewhere.
 
@@ -82,13 +82,13 @@ On Muse these two exceptions dispatch the agent's approved scoped definition
 model pin on its own fleet. On Antigravity the test-quality reviewer and the
 comment trimmer are dispatched with `inherit` and run on the parent's model.
 
-- **Contract review:** `contract-reviewer` uses Opus 5.5 on Claude Code and
+- **Contract review:** `contract-reviewer` uses Opus 5.6 on Claude Code and
   GPT-6.2 Sol on Codex, both at `xhigh` and without the author's history.
   Other harnesses use the parent's model and effort. Muse dispatch explicitly
   overrides the shared definition's Claude settings with the parent's values.
   See [contract-review](contract-review.md); the agent owns exact dispatch settings.
 - **Code-quality and spec review:** `code-quality-reviewer` and `spec-reviewer`
-  use Opus 5.5 at `xhigh` on Claude Code, whatever the parent runs. Codex and
+  use Opus 5.6 at `xhigh` on Claude Code, whatever the parent runs. Codex and
   other harnesses use the parent's model and effort; Muse dispatch overrides
   the shared definition's Claude settings with the parent's values.
 

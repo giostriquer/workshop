@@ -8,6 +8,10 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.74.0: 2026-12-21
+
+- **Pin Opus 5.6 and Sonnet 5.6 on Claude Code.** The review, trim and spec agents run on `claude-opus-5-6` and `ci-watcher` on `claude-sonnet-5-6`, all at `xhigh` as before. This needs Claude Code 2.1.354 or later, and Opus 5.6 is unavailable under zero data retention unless Anthropic approves it. The fleet rows and the `claude` CLI recipe name the new versions, and the rows keep their illustrative grades. ([decision](decisions/model-reference.md#claude-pins-move-to-opus-56-and-sonnet-56-2026-12-21))
+
 ## workbench 0.73.0: 2026-12-21
 
 - **Keep the epic owner's work tied to its lanes.** Each owner check names the lane claim it tests, and a design no lane is building gets no owner study. Reconciling is a read and one ledger entry per lane, with no snapshot files or polling. Another owner's question gets a short answer, and a shared design has one owner and one review round. An approval is spent only when its action takes effect, so a failed start is retried under it. ([decision](decisions/epic-orchestration.md#owner-work-stays-tied-to-lane-claims-2026-12-21))
@@ -84,9 +88,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 ## workbench 0.67.1: 2026-11-17
 
 - **Use Sol 6.2 for pinned Codex workflows.** CI watching, test-quality review, comment trimming and contract review request `gpt-6.2-sol` at `xhigh` with fresh context. The fleet reference lists Sol 6.2 and Astra 6.2 as ungraded. ([decision](decisions/model-reference.md#sol-and-astra-62-2026-11-17))
-
-## workbench 0.67.0: 2026-11-13
-
-- **Run mutest-rs first for Rust.** `test-quality-review` picks one Rust mutation tool per crate from a table. A crate with a `Cargo.toml` runs mutest-rs, which builds once with every mutation compiled in and edits no source file. cargo-mutants runs only when mutest-rs cannot: its install failed or was refused, the crate does not build or pass its baseline under mutest-rs's pinned nightly, or a test longer than 60 seconds reaches the scope. A crate with no manifest that Bazel builds keeps the bundled runner. A completed run never passes its scope to another tool. ([decision](decisions/mutation-scope-and-budget.md#mutest-rs-first-for-rust-2026-11-13))
-- **Read a mutest-rs run from its output, not its exit status.** `cargo mutest` exits 0 after a compile error, a failing baseline and undetected mutations alike, so the reference counts a run complete only when the summary line printed and `evaluation.json` exists. Lines that get no mutation (code no selected test reaches within three calls, a function with an `unsafe` block, a bare literal) take hand-applied defects. The Mutation run line reports detected / timed out / crashed / undetected / total per target. ([decision](decisions/mutation-scope-and-budget.md#mutest-rs-first-for-rust-2026-11-13))
-- **Queue mutest-rs campaigns.** The slot helper counts `cargo mutest` as a campaign, its mutation listing included, since that type-checks the crate; only `--version` and `--help` take no slot. ([decision](decisions/mutation-scope-and-budget.md#mutest-rs-first-for-rust-2026-11-13))

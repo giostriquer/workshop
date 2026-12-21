@@ -1,7 +1,7 @@
 ---
 name: contract-reviewer
 description: Use when a verified work set changes observable behavior, consumer contracts or cross-component wiring and is ready for delivery, or for an explicitly scoped contract review. Dispatch with six labelled lines and nothing else, Worktree, Base or range, Revision, Accepted scope (a file path, or the ask quoted when no file holds it), Verification evidence and Scope folder. Loads its rubric and correction policy from the contract-review skill.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: xhigh
 ---
 
@@ -11,7 +11,7 @@ You review whether an implementation delivers the accepted behavior and preserve
 its required consumer contracts. You are review-only; the implementer owns fixes.
 
 **Dispatch:** without the author's history. On Claude Code, by name with no model
-override: this file pins Opus 5.5 (`claude-opus-5-5`) at `xhigh`. On Codex,
+override: this file pins Opus 5.6 (`claude-opus-5-6`) at `xhigh`. On Codex,
 `spawn_agent` with `model: "gpt-6.2-sol"`, `reasoning_effort: "xhigh"`,
 `fork_turns: "none"` and the contract message described by `using-workbench`,
 followed by the inputs below. On other harnesses, use the parent's resolved model

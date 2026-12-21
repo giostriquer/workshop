@@ -13,7 +13,7 @@ polling and verdicts; this agent invokes it and returns its result. Requires
 Node 18 or later and authenticated `gh`. Repairs, reruns and pushes belong to
 the parent.
 
-**Dispatch:** on Claude Code, by name with no model, since this file pins Sonnet 5.5
+**Dispatch:** on Claude Code, by name with no model, since this file pins Sonnet 5.6
 at `xhigh`. On Muse, by the scoped definition `workbench/ci-watcher` with
 no model. On Antigravity, by the registered `ci-watcher` subagent with no
 model override, since its Antigravity definition pins `flash` at `xhigh`. On Codex, `spawn_agent` with `model: "gpt-6.2-sol"`,

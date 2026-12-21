@@ -40,8 +40,8 @@ Higher scores are better. Scores can exceed 10.
 | gpt-6.2-sol | 8 | 8 | 8 | 8 | 9 |
 | gpt-6-luna | 10 | 3 | 3 | 3 | 9 |
 | fable-5.2 | 2 | 10 | 9.5 | 10 | 5 |
-| opus-5.5 | 7 | 9 | 9.5 | 9.5 | 6 |
-| sonnet-5.5 | 7.5 | 7.5 | 7.5 | 7.5 | 8 |
+| opus-5.6 | 7 | 9 | 9.5 | 9.5 | 6 |
+| sonnet-5.6 | 7.5 | 7.5 | 7.5 | 7.5 | 8 |
 | haiku-5.5 | 9 | 3.5 | 3.5 | 3.5 | 8 |
 | grok-4.7 | 5 | 7 | 7 | 7 | 7 |
 | muse-wonder-full-1.0 | 6 | 7.5 | 7.5 | 7.5 | 7 |
@@ -115,7 +115,7 @@ verified for the current fleet; the illustrative rows above do not establish tha
 
 ## CI monitoring exception
 
-Every CI watch uses a separate **Sonnet 5.5 (`claude-sonnet-5-5`) agent at
+Every CI watch uses a separate **Sonnet 5.6 (`claude-sonnet-5-6`) agent at
 `xhigh` effort on Claude Code** or **`gpt-6.2-sol` agent at `xhigh` reasoning
 effort on Codex**, spawned
 without the parent's history. On Muse, dispatch the approved
@@ -129,7 +129,7 @@ polling or a prohibited fallback. See `fix-ci` for the workflow.
 ## Test-quality review and comment-trim exception
 
 Every `test-quality-reviewer` and every `comment-trimmer` dispatch uses a
-separate **Opus 5.5 (`claude-opus-5-5`) agent at `xhigh` effort on Claude Code** or
+separate **Opus 5.6 (`claude-opus-5-6`) agent at `xhigh` effort on Claude Code** or
 **`gpt-6.2-sol` agent at `xhigh` reasoning effort on Codex**, spawned without the
 parent's history, and the host's default model on any other host. On Muse,
 dispatch the approved `workbench/test-quality-reviewer` or
@@ -143,7 +143,7 @@ inherit the parent's. See
 
 ## Contract-review exception
 
-`contract-review` dispatches `contract-reviewer` on **Opus 5.5 at `xhigh` on
+`contract-review` dispatches `contract-reviewer` on **Opus 5.6 at `xhigh` on
 Claude Code** and **GPT-6.2 Sol at `xhigh` on Codex**, without the author's
 history. Other harnesses use the parent's model and effort. In particular, Muse
 must override the shared definition's Claude settings with the parent's values.
@@ -152,8 +152,8 @@ required route leaves the review blocked; it does not select a fallback model.
 
 ## Code-quality and spec review exception
 
-`code-quality-reviewer` and `spec-reviewer` run on **Opus 5.5
-(`claude-opus-5-5`) at `xhigh` on Claude Code**, independently of the model the parent runs, without the author's history. On Codex and other harnesses they use the
+`code-quality-reviewer` and `spec-reviewer` run on **Opus 5.6
+(`claude-opus-5-6`) at `xhigh` on Claude Code**, independently of the model the parent runs, without the author's history. On Codex and other harnesses they use the
 parent's model and effort; Muse overrides the shared definition's Claude
 settings with the parent's values. Each agent's Dispatch line is the source
 for exact arguments.

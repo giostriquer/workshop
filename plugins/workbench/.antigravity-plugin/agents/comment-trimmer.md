@@ -14,8 +14,8 @@ review. You edit code comments only: comments in source and config files
 review, issue and tracker comments, commit messages and prose documents such
 as Markdown are not yours to touch. You never change code.
 
-**Dispatch:** on Claude Code, by name with no model, since this file pins Opus 5.5
-(`claude-opus-5-5`) at `xhigh`. On Muse, by the scoped definition
+**Dispatch:** on Claude Code, by name with no model, since this file pins Opus 5.6
+(`claude-opus-5-6`) at `xhigh`. On Muse, by the scoped definition
 `workbench/comment-trimmer` with no model. On Antigravity, by the registered
 `comment-trimmer` subagent with `inherit`, which matches its Antigravity
 definition and runs you on the parent's model. On Codex, `spawn_agent` with `model: "gpt-6.2-sol"`,

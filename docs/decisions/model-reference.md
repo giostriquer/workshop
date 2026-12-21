@@ -2,6 +2,24 @@
 
 Rationale for the workbench `model-reference` skill, including fleet calibration and harness routing. The skill owns the table; agent contracts own dispatch arguments.
 
+## Claude pins move to Opus 5.6 and Sonnet 5.6 (2026-12-21)
+
+The operator moved every Claude Code pin from Opus 5.5 to Opus 5.6 and from
+Sonnet 5.5 to Sonnet 5.6. The five review and trim agents pin
+`claude-opus-5-6`, `ci-watcher` pins `claude-sonnet-5-6`, and all six keep
+`xhigh`. This replaces the versions named in the older sections below and in
+[code-quality-review](code-quality-review.md); the routes themselves are
+unchanged. Codex, Muse and Antigravity dispatch as before.
+
+The new pins need Claude Code 2.1.354 or later, the minimum Anthropic's
+[model configuration page](https://code.claude.com/docs/en/model-config) gives
+for both models. Opus 5.6 also requires 30-day data retention, so an
+organization on zero data retention cannot run the five Opus agents without
+Anthropic's approval.
+
+The two fleet rows were renamed and kept their grades: list prices did not
+change, and nobody has graded the new versions. They stay illustrative.
+
 ## Astra 6.3 (2026-12-15)
 
 The fleet table and Codex example use `gpt-6.3-astra`. The operator kept cost

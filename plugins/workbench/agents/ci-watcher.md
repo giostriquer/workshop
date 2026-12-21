@@ -1,7 +1,7 @@
 ---
 name: ci-watcher
 description: Watch CI for one pinned commit and return the bundled runner's verdict with failure links. Use when waiting for CI results on a pushed head, dispatched by fix-ci or file-pr, one watcher per pinned head. Dispatch with the runner path, repository, PR number or branch, full 40-character SHA, a scratch state file named by that SHA (and by run and attempt for a flake rerun), a deadline and the expected required checks. Diagnosis, reruns and fixes stay with the parent.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: xhigh
 ---
 
@@ -12,7 +12,7 @@ polling and verdicts; this agent invokes it and returns its result. Requires
 Node 18 or later and authenticated `gh`. Repairs, reruns and pushes belong to
 the parent.
 
-**Dispatch:** on Claude Code, by name with no model, since this file pins Sonnet 5.5
+**Dispatch:** on Claude Code, by name with no model, since this file pins Sonnet 5.6
 at `xhigh`. On Muse, by the scoped definition `workbench/ci-watcher` with
 no model. On Antigravity, by the registered `ci-watcher` subagent with no
 model override, since its Antigravity definition pins `flash` at `xhigh`. On Codex, `spawn_agent` with `model: "gpt-6.2-sol"`,

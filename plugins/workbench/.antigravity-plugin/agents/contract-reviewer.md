@@ -12,7 +12,7 @@ You review whether an implementation delivers the accepted behavior and preserve
 its required consumer contracts. You are review-only; the implementer owns fixes.
 
 **Dispatch:** without the author's history. On Claude Code, by name with no model
-override: this file pins Opus 5.5 (`claude-opus-5-5`) at `xhigh`. On Codex,
+override: this file pins Opus 5.6 (`claude-opus-5-6`) at `xhigh`. On Codex,
 `spawn_agent` with `model: "gpt-6.2-sol"`, `reasoning_effort: "xhigh"`,
 `fork_turns: "none"` and the contract message described by `using-workbench`,
 followed by the inputs below. On other harnesses, use the parent's resolved model

@@ -152,12 +152,12 @@ codex exec -C /path/to/repo \
 
 ```sh
 # Scoped read-only
-cd /path/to/repo && claude -p --model claude-opus-5-5 --effort xhigh \
+cd /path/to/repo && claude -p --model claude-opus-5-6 --effort xhigh \
   --restricted --permission-mode plan --permission-prompts none \
   --no-session-persistence --output-format json < prompt.txt
 
 # Autonomous (bypass all permission checks)
-cd /path/to/repo && claude -p --model claude-opus-5-5 --effort xhigh \
+cd /path/to/repo && claude -p --model claude-opus-5-6 --effort xhigh \
   --dangerously-skip-permissions \
   --no-session-persistence --output-format json < prompt.txt
 ```

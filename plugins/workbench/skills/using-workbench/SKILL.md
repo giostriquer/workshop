@@ -77,7 +77,7 @@ through a PR or the repository's delivery process, not an intermediate checkpoin
   USER gate: session outlines what was done, with the trim's open encoding offers,
   asks PR or merge (explicit repo/user rules may pre-authorize; an approved
   encoding is a correction batch) → land: file-pr · merge · push;
-  fix-ci delegates watching to Sonnet 5.5 on Claude Code or gpt-6.2-sol on Codex
+  fix-ci delegates watching to Sonnet 5.6 on Claude Code or gpt-6.2-sol on Codex
 
 FEEDBACK
   receiving-code-review governs acting on what arrived →
@@ -197,7 +197,7 @@ permission question just to satisfy this map. Skills do not authorize destructiv
 actions or external writes. Missing evidence stays visible and does not become a
 question for the user to certify as true.
 
-CI watching always uses a separate Sonnet 5.5 agent on Claude Code or gpt-6.2-sol agent on
+CI watching always uses a separate Sonnet 5.6 agent on Claude Code or gpt-6.2-sol agent on
 Codex, even when the parent is idle or already uses that model. Never assign
 watching to Astra, Neon, Fable or Haiku, or fall back to parent polling when dispatch is unavailable.
 Epic returns require verified acknowledgment and a concrete next action; see

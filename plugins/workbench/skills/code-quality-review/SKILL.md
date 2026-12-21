@@ -23,7 +23,7 @@ follow the same boundary: finish and verify the batch before resuming delivery.
 This review is **dispatched, never self-served.** Run it in a fresh reviewer
 context: the `code-quality-reviewer` agent, or the host's equivalent subagent
 mechanism. Dispatch `code-quality-reviewer` by name with no model: on Claude
-Code its file pins Opus 5.5 at `xhigh`, and elsewhere it runs on the parent's
+Code its file pins Opus 5.6 at `xhigh`, and elsewhere it runs on the parent's
 (on Codex, paste the agent file and use its Dispatch line, per
 `using-workbench`'s *Workbench agents on Codex*). The prompt is these six
 lines and nothing else:
