@@ -19,6 +19,14 @@ standalone implementation, the epic owner or a blind auditor.
 
 ## Common questions
 
+**What if the feature cannot run until another change lands?**
+
+Keep the change local. Connect it and test it within scope, or return
+`need-follow-up` with the missing integration, owner and check. A dependency
+you cannot resolve is `blocked`. Continue independent work. Even with earlier
+permission to publish, wait for the required result on the current change.
+Checks that need a published branch, such as hosted CI, still follow filing.
+
 **Does it add another implementation process?**
 
 No. The dispatch and its amendments govern scope, outcomes and authority.

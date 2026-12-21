@@ -5,7 +5,8 @@ import { promisify } from 'node:util';
 const execute = promisify(execFile);
 const USAGE = [
   'Usage: node ci-run-time.mjs --pr <number> [--job <name text>]... [--repo <owner/name>]',
-  '         [--base-runs <n>] [--percent <n>] [--seconds <n>] [--json]',
+  '         [--base-runs <n>] [--percent <n>] [--seconds <n>] [--median-only] [--json]',
+  'Use --median-only to investigate every increase over both limits, even inside the base range.',
   'Writes the "## CI run time" section of a pull request body: each GitHub Actions job of the',
   'pull request head against the median of its last successful runs on the base branch.',
   'Exit 0: section written. Exit 3: no GitHub Actions job ran on the head. Exit 1: error.',
@@ -25,6 +26,7 @@ export function options(argv) {
     const flag = argv[index];
     if (flag === '--help' || flag === '-h') config.help = true;
     else if (flag === '--json') config.json = true;
+    else if (flag === '--median-only') config.medianOnly = true;
     else if (flag === '--repo' || flag === '--job' || numbers[flag]) {
       const value = argv[index += 1];
       if (value === undefined || value === '') throw new Error(`${flag} needs a value\n${USAGE}`);
@@ -55,6 +57,10 @@ export function compare(after, samples, limit) {
   const slowest = Math.max(...samples);
   const status = !over ? 'within' : change < 0 ? 'faster' : after <= slowest ? 'slower-in-range' : 'slower';
   return { status, before, change, percent, fastest: Math.min(...samples), slowest, runs: samples.length };
+}
+
+function needsInvestigation(row, limit) {
+  return row.status === 'slower' || (limit.medianOnly && row.status === 'slower-in-range');
 }
 
 function elapsed(startedAt, completedAt) {
@@ -143,10 +149,11 @@ export async function report(config, read = github, today = new Date()) {
     if (state !== 'passed' || after === null) return { ...row, status: 'not-compared', state, after };
     const base = samples.get(workflow).get(name);
     const compared = { ...row, after, ...compare(after, base.map(sample => sample.seconds), config) };
-    return compared.status === 'slower' ? { ...compared, steps: await grownSteps(link, base, jobsOf) } : compared;
+    return needsInvestigation(compared, config) ? { ...compared, steps: await grownSteps(link, base, jobsOf) } : compared;
   }));
   return { pr: pr.number, url: pr.url, head: pr.headRefOid, base: pr.baseRefName, readOn: today.toISOString().slice(0, 10),
-    limit: { percent: config.percent, seconds: config.seconds }, baseRuns: config.baseRuns, scanned: config.baseRuns * SCAN, jobs: rows };
+    limit: { percent: config.percent, seconds: config.seconds, ...(config.medianOnly && { medianOnly: true }) },
+    baseRuns: config.baseRuns, scanned: config.baseRuns * SCAN, jobs: rows };
 }
 
 function clock(seconds) {
@@ -168,10 +175,12 @@ function changed(row) {
 
 export function markdown(result) {
   const base = `\`${result.base}\``;
+  const investigate = row => needsInvestigation(row, result.limit);
   const timed = row => [clock(row.before), clock(row.after), changed(row)];
+  const slower = row => [clock(row.before), clock(row.after), `**${changed(row)}**`];
   const cells = {
-    slower: row => [clock(row.before), clock(row.after), `**${changed(row)}**`],
-    'slower-in-range': timed,
+    slower,
+    'slower-in-range': result.limit.medianOnly ? slower : timed,
     faster: timed,
     within: timed,
     new: row => [`no successful run in the last ${result.scanned} ${base} runs`, clock(row.after), 'new'],
@@ -185,14 +194,17 @@ export function markdown(result) {
   const visible = rows.filter(row => row.status !== 'within' || row.named);
   const compared = rows.filter(row => COMPARED.has(row.status));
   const notes = [];
-  for (const row of rows.filter(candidate => candidate.status === 'slower')) {
+  for (const row of rows.filter(investigate)) {
     notes.push(`- **${row.key} (${signed(row.change)}):** ${PLACEHOLDER}`);
-    if (row.steps.length) {
+    if (row.status === 'slower-in-range') {
+      notes.push(`  - Inside the range of ${base}. The last ${row.runs} runs took ${clock(row.fastest)} to ${clock(row.slowest)}.`);
+    }
+    if (row.steps?.length) {
       notes.push(`  - Steps that grew most: ${row.steps.map(step =>
         `\`${step.name}\` ${signed(step.change)} (${clock(step.after)}, ${clock(step.before)} on ${base})`).join('; ')}.`);
     }
   }
-  for (const row of rows.filter(candidate => candidate.status === 'slower-in-range')) {
+  for (const row of rows.filter(candidate => candidate.status === 'slower-in-range' && !investigate(candidate))) {
     notes.push(`- **${row.key} (${signed(row.change)}) is inside the range of ${base}:** its last ${row.runs} runs took ${clock(row.fastest)} to ${clock(row.slowest)}.`);
   }
   if (!notes.length) notes.push('- No job is slower than the limit.');
@@ -206,7 +218,8 @@ export function markdown(result) {
   return ['## CI run time', '',
     `Before is the median of the last ${result.baseRuns} successful ${base} runs of each job; after is this pull request's run at \`${result.head.slice(0, 10)}\`. `
       + `Read from GitHub on ${result.readOn}. A job is over the limit when it changes by more than ${result.limit.percent}% and more than ${result.limit.seconds}s. `
-      + `Bold marks a job that is over the limit and slower than every one of those ${base} runs.`,
+      + (result.limit.medianOnly ? 'Bold marks every increase over both limits, including those inside the base range.'
+        : `Bold marks a job that is over the limit and slower than every one of those ${base} runs.`),
     '', ...(visible.length ? [...table(visible), ''] : []), ...notes, ...folded, ''].join('\n');
 }
 

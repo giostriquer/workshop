@@ -83,9 +83,11 @@ orders the approved scope without adding any.
 
 Worksets complete the thinnest end-to-end path first, then widen it, unless you
 set another order. Each implementation dispatch names the step it moves and the
-tickets its delivery closes. A delivery that leaves a ticket open names what
-remains and the workset that closes it; a second partial delivery without one
-re-plans that ticket. After any active holds, every owner return opens with the
+tickets its delivery closes. Each PR delivers a useful result through a
+supported caller. Keep a change with no caller local and assign the missing
+integration. Before the first partial delivery, name the remaining work and
+the workset that closes it. Replan if that workset goes stale.
+After any active holds, every owner return opens with the
 criteria closed, the criteria remaining and the step now in work.
 
 **Does it check that a ticket is still valid before assigning it?**
@@ -170,8 +172,8 @@ with what evidence, and the exact action it needs from you. The coordinator
 re-observes the release condition before repeating a hold, and a condition that
 no longer holds releases it in that reply. When the coordinator's reading goes
 wider than your words, or nobody ordered the hold (a dependency, missing
-access), the line shows the coordinator as the one who ordered it and asks you
-to confirm, narrow or supply what it needs.
+access), the line identifies the coordinator's reasoning. The coordinator
+resolves what it can and asks you only for a decision or access you control.
 
 **How does it notice a stalled lane or a report that never arrived?**
 
@@ -180,8 +182,9 @@ coordinator compares each active lane with its ledger: the lane's
 highest-numbered report file under the scope folder's `reports/`, the
 worktree's HEAD and working-tree fingerprint, and whether the session is
 running where the host can list sessions. A handback that was never relayed is
-validated then. A lane unchanged across two such checks with no running session
-is silent and gets a hold line asking you to resume it or reassign its work. Every reply names
+validated then. A lane expected to be working that stays unchanged across
+two checks with no running session is silent. Intentional waits do not count.
+The coordinator resumes or reassigns ready work within its authority. Every reply names
 the unrelayed handbacks and silent lanes it found, or says all lanes are current.
 
 **How does it group work into lanes?**
@@ -318,8 +321,9 @@ New interfaces, docs and configuration get checks suited to their contracts.
 A durability or recovery claim names the faults its evidence covers, including
 an effect that lands before its call fails or panics, and the owner checks the
 next operation after each fault.
-A change a user can reach is accepted on the running app's affected flow, or
-with a named reason it is not reachable yet. A repository ban on E2E suites does
+A user-facing change needs an observed result from the affected flow in the
+running app before publication. A blocked flow leaves that check open even
+when an adjacent check passes. A repository ban on E2E suites does
 not stop the owner or lanes from launching the app.
 Missing imports or broken setup never count as a regression RED.
 
@@ -335,6 +339,7 @@ step or as a follow-up.
 
 **What does it do when another epic's coordinator asks it something?**
 
+It follows your routing instructions, including any designated intermediary.
 It answers in that turn, in a few lines, from what it already holds, or names
 the one input it lacks. The question starts no study, test run or design
 revision. A design that several epics share has one owner, the epic whose

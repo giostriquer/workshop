@@ -23,12 +23,30 @@ the same handback names `operator` as owner in `NEXT STEP` and gives the exact
 ask for the orchestrator to relay verbatim. Finish the authorized work that does not
 need the grant, then end the turn with that handback.
 
+## Establish the delivery path
+
+Before treating an assignment as a standalone delivery, identify the
+supported entry point, the change it should reach and the useful result
+the user requested. Check for a missing caller, disabled route or unavailable
+input early. If the work is a prerequisite, preserve local commits and
+coordinate its verification with the consuming change through the owner.
+
 ## Completion round
 
 For each changed or preserved behavior in scope, use `empirical-proof` to exercise the actual
 consumer on the changed revision. Use `verification-before-completion` to
 check the evidence against the brief. An old instance or passing mock leaves
-the requested live check open. Continue independent checks and report the gap.
+the requested live check open. Exercise the changed path and record any
+required adjacent check separately. A neighboring action or a direct call
+around a missing product step cannot prove that step.
+
+If the path fails, continue the authorized repair and retest it. If another
+workset must connect it, return `need-follow-up` with the missing connection,
+owner and check in `NEXT STEP`. Use `blocked` for a blocked dependency and
+`need-guidance` for a decision. Continue independent work. Keep the change
+local until the required result is verified, even when the dispatch proposes
+filing first. Pending pre-publication proof prevents `ready-for-validation`.
+Checks that require a published branch, such as hosted CI, follow filing.
 
 Once the agreed work is verified, read
 [Delivery](../epic-orchestration/references/delivery.md), *The lane's completion
@@ -44,7 +62,9 @@ naming the accepted revision. A step in the original brief cannot grant it.
    `delivery: unpublished (awaiting authorization)` in `CHECKS`. Hold publication.
 2. Follow the latest scoped authorization and `file-pr`. It covers that PR's
    conflict resolutions, CI fixes and corrections until merge. Honor later
-   holds until released. Apply the PR state rules in `file-pr` step 8.
+   holds until released. Before each delivery push, recheck any behavior
+   whose proof the new candidate invalidates. Apply the PR state rules in
+   `file-pr` step 8.
 3. In delivery `CHECKS` give the PR, observed head, draft state, CI, merge
    state and each added commit since acceptance with its kind (integration
    merge, conflict resolution, CI fix or correction).

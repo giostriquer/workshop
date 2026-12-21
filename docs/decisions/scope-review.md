@@ -3,6 +3,13 @@
 Date: 2026-10-30
 Status: accepted
 
+## Judge the proposed delivery separately from local progress (2026-12-21)
+
+A private helper could pass a narrowly written brief when its sole caller
+was a test. The reviewer now checks whether a proposed behavioral delivery
+advances a requested outcome through a supported consumer. Prerequisites
+can remain useful local work. The review stays advisory.
+
 ## Decision (2026-10-30)
 
 Attempt an independent Muse scope review once at completion alongside the existing

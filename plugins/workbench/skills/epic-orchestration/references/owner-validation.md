@@ -27,11 +27,16 @@ Match evidence to the claim:
 - **New behavior or interfaces:** exercise the required observable contract and
   relevant boundaries. **Docs or configuration:** check the actual consumers,
   examples or constraints affected. Apply repository and owning-skill gates.
-- **User-reachable changes:** for a change a user can reach in the running app,
-  acceptance includes the affected flow in the running app, or a named reason it
-  is not reachable yet. A repository ban on running E2E suites is not a ban on
-  launching the app; do not forbid, in dispatches or your own checks, launches
-  the repository allows.
+- **App behavior:** check the requested flow in a running build containing
+  the change. Trace the observed action through the changed code to its
+  result. Check actor, build and adjacent behavior separately when required.
+  A focused app check can be allowed even when full E2E suites are forbidden.
+  An unavailable route explains a blocker. Preserve local progress and
+  withhold publication until the required behavior is demonstrated.
+- **Independent contracts:** a client using a requested public interface can
+  establish that interface. An internal helper exercised only by tests cannot
+  stand in for the app flow that needs it. Check the original request and
+  actual diff if a dispatch narrowed what the lane was asked to prove.
 - **Gates and infrastructure:** inspect the design and exercise what it accepts
   and rejects, including legitimate work the fix might now refuse.
 - **Durability, exactly-once or recovery claims:** name the fault model the

@@ -60,10 +60,14 @@ The initial dispatch is a complete brief that works without tracker access:
 - **Inputs:** contract revision and smallest complete reading set, including
   exact required sections. Separate supporting evidence from startup reading;
   state which checks need it. Resolve conflicting contracts before dispatch.
-- **Outcomes and evidence:** affected contracts, required behavior and checks,
-  compatibility obligations and handback evidence, including the running-app
-  flow for a user-reachable change. Let the lane choose design,
-  sequencing and test techniques within repository and owning-skill rules.
+- **Outcomes and evidence:** affected contracts, compatibility and checks.
+  For each proposed delivery name the supported entry, behavior the change
+  must exercise, and observable result. Include any required actor, running
+  build, neighboring check and evidence destination. For local prerequisites
+  name the consumer, who joins the work and where the full check runs. Cite
+  the source of exceptions. Keep an owner's interpretation distinct from
+  the operator's words through relays and resumes. Let the lane choose design,
+  sequencing and test techniques within those constraints.
 - **Coordination and handback:** other lanes' ownership/dependencies and required
   gates. Tell implementers to use `workbench:epic-implementation` from the start.
   Their handbacks use the complete [lane report](lane-report.md). Auditors use
@@ -74,9 +78,10 @@ The initial dispatch is a complete brief that works without tracker access:
   lane reconciliation reads that folder. An implementation contract also names
   the completion round's inputs from [Delivery](delivery.md): the epic goal and
   journey step for the lane's `scope-review` attempt, and the trim's commit
-  subject. Its last step is the completion round and a `ready-for-validation`
-  handback with the branch unpublished; opening the PR is a step of the later
-  delivery authorization, never of the brief.
+  subject. A verified delivery candidate ends with the completion round and
+  an unpublished `ready-for-validation` handback. A prerequisite awaiting
+  integration ends with `need-follow-up`, the joining owner and the check.
+  Only the later delivery authorization permits publication.
 
 Name required skills by host name, task inputs, outcome and evidence. Do not
 copy their procedures or model routing, pin plugin versions/cache paths, or add
@@ -89,10 +94,8 @@ what changes, its scope basis, refreshed base/evidence where required, and any
 changed gates or authority. Retain unchanged terms by reference instead of
 repeating setup, standing rules, review instructions and the report template.
 Carry the instruction to use the role's skill into each amendment and its pointer.
-An amendment or correction ends at a `ready-for-validation` handback like the
-brief: before the lane's PR
-exists its branch stays unpublished, and only a delivery authorization written
-under [Delivery](delivery.md) opens that gate.
+An amendment or correction uses the same handback conditions as the brief.
+It grants no publication authority under [Delivery](delivery.md).
 For a recovered session, make the current contract and amendments directly
 readable; reconcile conflicting revisions before continuing.
 

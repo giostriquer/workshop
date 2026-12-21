@@ -79,9 +79,9 @@ dispatched to execute a specific task, which skips it.
 - **Feedback**: `receiving-code-review`, for review feedback and for a completion reviewer's report; verified fixes re-enter implementation.
 - **Before building from a spec or plan**: the `spec-reviewer` agent, dispatched with file paths only.
 
-Before any push, check whether the branch has an open PR. If it does, load
-`file-pr` and synchronize its actual target before pushing, including review
-corrections with green CI. With no open PR and none being filed, use the
+Before any push, check for an open or planned PR. Load `file-pr` and
+synchronize the target before the first push for a future PR and each update,
+including review corrections with green CI. With no open or planned PR, use the
 repository's plain-push workflow. Dispatches that will open or push to a PR
 name `file-pr`.
 

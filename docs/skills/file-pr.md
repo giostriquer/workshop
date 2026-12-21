@@ -34,9 +34,11 @@ finishes local preparation and names the delivery step still needed.
 
 ## When to reach for it
 
-Before opening a PR or pushing to a branch with an open PR, including review
-corrections when CI is green. It assumes verification and review already ran,
-then checks that their evidence covers the scope and revision being filed.
+Before the first push intended for a PR, when opening it and before updates,
+including review corrections when CI is green. It checks that verification
+and review cover the scope and revision being filed. A missing caller holds
+publication. Explaining why a screenshot is unavailable cannot replace proof
+that the changed path works.
 The verification record comes from `verification-before-completion` and shows
 three things: each changed behavior exercised through its user or consumer
 boundary, on an artifact that contains this revision's change, with any
@@ -210,8 +212,9 @@ the same job in its last three successful runs on the base branch, and the
 change. A job is over the limit when it changes by more than 10% and more than
 20 seconds; `--percent`, `--seconds` and `--base-runs` take another rule. Bold
 marks a slower job: one over the limit that also took longer than every one of
-those base runs. The
-table holds the jobs over the limit, the new jobs and the jobs you name with
+those base runs. When instructions require investigating every increase
+over both median limits, use `--median-only`. This includes increases inside
+the base range. The table holds the jobs over the limit, the new jobs and the jobs you name with
 `--job` (those that build or test what the diff changes); the other jobs are
 folded below it. The section goes last in the body, above any footer or
 bot-managed block. When checks are expected, the published description shows
@@ -227,8 +230,8 @@ line in the description. There are three
 ways to complete it. Remove the cost and push. Show that the growth is in a
 step the diff cannot reach, such as a dependency install or a tool setup, with
 that step's time here and on the base. Or report the numbers as a decision for
-you and write your answer. A job "inside the range" of the base needs nothing:
-a base run already took that long.
+you and write your answer. By default, a job inside the base range needs no
+disposition. With `--median-only`, a high base sample alone cannot clear it.
 
 **Why a script and not a hand-made table?** Agents that measured CI time by
 hand each chose their own jobs, baseline and layout, so reviewers could not

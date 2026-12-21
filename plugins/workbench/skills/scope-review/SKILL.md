@@ -21,7 +21,8 @@ below and these inputs. Plain text or existing scope documents are sufficient;
 no particular format or wrapper script is required.
 
 - Original user request and later accepted changes, including exclusions.
-- The agreed increment, its bounded completion claim and remaining journey.
+- The agreed increment, whether it is local work or proposed for delivery,
+  its claimed result, supported consumer and remaining journey.
 - The checkout fingerprint and the changed source paths.
 - Verification evidence, clearly separating observed results from reported checks.
 
@@ -168,9 +169,12 @@ prerequisite without a supported dependency, or a completion claim that exceeds
 the supplied proof. Cite concrete request, source or proof evidence and give a proportionate next
 action for each finding.
 
-Judge the agreed increment. Useful partial delivery is valid when its claim is
-bounded and the remaining journey is explicit; do not turn the entire future epic
-into today's acceptance gate. Preserve shared fixes and regression tests needed
+Judge the agreed increment. For a proposed behavioral delivery, identify
+the useful result a supported consumer can obtain at this revision. Flag a
+demonstrated dependency on a future caller or activation that prevents that
+result, even if the brief excluded the integration. Recommend joining the
+work or retaining it locally. A local prerequisite can be in scope. A working
+partial delivery need not complete the entire journey. Preserve shared fixes and regression tests needed
 by the requested path. Supporting research or comparison material may contribute
 to a decision without delivering the whole outcome itself. A scope concern does
 not prove missing permission: distinguish product fit from authorization, and

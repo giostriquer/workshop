@@ -1,6 +1,6 @@
 ---
 name: file-pr
-description: Always use before opening a PR or pushing to a branch with an open PR, including before delegating either action.
+description: Use before a first push for a PR, opening a PR, pushing to a branch with an open PR, or delegating any of those actions.
 ---
 
 # File PR
@@ -18,7 +18,19 @@ requires, with all three of:
 - any pre-fix comparison, such as a regression test seen failing before the
   fix, run in a disposable checkout, with the active worktree left unmodified.
 
-Then the applicable independently dispatched stages:
+Check the proposed PR against the requested outcome. For a behavioral
+change, follow a supported action through the changed path to an observable
+result on this candidate. Each part of a split needs a useful result of its
+own. A requested public API can be exercised by a client. A test-only call
+to an internal helper cannot prove the app uses it. Confirm any required
+author identity, neighboring check and PR evidence separately.
+
+When the route depends on a future caller or activation, keep the work local
+and identify the missing integration. Resume at the first blocked step.
+Stating a limitation, omitting a screenshot or planning a later demo leaves
+required proof open. Hosted CI can follow publication as usual.
+
+Then check the applicable independently dispatched stages:
 
 1. The `trim-comments` skill, run by the `comment-trimmer` agent as that skill
    describes. It goes first, so the review sees the trimmed diff.
@@ -59,8 +71,8 @@ gate and report the gap through the governing workflow.
 
 ## When to use
 
-The work on the current branch is ready to open a PR or update an existing one,
-including review corrections with green CI. Use this skill before either push.
+Use this skill before publishing a branch for a PR, filing it, or updating
+an existing PR, including review corrections with green CI.
 Missing authorization and missing access are different gaps.
 Finish local reviewable preparation, then report the exact delivery step needing
 permission or access; do not ask again for authority already given.
@@ -190,7 +202,10 @@ Reusing the merged head branch requires an explicit instruction.
 ### File
 
 8. **Resolve publication state, then push and file.** Check the latest
-   authorization and any hold for this target before each write. A pause holds
+   authorization and any hold for this target before each write. Confirm
+   completion evidence still covers the synchronized candidate before the
+   first push, filing and subsequent pushes. Hold publication when required
+   evidence is missing, even under an earlier grant. A pause holds
    the named action until its owner releases it. Continue independent work.
 
    - **New PR:** open ready for review. Use `--draft` only under an explicit
@@ -217,8 +232,9 @@ Reusing the merged head branch requires an explicit instruction.
    place or create with `gh pr create --base <base> --head <branch>`, title,
    body, the chosen state and one `--attach` per required screenshot.
    Report the URL immediately. Read back
-   `gh pr view <number> --json headRefOid,isDraft` after filing or updating.
-   Compare both with the intended result. Reconcile a moved head before using
+   `gh pr view <number> --json headRefOid,isDraft,body` after filing or updating.
+   Verify the head, state and required evidence even when no checks run.
+   Reconcile a moved head before using
    its checks. Report unexpected state without overriding another person's edit.
 
 ### See it through
@@ -235,6 +251,8 @@ Reusing the merged head branch requires an explicit instruction.
 11. **Publish CI run time.** As soon as the head's checks finish, run
     `node "<skill dir>/scripts/ci-run-time.mjs" --pr <number>`, adding one
     `--job <name text>` per job that builds or tests a path the diff changes.
+    Add `--median-only` when the governing rule requires investigating every
+    increase over both limits, even inside the base range.
     The command prints Markdown. Edit the live PR description with that output
     before investigating slow jobs or waiting for a ruling. Read back
     `gh pr view <number> --json headRefOid,isDraft,body` and verify the
@@ -255,14 +273,14 @@ in its existing fields. If no format is required, use a verdict-first report.
 
 - PR URL, observed head, draft or ready state, CI and mergeability or terminal state.
 - Validation provenance: the discovered gate commands and each result, by kind
-  (format / lint / type-check / tests); this lives in the report, and lands in the
-  PR body only where the template has a testing/QA field for it.
+  (format / lint / type-check / tests). Include required proof in the PR body
+  even without a testing field. Use the template for additional detail.
 - Ticket link, template used (path, or "none: fallback"), fixes applied (files +
   commits), attempts and re-syncs used.
 - Screenshots: attached (how they were captured), not applicable (no rendered
   change in the diff), or skipped because the app could not be run.
-- CI run time: no slower job, each slower job with its cause and decision,
-  each job inside the base's range, or why the section is absent.
+- CI run time: each slowdown under the governing rule with its evidence
+  and disposition, any unresolved cause, or why the section is absent.
 - If stopped early: the diagnosis and the recommended next step.
 
 ## Boundaries

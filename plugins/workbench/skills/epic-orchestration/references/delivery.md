@@ -31,13 +31,29 @@ correction pass number. Return findings to their owning reviewer under the
 **Completion-review findings** section of `receiving-code-review`; preserve
 unaffected reviews' results.
 
+**Before authorizing publication.** Match each behavioral change to the
+supported consumer, candidate revision, observed result and evidence in
+`CHECKS`. Verify the outcome is useful on this revision. For an app feature,
+confirm the intended action reached the changed path. Keep any required
+neighboring check separate. A launch alone, a private call around a blocked
+step, or a promise to test after filing leaves that result open.
+
+If evidence is missing, preserve the work as a local milestone. Assign the
+smallest approved integration or verification that can close the gap, with
+an owner and a concrete check. If it needs a decision outside your authority,
+identify that decision. Do not turn a routine integration into an operator
+approval. Continue independent work. Carry forward an explicit exception
+only within its source and scope. A relay's interpretation cannot relax the
+operator's requirement.
+
 **The authorization.** Write it after you accepted an unpublished handback, and
 name that accepted revision in it. Tell the lane to use
 `workbench:epic-implementation` in both the authorization and its pointer.
 A correction moves the head, so the corrected head is validated before any
 authorization names it. Reference the active
-contract, scope the tickets and range, and state which gates are satisfied with
-evidence or still pending. Require the actual integration branch to be merged,
+contract, scope the tickets and range, and cite the verified result for each
+required pre-publication check. List checks that require publication, such
+as hosted CI, separately. Require the actual integration branch to be merged,
 never rebased, affected checks/local gates to run, and `file-pr` to prepare and tend the PR.
 State the repository, base, branch, permitted writes and current holds.
 Open ready for review unless this PR was explicitly requested as a draft.
@@ -48,6 +64,8 @@ when checks finish, including slow jobs awaiting a ruling. Put any additional
 suite timings below the bundled comparison. The authorization covers that PR until it
 merges: conflict resolutions, CI fixes and corrections push under it. Require
 the delivery handback to list every commit added after the accepted revision.
+If the repository or operator requires proof in the PR, specify what the
+author must include when filing. Verify it against the live head and body.
 
 **The lane's latitude.** The lane chooses a title under repository conventions
 and `file-pr`. It may resolve merge conflicts within settled contracts; a new
@@ -67,8 +85,9 @@ Actions jobs, verify the generated comparison is
 present for that head and every slowdown has a disposition. Return missing or
 stale timings to the lane before reporting readiness. When no Actions jobs ran,
 confirm that from the head's checks. A commit that changes
-behavior gets affected validation and its owning review, as **The lane's
-latitude** requires. The accepted range needs no second full validation. Report
+behavior gets affected validation and its owning review before the push.
+Hold a published change missing required proof and assign the gap. The
+accepted range needs no second full validation. Report
 the PR ready for the operator's merge only after this check.
 
 **A PR you did not authorize.** When a lane reports a PR at a head you have not

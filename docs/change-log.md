@@ -8,6 +8,13 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.75.0: 2026-12-21
+
+- **Prove each delivery before publishing.** Plan a useful result for each PR. The owner checks the supported caller, revision and observed outcome. When integration is missing, assign the next step and keep independent work moving. ([decision](decisions/epic-orchestration.md#prove-each-delivery-through-its-consumer-2026-12-21))
+- **Report blocked work accurately.** Implementation lanes keep unfinished changes local and identify the missing check. Scope review distinguishes useful groundwork from a working delivery. ([lane decision](decisions/epic-implementation.md#separate-local-progress-from-a-verified-delivery-2026-12-21), [review decision](decisions/scope-review.md#judge-the-proposed-delivery-separately-from-local-progress-2026-12-21))
+- **Check the first push for a planned PR.** Recheck evidence affected by later changes and verify the published proof even when no CI jobs run. ([decision](decisions/file-pr.md#verify-the-publishable-change-before-the-first-push-2026-12-21))
+- **Honor strict CI timing rules.** Use `--median-only` to flag every increase above both limits, including one within the base range. The default comparison stays the same. ([decision](decisions/file-pr.md#support-a-stricter-median-rule-2026-12-21))
+
 ## workbench 0.74.0: 2026-12-21
 
 - **Pin Opus 5.6 and Sonnet 5.6 on Claude Code.** The review, trim and spec agents run on `claude-opus-5-6` and `ci-watcher` on `claude-sonnet-5-6`, all at `xhigh` as before. This needs Claude Code 2.1.354 or later, and Opus 5.6 is unavailable under zero data retention unless Anthropic approves it. The fleet rows and the `claude` CLI recipe name the new versions, and the rows keep their illustrative grades. ([decision](decisions/model-reference.md#claude-pins-move-to-opus-56-and-sonnet-56-2026-12-21))
@@ -84,7 +91,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 
 - **Write one CI run time section in every PR body.** `file-pr` gains step 11: when the head's checks have finished, and again after every push, the bundled `scripts/ci-run-time.mjs` compares each GitHub Actions job of the PR with the median of its last three successful runs on the base branch and writes `## CI run time`, last in the body above any footer. The table holds the jobs over the limit (more than 10% and more than 20 seconds), the new jobs and the jobs named with `--job`; every job is in a folded block. ([decision](decisions/file-pr.md#one-ci-run-time-section-in-every-pr-body-2026-11-24))
 - **Hold the end state for a slower job.** A job over the limit that is also slower than every base run is bold, and its line ends with `_cause and decision not written yet_`, with the steps that grew most under it. The PR is green and mergeable only when that line states the cost removed, the step evidence that it is not from this change, or the user's decision. A job that a base run already matched is marked inside the range and needs no action. With no GitHub Actions job the script exits 3 and the body gets no section; when the read fails the section holds `Not available: <reason>`. ([decision](decisions/file-pr.md#one-ci-run-time-section-in-every-pr-body-2026-11-24))
-
-## workbench 0.67.1: 2026-11-17
-
-- **Use Sol 6.2 for pinned Codex workflows.** CI watching, test-quality review, comment trimming and contract review request `gpt-6.2-sol` at `xhigh` with fresh context. The fleet reference lists Sol 6.2 and Astra 6.2 as ungraded. ([decision](decisions/model-reference.md#sol-and-astra-62-2026-11-17))

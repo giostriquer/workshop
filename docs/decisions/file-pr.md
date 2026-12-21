@@ -2,6 +2,24 @@
 
 This note is the rationale for the `file-pr` skill in the `workbench` plugin, which began as `handoff-pr` and was renamed when it took over filing; superseded choices are omitted and git history keeps the originals.
 
+## Verify the publishable change before the first push (2026-12-21)
+
+The previous wording mentioned open branches and filing, leaving space
+to publish a branch while planning the first real check. Check the actual
+consumer result before the first delivery push and after any change that
+invalidates it. An honest limitation in the body explains a gap. It cannot
+resolve a missing prerequisite. The Workbench routing table uses the intended
+destination even before a PR exists. Read back the published evidence even
+when no hosted checks run.
+
+## Support a stricter median rule (2026-12-21)
+
+A project required investigation of every increase over both limits.
+Two costs that needed a decision had initially been dismissed because a
+single base run took longer. Use `--median-only` under that rule. Keep
+the sample range as evidence and preserve the existing default for projects
+using the range exception. Neither classification establishes a cause.
+
 ## One CI run time section in every PR body (2026-11-24)
 
 A required test job grew from 3m37s to 9m05s across five PRs in two days. Each

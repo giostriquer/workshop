@@ -3,6 +3,14 @@
 **Date:** 2026-09-15
 **Release:** workbench 0.38.0
 
+## Separate local progress from a verified delivery (2026-12-21)
+
+A lane could truthfully report a large passing test suite and a future
+caller, then offer the change for publication. The handback now records the
+actual route and distinguishes a useful local checkpoint from a delivery
+whose required consumer has been exercised. A delivery instruction cannot
+turn a missing check into a pass.
+
 ## Problem
 
 After repeated amendments, implementation lanes return prose summaries and a

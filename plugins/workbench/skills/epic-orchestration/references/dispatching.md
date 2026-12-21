@@ -38,6 +38,7 @@ new correction round. Do not issue work whose trigger has not fired.
 
 ### Questions from another epic owner
 
+Use the authorized route, including a designated coordinator when required.
 Answer in the turn the question arrives, in a few lines, from the ledger and
 the sources you already hold: the answer and its source, or the one input you
 lack and who has it. Then return to your own lanes. The question starts no

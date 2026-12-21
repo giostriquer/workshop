@@ -51,10 +51,10 @@ the epic is idle or waiting, compare each active lane with the ledger:
 
 The check is done when the ledger holds this turn's observation for every active
 lane: `current`, `unrelayed handback` or `silent since <last activity>`. Validate
-an unrelayed handback now, as if it had been relayed. `silent` means two
-reconciliations in a row found no new handback, no HEAD change and the same
-fingerprint, and the session list does not show the lane running; that lane
-gets a HOLD line asking the operator to resume it or reassign its workset.
+an unrelayed handback now. Only count silence while assigned work should be
+running. After two consecutive checks with unchanged handback, HEAD and
+fingerprint and no session seen running, mark it `silent`. Resume or reassign
+within authority. Ask only for an action the operator controls.
 
 ## Plan the primary journey
 
@@ -62,9 +62,10 @@ Before the first implementation workset, or on resume when the ledger has none,
 read [Primary journey](references/primary-journey.md) and write the epic's
 numbered end-to-end steps from its acceptance criteria at the top of the ledger.
 Read it again when a delivery leaves its ticket open. The journey orders approved
-scope and adds none. Complete the thinnest end-to-end path first, then widen it,
-unless the operator has set another order. Each implementation dispatch names
-the journey step it moves and the tickets its delivery closes.
+scope and adds none. Unless directed otherwise, finish the thinnest usable
+path first. Each dispatch names its step and tickets. For each proposed PR
+identify the supported entry, changed path and useful result the author can
+demonstrate on that revision. Group work that only functions together.
 
 Before dispatching a workset, or folding a finding into an active one, name the
 step it moves. A finding, however valid, takes one of three dispositions:
@@ -127,11 +128,10 @@ work. Reuse valid evidence with its original revision and input attribution.
 
 ## Validate the claim independently
 
-Owner acceptance requires your own checks of consequential lane claims against
-approved criteria at the reported revision. Each check names the lane claim and
-criterion it tests; a design no lane is building gets no owner study or
-simulation. Separate independently verified, reported and unverified evidence;
-a lane report or green review is not acceptance.
+Check consequential lane claims yourself against approved criteria at the
+reported revision. Name each claim and criterion. Skip studies or simulations
+of designs no lane is building. Distinguish verified, reported and unverified
+results. A green review cannot establish acceptance.
 Before accepting or refuting a claim, read
 [Owner validation](references/owner-validation.md) for checks by claim type,
 running-app evidence, focused scope and safe probes. Mutations belong only in a
@@ -200,7 +200,10 @@ operator says so. Never infer merge authority or dispatch before the trigger.
 
 ## Completion review and delivery
 
-A lane publishes nothing before you accept its work. The order is fixed:
+**Before authorizing a push or PR**, verify the proposed delivery's actual
+consumer result against the request. A future caller, a neighboring check
+or a documented blocker cannot satisfy missing proof. Keep that work local
+and assign the missing integration within scope. The order is fixed:
 
 1. **Completion round.** With the full agreed work set verified, the lane runs
    the comment trim, the applicable reviews and one `scope-review` attempt,
@@ -246,9 +249,9 @@ delivery checks.
   product/policy choices and let the operator rule. Record the operative
   decision and source. A fix that refuses required legitimate work is itself
   an in-scope defect, not a reason to narrow acceptance silently.
-- **Another epic owner's question:** answer it this turn in a few lines from
-  what you already hold; it starts no study, test run or design revision. For a
-  shared design read [Dispatching](references/dispatching.md).
+- **Another epic owner's question:** use the designated route. Answer briefly
+  from existing evidence without new studies, tests or design changes. For
+  shared designs read [Dispatching](references/dispatching.md).
 - **Approvals:** an approval is spent when its action takes effect: a model
   answered, money was charged or the app launched. After an earlier failure,
   fix the cause, retry under it and report the failed start.
@@ -288,10 +291,9 @@ A reply that ends an owner turn has these parts, in order:
    `HOLD: <lanes or worksets stopped, n of m> · since <date> · ordered by <operator | epic owner> · source: "<exact words>" · released by <owner and condition> · rechecked <date, evidence> · operator action: <exact ask, or none>`
    Name the operator as orderer only when the quoted words cover everything
    stopped.
-   A wider reading, or a hold nobody ordered such as a dependency or missing
-   access, is `epic owner`'s: its source quotes the observed blocker and
-   `operator action` asks to confirm, narrow or supply it. A lane's `NEXT STEP`
-   owned by the operator is such a hold, its ask verbatim in `operator action`.
+   For your interpretation or an unmet dependency, name `epic owner` and
+   quote the observed blocker. Use `operator action: none` when the team can
+   resolve it. Relay a genuine operator-only `NEXT STEP` ask verbatim.
 2. **Progress:** criteria closed and remaining, the journey step in work and the
    count of open follow-ups.
 3. **Lane reconciliation:** each unrelayed handback or silent lane found this

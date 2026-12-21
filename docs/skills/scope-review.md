@@ -7,7 +7,10 @@
 Adds an independent Muse opinion to the completion round. It checks whether the
 finished increment advances the original request, respects accepted exclusions,
 and supports the claims made about it. Useful partial increments and necessary
-shared fixes remain valid; a large diff alone is not evidence of scope drift.
+shared fixes remain valid. A large diff alone is not evidence of scope drift.
+The reviewer distinguishes local progress from a proposed delivery. A private
+helper awaiting a caller can be useful work. A PR claiming the feature needs
+evidence of the working result through the supported caller.
 
 ## When it runs
 

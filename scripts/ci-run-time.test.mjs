@@ -70,6 +70,33 @@ test('options: defaults, every flag, and refusals', () => {
   assert.throws(() => config('--verbose'), /Unknown argument: --verbose/);
 });
 
+test('a median-only rule investigates growth inside the base range without losing the range', async () => {
+  const link = 'https://github.com/acme/webapp/actions/runs/77/job/913';
+  const { read, count } = fake([
+    [prCall(), pull([check('Import', 160, { detailsUrl: link }), check('Save', 200),
+      check('Read', 120), check('Export', 70), check('Index', 330)])],
+    [listCall('CI', 'push'), runs(1, 2, 3)],
+    ...[90, 100, 200].map((duration, i) => [viewCall(i + 1), { jobs: [
+      job('Import', duration, { steps: [step('Decode', 55)] }), job('Save', duration),
+      job('Read', duration), job('Export', duration), job('Index', 300),
+    ] }]),
+    [viewCall(77), { jobs: [job('Import', 160, { databaseId: 913, steps: [step('Decode', 95)] })] }],
+  ]);
+  const ordinary = markdown(await report(config(), read, TODAY));
+  assert.doesNotMatch(ordinary, /cause and decision/);
+  assert.equal(count(viewCall(77)), 0);
+  const result = await report(config('--median-only'), read, TODAY);
+  assert.equal(result.jobs[0].status, 'slower-in-range');
+  assert.equal(count(viewCall(77)), 1);
+  const body = markdown(result);
+  assert.equal(body.match(/_cause and decision not written yet_/g)?.length, 2);
+  assert.match(body, /Import .*\*\*\+1m00s/);
+  assert.match(body, /Save .*\*\*\+1m40s/);
+  assert.match(body, /1m30s to 3m20s/);
+  assert.match(body, /Decode. \+40s/);
+  assert.doesNotMatch(body, /slower than every one|no action/i);
+});
+
 test('median: odd and even counts, input order kept', () => {
   const values = [30, 10, 20];
   assert.equal(median(values), 20);

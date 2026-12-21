@@ -101,15 +101,15 @@ FEEDBACK
 | Changed behavior, consumer contracts or cross-component wiring, at completion | `contract-review`, run by `contract-reviewer`, dispatched with the six lines its description names; behavior and contract review, not convention compliance |
 | Additional scope opinion at the completion round | `scope-review`, one Muse-only attempt; skip any invocation problem, no fallback or delivery hold |
 | Checking existing tests or recommending a testing approach | `test-quality-review`, run by the `test-quality-reviewer` agent; give it the question and target |
-| Landing | outline gate → `file-pr` for opening or pushing to a PR; merge or branch-only push; `fix-ci`. Delegated PR delivery names `file-pr` |
+| Landing | outline gate → `file-pr` for an open or intended PR from the first push; merge or branch-only push; `fix-ci`. Delegated PR delivery names `file-pr` |
 | Review feedback or a completion reviewer's report arrives | `receiving-code-review`, which holds the dispatching session's half of every correction round |
 | The user asks to reclaim project or machine disk space, or clean up worktrees, Docker, caches, scratch files or processes | `workspace-cleanup`; never on the session's own initiative |
 
-Before any push, resolve whether the branch has an open PR. If it does, load
-`file-pr` before pushing, including review corrections with green CI. Its target
-synchronization applies to every PR push; completed review stages retain their
-coverage. With no open PR and none being filed, use the repository's plain-push
-workflow.
+Before any push, check for an open or intended PR. Load `file-pr` before
+the first push for a future PR and before each update, including corrections
+with green CI. Synchronize the target on every PR push. Completed reviews
+retain their coverage. Use the repository's plain-push workflow only when
+there is no open or planned PR.
 
 ## Picking the verification piece
 

@@ -16,8 +16,9 @@ date observed, its newest handback, worktree HEAD, working-tree fingerprint
 (`git status --porcelain` plus a hash of `git diff HEAD`), whether the host's
 session list shows the lane running (unknown where the host cannot list
 sessions, which does not count as running), and `current`, `unrelayed handback`
-or `silent since <last activity>`. A lane is `silent` only after two
-reconciliations in a row with the same handback, HEAD and fingerprint. That
+or `silent since <last activity>`. Intentional waits are current. A lane is
+`silent` only after two consecutive checks while work should be running with
+the same handback, HEAD and fingerprint and no session seen running. That
 entry is the whole record of a reconciliation: replace it in place and compare
 the next read with it. Keep no per-check snapshot files and run no script that
 polls lane state. When nothing is ready, end the turn; the next handback or the

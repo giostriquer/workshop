@@ -97,6 +97,7 @@ coverage limit. When a baseline or runtime check is unavailable, say so. Separat
 test results, observed UI behavior, and unverified end-to-end claims. Retain known
 failures even when a rerun passes. If there is no testing field, keep execution
 details in the delivery report and material evidence limits in the description.
+Include proof in the body wherever the operator or repository requires it.
 
 Before publishing, read the body as a reviewer who has not seen earlier PRs or
 the session. Can they explain what changes for users, what could break, how to
@@ -163,7 +164,8 @@ per distinct visual state the reviewer needs; when the diff alters existing UI,
 pair a before capture from the base with the after capture. Write the files to
 the session's scratch location, never into the repository. Reuse no stale,
 mocked, or unrelated image. If the app cannot be run in this session, add no
-section and no placeholder, and report the gap in the handback.
+section and no placeholder, and report the gap in the handback. An optional
+image can be omitted. Missing required app proof still holds publication.
 
 Use the exact heading `## Screenshots`, one line naming what each image shows,
 and a Markdown image reference per file. Reuse that section, in place, if the
@@ -220,7 +222,9 @@ seconds against the median of the base runs. It is **slower**, in bold, only
 when it also took longer than every one of those base runs; otherwise the
 script marks it inside the range of the base. When the user's or the
 repository's rules give another limit or sample size, pass `--percent`,
-`--seconds` and `--base-runs`.
+`--seconds` and `--base-runs`. When the governing rule defines every increase
+over both limits as a slowdown, pass `--median-only`. This marks those jobs
+in bold and includes steps and decision lines even inside the base range.
 
 **Place the section last in the body, above any footer, attribution or
 bot-managed block.** Reuse, in place, a section the template already has for CI
@@ -250,8 +254,10 @@ Under the table the script writes one line for each finding. Complete them:
   - **Decided by the user.** The cost is needed, or the evidence does not show
     where it comes from. Report the numbers and what you found as a decision
     for the user, and wait. Then write the cause and their decision.
-- **A job "inside the range" of the base** needs no action: a base run already
-  took that long. Leave its line.
+- **Inside the base range** is informational under the default rule. With
+  `--median-only`, investigate and resolve its bold line as above. An earlier
+  slow run alone cannot establish why this job took longer. Check selection,
+  cache use and measured steps before attributing the cost.
 - **Add one line for the suite that the change touched** when the job log gives
   its own time: its tests and seconds on the base and here. A job total can
   hide a small suite.

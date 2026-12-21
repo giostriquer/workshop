@@ -2,6 +2,24 @@
 
 This note is the rationale for the `epic-orchestration` skill, shipped in the `workbench` plugin; superseded choices are omitted and git history keeps the originals.
 
+## Prove each delivery through its consumer (2026-12-21)
+
+An owner could accept a named reason a feature was unreachable, authorize
+publication and schedule the first meaningful check after filing. Naming the
+next workset kept the ticket honest but left the current change untested.
+Another handoff repeated a coordinator's proposed substitute as an operator
+instruction. The original requirement was lost.
+
+Agree on the supported entry, changed path and useful result when planning
+the split. Before publication the owner compares the actual diff and evidence
+with that outcome. A missing caller keeps the work local. The owner assigns
+the integration within scope and preserves independent progress. A smaller
+working result can ship while the rest of the ticket stays open.
+
+An intentional wait on integration is current. Count silence only when
+assigned work should be running. The owner resolves ordinary stalls within
+its authority and follows the operator's routing for external dependencies.
+
 ## A lane publishes nothing before owner acceptance (2026-11-10)
 
 One owner session ran an epic for eleven days. Its first briefs stated the
@@ -182,9 +200,9 @@ end-to-end steps drawn from the acceptance criteria, at the top of the ledger
 before the first implementation workset. Every criterion belongs to a step, so
 the journey orders approved scope and adds none. Worksets complete the thinnest
 end-to-end path first, then widen, unless the operator sets another order.
-Dispatches name the step they move and the tickets their delivery closes. A
-second partial delivery on one ticket without a closing workset triggers a
-re-plan. A finding enters a workset only when it blocks the next step on the
+Dispatches name the step they move and the tickets their delivery closes.
+Name the closing workset before a partial delivery and replan if it goes
+stale. A finding enters a workset only when it blocks the next step on the
 current path. One that serves a later step waits against that step, and one
 that moves no step goes to the operator's follow-up list. Defects in a lane's
 own change remain ordinary corrections. After any active holds, owner returns
@@ -194,9 +212,9 @@ Holds now stop only the exact step that consumes the missing ruling, dependency
 or review output. Independent work, and work against an agreed interface, keeps
 moving with a recorded reconciliation point. An operator-scheduled later review
 holds nothing unless the operator names it as a gate. Completion reviews still
-gate delivery. For a user-reachable change, acceptance includes the affected
-flow in the running app or a named reason it is not reachable yet, and a ban on
-E2E suites no longer stretches to launching the app.
+gate delivery. A ban on E2E suites does not prevent a permitted focused app
+check. The December delivery rule above supersedes the old allowance for a
+named reason the app flow was unreachable.
 
 Four simulated consuming-agent scenarios covered adjacent findings after a
 foundation slice, a stalled epic with repeated partial deliveries, a lane facing
