@@ -139,6 +139,11 @@ recovery. Publishing maintained tooling requires an explicit deliverable in your
 approved scope or amendment; an existing authorization remains valid. Routine
 epic delivery authority alone does not grant that promotion.
 
+Checking on lanes needs no tool. The coordinator reads each lane and replaces
+one ledger entry per lane. It keeps no snapshot files of lane state and runs no
+polling script. When nothing is ready it ends the turn, and the next handback
+starts the next one.
+
 **Does every handback require another merge and dispatch?**
 
 No. A lane continues work and routine corrections under an active contract whose
@@ -322,6 +327,29 @@ The owner also checks applicable diff rules, infrastructure design, what gates
 accept and reject, and actual producer output where required. It states what
 remains unverified. Completion review does not replace this acceptance check.
 
+Every owner check starts from something a lane reported and names the claim
+and the criterion it tests. The coordinator does not run simulations, policy
+studies or comparisons of a design no lane is building. A design question that
+blocks the next step becomes a workset. Otherwise it is recorded against its
+step or as a follow-up.
+
+**What does it do when another epic's coordinator asks it something?**
+
+It answers in that turn, in a few lines, from what it already holds, or names
+the one input it lacks. The question starts no study, test run or design
+revision. A design that several epics share has one owner, the epic whose
+ticket it is. The other coordinators give one review round and the owner
+freezes the design. A later change needs a concrete wrong result and the case
+that shows it.
+
+**When is one of your approvals used up?**
+
+When the approved action takes effect: a model answered, money was charged or
+the app launched. A start that failed before that point, such as a missing
+setting, used nothing. The coordinator has the cause fixed, retries under the
+same approval and tells you about the failed start. It asks again only for
+something beyond what you approved.
+
 **Does the owner choose PR titles or resolve every merge conflict?**
 
 The lane chooses the title under repository conventions and `file-pr`. It can
@@ -469,6 +497,11 @@ review mechanics.
 - Negative signal: a lane report accepted because it looked complete.
 - Negative signal: side worksets merging while the ledger still says the
   journey's first steps do not work.
+- A question from another coordinator gets a short answer in the same turn.
+- An approved action that failed before it took effect is retried under the
+  same approval and reported.
+- Negative signal: snapshot files or a polling script for lane state.
+- Negative signal: an owner study or simulation of a design no lane is building.
 
 ## Where it fits
 

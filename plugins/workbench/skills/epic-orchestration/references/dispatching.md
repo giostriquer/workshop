@@ -35,3 +35,28 @@ implementation nor delivery unless the operator names it as a gate.
 Resolve your own delivery gate under **Completion review and delivery**; preserve
 gates explicitly reserved to the operator. A hold creates no merge authority or
 new correction round. Do not issue work whose trigger has not fired.
+
+### Questions from another epic owner
+
+Answer in the turn the question arrives, in a few lines, from the ledger and
+the sources you already hold: the answer and its source, or the one input you
+lack and who has it. Then return to your own lanes. The question starts no
+study, test run, simulation or design revision in your epic. If answering needs
+new work, name it: work inside your approved scope is placed under the
+entrypoint's **Plan the primary journey**, and anything else is the operator's
+to add.
+
+**A shared design has one owner:** the epic whose ticket it is. Every other
+owner gives one review round, naming what its consumers need. The owner then
+freezes the design and records the frozen revision. After the freeze a change
+needs a concrete wrong result and the case that shows it, sent to the owner. A
+preference or a possible improvement does not reopen it.
+
+### Approvals
+
+An approval for a bounded action, such as one paid run or one launch, is spent
+when the action takes effect: a model answered a call, money was charged or the
+app launched. A start that failed before that point, such as a missing setting
+or a preflight error, spent nothing and leaves the approval in force. Fix the
+cause, retry under the same approval and report the failed start with its
+evidence. Ask again only for an action beyond what was approved.

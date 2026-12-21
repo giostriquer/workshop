@@ -7,6 +7,11 @@ generated inventories, snapshots and reports in the epic's shared scope folder
 under `using-workbench`'s artifact convention. Verify that location is ignored
 or locally excluded and that the files are not already tracked.
 
+A tool serves assigned work or an approved criterion. Lane reconciliation needs
+none: it is one read per lane and a ledger entry replaced in place. Simulating
+or comparing a design no lane is building verifies no approved criterion; see
+**Validate the claim independently**.
+
 Keep this tooling out of commits, pushes and PRs to the repository's integration
 branch or any other delivery target. Do not add CI jobs, package commands or shared dependencies solely to
 install or run it. Reproducible evidence does not require shipping its harness;

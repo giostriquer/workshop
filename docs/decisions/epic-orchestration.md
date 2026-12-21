@@ -612,6 +612,41 @@ latest hold or release next to its scope and accepted revision. Include PR
 state in the authorization and the delivery check so a green draft cannot
 be mistaken for a merge recommendation.
 
+## Owner work stays tied to lane claims (2026-12-21)
+
+Four owner sessions ran one program's epics side by side. On one day 117 of
+their 280 turns were started by another owner's message, and one shared design
+went through four settlement revisions between two of them. One owner kept 87
+saved snapshots of lane state and a script to compare them. Owners ran
+synthetic policy studies and offline comparisons of designs no lane was
+building while their own lanes sat idle. One owner treated a paid run that
+failed before its first model call as having used the operator's approval, and
+asked for a new one.
+
+None of this broke a rule. The skill said what to do with a lane report. It
+said nothing about a peer's question, what counts as an owner check, how much a
+reconciliation writes or when an approval is used, and each gap filled with
+activity that looked like diligence. The fix states what each of the four is,
+with its bound in the same sentence:
+
+- An owner check names the lane claim and the criterion it tests. A question
+  about a design no lane is building is a finding to place, not an owner study.
+- Reconciling is a read and one ledger entry per lane, replaced in place. The
+  earlier entry is all the `silent` test needs, so snapshots and polling
+  scripts have no job. A handback or the operator starts the next turn.
+- Another owner's question gets a short answer from what the owner already
+  holds. A shared design has one owner, one review round and a freeze, and
+  reopening it takes a concrete wrong result.
+- An approval is spent when its action takes effect. A failed start is retried
+  under it and reported.
+
+The entrypoint sat at its size bound. Five statements it repeated elsewhere
+made room: the journey section's pointer to Corrections, the tooling section's
+note that local creation needs no approval (Local tooling keeps it), the
+ledger section's reported-versus-verified line (Validate and the handoff parts
+keep it), the tracker section's epic-closure clause and the closing section's
+disposition list (Closing keeps both).
+
 ## Discover the epic owner by role (2026-12-15)
 
 An operator can assign coordination of a multi-ticket epic in plain language.

@@ -17,7 +17,11 @@ date observed, its newest handback, worktree HEAD, working-tree fingerprint
 session list shows the lane running (unknown where the host cannot list
 sessions, which does not count as running), and `current`, `unrelayed handback`
 or `silent since <last activity>`. A lane is `silent` only after two
-reconciliations in a row with the same handback, HEAD and fingerprint. A closed-out lane, including one whose work was withdrawn or
+reconciliations in a row with the same handback, HEAD and fingerprint. That
+entry is the whole record of a reconciliation: replace it in place and compare
+the next read with it. Keep no per-check snapshot files and run no script that
+polls lane state. When nothing is ready, end the turn; the next handback or the
+operator starts the next one. A closed-out lane, including one whose work was withdrawn or
 reassigned, keeps its closeout date and leaves the active list. Record each hold with what it stops, its source's exact words, the
 date it began and the date and evidence of its last recheck, so a recovered
 session can neither widen it nor repeat it unobserved.

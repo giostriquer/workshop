@@ -41,8 +41,9 @@ blind audit → resolve findings or propose closure to the operator.
 
 ## Reconcile lanes every turn
 
-At the start of every owner turn, and before writing that the epic is idle or
-waiting, compare each active lane with the ledger:
+Reconciling is a read and a ledger entry per lane: it needs no script, snapshot
+file or polling loop. At the start of every owner turn, and before writing that
+the epic is idle or waiting, compare each active lane with the ledger:
 
 - the lane's highest-numbered report file under the scope folder's `reports/`;
 - the lane worktree's HEAD and working-tree fingerprint;
@@ -73,9 +74,6 @@ step it moves. A finding, however valid, takes one of three dispositions:
 - It moves no step: it goes to the ledger's follow-up list for the operator and
   is not dispatched.
 
-A defect in a lane's own change is a correction under **Rulings and findings**,
-not a finding to place.
-
 ## Keep coordination and verification tooling local
 
 Coordination and verification harnesses and their outputs are local support,
@@ -84,7 +82,7 @@ publish them, read [Local tooling](references/local-tooling.md) for placement,
 consumer and publication checks. Ordinary product regression tests remain part
 of delivery. Shipping a support harness requires explicit approved scope naming
 it as a maintained deliverable; routine epic publication authority, a green
-check or a ticket cannot promote it. Local creation needs no extra approval.
+check or a ticket cannot promote it.
 
 ## Revalidate before delegation
 
@@ -130,8 +128,10 @@ work. Reuse valid evidence with its original revision and input attribution.
 ## Validate the claim independently
 
 Owner acceptance requires your own checks of consequential lane claims against
-approved criteria at the reported revision. Separate independently verified,
-reported and unverified evidence; a lane report or green review is not acceptance.
+approved criteria at the reported revision. Each check names the lane claim and
+criterion it tests; a design no lane is building gets no owner study or
+simulation. Separate independently verified, reported and unverified evidence;
+a lane report or green review is not acceptance.
 Before accepting or refuting a claim, read
 [Owner validation](references/owner-validation.md) for checks by claim type,
 running-app evidence, focused scope and safe probes. Mutations belong only in a
@@ -246,6 +246,12 @@ delivery checks.
   product/policy choices and let the operator rule. Record the operative
   decision and source. A fix that refuses required legitimate work is itself
   an in-scope defect, not a reason to narrow acceptance silently.
+- **Another epic owner's question:** answer it this turn in a few lines from
+  what you already hold; it starts no study, test run or design revision. For a
+  shared design read [Dispatching](references/dispatching.md).
+- **Approvals:** an approval is spent when its action takes effect: a model
+  answered, money was charged or the app launched. After an earlier failure,
+  fix the cause, retry under it and report the failed start.
 
 ## Keep tracker status current
 
@@ -258,8 +264,7 @@ unavailable, read [Tracker sync](references/tracker-sync.md) for the state
 mapping, read-back and how an unavailable or failed update stays pending.
 
 Mark a ticket **Done** only after independent acceptance and required delivery
-are verified; close the epic only after its closure gates and the operator's
-decision.
+are verified.
 
 ## Keep a local epic ledger
 
@@ -268,8 +273,7 @@ in the ignored scope folder. Before establishing, updating or recovering that
 ledger, read [Ledger and recovery](references/ledger.md). Keep the primary journey,
 approved scope sources, contract revisions, lane readiness, holds and next
 owners directly recoverable. Refresh volatile facts before decisions and update
-state after meaningful handbacks. Distinguish reported and verified results with
-revision-bound evidence; record Tracker sync and pending transitions.
+state after meaningful handbacks.
 
 The ledger is local working state, not new scope or publication authority.
 Preserve active contracts, stable references and required recovery material.
@@ -319,14 +323,12 @@ dispositions an audit return states separately.
 ## Closing the epic
 
 Closure requires every journey step verified end to end, acceptance evidence,
-regression checks for relevant fix families, dispositioned findings, verified
-required delivery and a **blind audit** whose verdict-moving claims you
-corroborated yourself. Before briefing the closing audit or proposing closure,
-read [Closing](references/closing.md) for the audit's required evidence and the
+regression checks for relevant fix families, every finding, follow-up and debt
+item carrying the operator's disposition, verified required delivery and a
+**blind audit** whose verdict-moving claims you corroborated yourself. Before
+briefing the closing audit or proposing closure, read
+[Closing](references/closing.md) for the audit's required evidence and the
 proposal's contents.
 
-Propose closure only when every open follow-up and debt item is listed on its
-own line with the operator's disposition: `do before close`, `separate ticket
-accepted` or `drop`. An item without one goes to the operator for a ruling
-first. Only the operator closes the epic; accepting an audit does not authorize
+Only the operator closes the epic; accepting an audit does not authorize
 fixes or close it.

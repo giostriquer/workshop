@@ -5,6 +5,15 @@ the reported base/head, diff and relevant evidence, then choose checks that can
 confirm or refute consequential claims against the acceptance criteria. Record
 what you independently verified, what remains reported and what is unverified.
 
+**What an owner check covers.** Every check starts from something a lane
+reported. Name the claim, the revision it was reported at and the approved
+criterion it bears on, and stop when that claim is confirmed, refuted or left
+as a named gap. Work that starts from no lane claim is not validation: build no
+simulation, synthetic policy study, design study or offline comparison of a
+design no lane is building. Such a question is a finding to place under the
+entrypoint's **Plan the primary journey**. It enters a workset when it blocks
+the next step, is recorded against a later step, or goes to the follow-up list.
+
 Match evidence to the claim:
 
 - **Regression fix:** establish sensitivity to the intended defect using the old
