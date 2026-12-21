@@ -96,10 +96,16 @@ Apply the repo `push` skill on `main`, with two specifics:
   then one paragraph per released version starting `Release <Plugin> x.y.z`, then a
   line on supporting docs. No trailer.
 
-The leak-scan hooks run on commit and push; when one blocks, replace the flagged
-text with a placeholder and commit again, never with `--no-verify`. The repo has
-no CI: report CI as absent. A GitHub note that the push bypassed a rule is not a
-check result.
+The leak-scan hooks run on commit and push. When one blocks, replace the flagged
+text with a placeholder and commit again. Never use `--no-verify`.
+
+Direct pushes to `main` are intentional. After pushing, save the full commit
+ID with `git rev-parse HEAD`. Check the published revision with
+`gh run list --workflow validate.yml --event push --commit <sha> --json headSha,status,conclusion,url`.
+Report the matching run separately from local validation and cache verification.
+A bypass notice gives no CI result. If the run is pending or missing, say so,
+continue the authorized cache refresh and recheck before the final report.
+If validation fails, report the failed run and stop any remaining refresh steps.
 
 **Done:** after `git fetch origin`, `git rev-parse HEAD` equals `git rev-parse origin/main`.
 
@@ -160,7 +166,8 @@ reads as not on `PATH`.
 
 - Each plugin: released version and new version, or unchanged, with its
   release-notes section and the minor/patch call.
-- The commit and the push result, or why the release stopped and what it changed first.
+- The full release commit, push result and matching validation run, or why the
+  release stopped and what it changed first.
 - Each host and plugin: installed version and `verify-caches` status, including
   `not-released`, `none` and `skipped` rows.
 - Muse: the agent definitions `refresh` approved, then each row's remaining

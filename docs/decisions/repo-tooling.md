@@ -103,6 +103,16 @@ committed in or pushed from.
 
 `scripts/validate-native-plugin.sh` is POSIX `sh`, with `awk` for frontmatter and `node` for JSON, and runs from any working directory. Its PowerShell predecessor could not run on macOS, so it was skipped and a skill-list mismatch went unnoticed; a gate that silently does not execute is not a gate. `node` beats `jq` because the repo already needs node and Git Bash on Windows lacks `jq`; `sh` beats `bash` because macOS ships bash 3.2. The `.ps1` was deleted, since two implementations of one gate drift unseen until they disagree. Checks, messages, and the `native plugin validation ok` line are preserved because decision notes cite that string as evidence, and running the validator stays manual, with no CI.
 
+### Published revisions get an independent check (2026-12-21)
+
+The maintainer still releases directly to `main`. Run the local validator
+before pushing. The read-only `Validate plugins` workflow repeats validation
+and runs the installer and release fixture tests on pushes to `main` and on
+pull requests targeting it. This gives users a result tied to the published
+commit, including direct pushes. Report the release commit alongside the
+plugin versions so a reader can identify the source after the branch moves.
+The workflow has no publishing authority and does not change branch rules.
+
 ## Em dashes fail the validator (2026-09-24)
 
 `scripts/validate-native-plugin.sh` fails when a git-tracked text file contains an em dash (U+2014) and prints `file:line` for each hit. Sweeps on 2026-08-16 and 2026-09-23 each cleared the repo, and four commits re-added em dashes in between, so the ban moved from periodic sweeps into the gate. The scan is `git grep -I`: tracked and staged files only, binaries skipped, so an untracked file is checked once it is added. The script builds the character with `printf`, so it never contains one itself, and no allowlist exists because no tracked file needs the character. Outside a git checkout the check fails instead of skipping. It reaches across the whole tracked repo; the mirror check separately covers repo-local skills.

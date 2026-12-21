@@ -2,6 +2,8 @@
 
 Installable skills and agents for Claude Code, Codex, Cursor, Google Antigravity, OpenCode, and Muse. Workbench supplies the development workflow; Toolkit adds optional utilities. Both come from use in real projects.
 
+Report security issues through the [private reporting process](SECURITY.md).
+
 ## Install
 
 This repo doubles as a **plugin marketplace**: a catalog Claude Code can install plugins from directly.
