@@ -8,7 +8,7 @@ the parent epic or project. Map the work's actual phase to those states:
 - Reflect review, blockers and resumed work as they occur. Keep an accurate
   review or blocked state instead of resetting every open item to In Progress.
   One blocked ticket does not block an epic whose other work can advance.
-- Mark a ticket **Done** only after independent acceptance and required
+- Mark a ticket **Done** only after owner acceptance and required
   delivery are verified. A lane report, open PR or green CI alone is insufficient.
   Close the epic only after its closure gates and the operator's decision.
 

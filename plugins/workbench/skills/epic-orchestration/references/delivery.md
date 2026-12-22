@@ -93,7 +93,7 @@ accepted range needs no second full validation. Report
 the PR ready for the operator's merge only after this check.
 
 **A PR you did not authorize.** When a lane reports a PR at a head you have not
-accepted, validate that head now as you would an unpublished handback. Until
+accepted, review that head's evidence now as you would an unpublished handback. Until
 you report the result, the return carries a HOLD line asking the operator not
 to merge that PR.
 

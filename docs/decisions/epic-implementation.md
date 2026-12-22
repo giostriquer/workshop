@@ -11,6 +11,10 @@ usable integration when several pieces must land together. Returning control
 to a coordinator for each dialog breaks the repair loop. Routine choices
 stay with the implementing lane under the original grant.
 
+The coordinator accepts from the lane's saved records and reruns nothing. Each
+check in a handback cites its command, revision and output, because a count
+alone gives the reader nothing to open.
+
 ## Separate local progress from a verified delivery (2026-12-21)
 
 A lane could truthfully report a large passing test suite and a future

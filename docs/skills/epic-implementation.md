@@ -87,7 +87,8 @@ remain explicit evidence gaps.
 No. The reply ends with the populated report block. When the contract also
 wants the handback saved, the file holds the same block, and a path to it
 supports the reply without replacing it. Evidence links support the populated
-fields. Missing checks or evidence are marked explicitly; delivery state
+fields. Each check cites a saved record of its command, revision and output:
+the coordinator accepts from that record and reruns nothing. Missing checks or evidence are marked explicitly; delivery state
 (unpublished, or the PR, CI, merge and commits added since acceptance) goes in
 `CHECKS`. `REVIEW` and `REVIEW CLOSURE` retain separate
 code, test, and behavior/contract verdicts when applicable.

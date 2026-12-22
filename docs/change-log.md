@@ -8,6 +8,12 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.77.0: 2026-12-22
+
+- **Accept from the lane's saved evidence.** The coordinator reads the diff and the saved output of the lane's tests, probes and mutation runs. It runs none of them and creates no checkout of its own. A gap goes back to the lane as one named check. ([decision](decisions/epic-orchestration.md#the-owner-accepts-on-the-lanes-evidence-2026-12-22))
+- **Save every check's output.** Implementation lanes save the command, revision and output of each check in the scope folder and cite the path in the handback. A bare count returns as a gap. ([decision](decisions/epic-implementation.md#check-access-early-and-own-the-run-2026-12-22))
+- **Send no bare acceptance.** An acceptance that changes nothing for a lane goes in the ledger and travels with that lane's next dispatch. Closeouts still ask for the one-line acknowledgment. ([decision](decisions/epic-orchestration.md#the-owner-accepts-on-the-lanes-evidence-2026-12-22))
+
 ## workbench 0.76.0: 2026-12-22
 
 - **Check the route before building.** Standalone developers and epic lanes check the real caller, inputs, access and runtime first. Changes that only work together stay local until the developer connecting them can demonstrate the combined result. ([decision](decisions/epic-implementation.md#check-access-early-and-own-the-run-2026-12-22))
@@ -88,8 +94,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 
 - **Publish CI times as soon as checks finish.** `file-pr` marks the current head pending when Actions checks are expected. Once they finish, it publishes the bundled comparison in the PR description and reads it back from GitHub. Reviewers can see the numbers while a slowdown decision is pending. ([decision](decisions/file-pr.md#one-ci-run-time-section-in-every-pr-body-2026-11-24))
 - **Verify the timing report before recommending merge.** The epic owner checks the live PR description for the delivered head and returns missing or stale comparisons to the lane. ([decision](decisions/epic-orchestration.md#a-lane-publishes-nothing-before-owner-acceptance-2026-11-10))
-
-## workbench 0.68.1: 2026-11-24
-
-- **Name the lane skill in every handoff.** Both the saved dispatch and its paste-ready message tell implementation lanes to use `workbench:epic-implementation`, from the initial assignment through corrections and delivery. ([decision](decisions/epic-orchestration.md#dispatches-are-files-and-paste-blocks-are-pointers-2026-09-11))
-- **Send lane questions through the orchestrator.** Implementation lanes return open questions and approval requests in a `need-guidance` report. When only the operator can act, the orchestrator relays the exact request. ([decision](decisions/epic-implementation.md#questions-through-the-orchestrator-2026-10-28))

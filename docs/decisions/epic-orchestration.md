@@ -2,6 +2,42 @@
 
 This note is the rationale for the `epic-orchestration` skill, shipped in the `workbench` plugin; superseded choices are omitted and git history keeps the originals.
 
+## The owner accepts on the lane's evidence (2026-12-22)
+
+The release earlier that day moved the app run to the implementing lane and
+left every other owner check in place. The reference still told the owner to
+establish a regression's sensitivity with a mutation, exercise new interfaces
+and reproduce non-app findings in its own validation checkouts. Read
+literally, that is a second run of the lane's work. Over one week four owners
+created about 80 checkouts of their own. Their shell commands name a test
+runner about 640 times, and in a sample of 14 of those, 11 were the owner
+running tests, some of them probe tests the owner wrote. The operator had
+ruled that the session making a change verifies it.
+
+Owner acceptance is now a reading. The lane and the reviewers it dispatches
+run the tests, probes and mutation runs and save each command, revision and
+output. The owner reads the diff and those records against the criteria and
+returns each gap, as the one check that would settle it, to the lane that owns
+the claim. It runs nothing and builds no checkout. Independent execution stays where it already
+was: the completion reviewers, hosted CI and the closing blind audit, whose
+claims the owner also corroborates by reading. An owner no longer catches a
+lane whose saved output is wrong. The reviewers and the audit are the check on
+that.
+
+Acknowledgments were measured before changing them. Of about 2,000 handoffs
+in that week 106 asked only for an acknowledgment, 95 of them closeouts, and
+three replies reached an owner. The handoff tooling reads the closeout and the
+lane's one-line reply to settle a lane, so both stay as written. A bare
+acceptance is no longer dispatched: it travels in the lane's next dispatch.
+
+Both wordings were checked on the owners' model in fresh single-turn sessions.
+Given a handback with no saved output, the earlier text planned its own
+checkout and test runs in 2 of 6 runs and the new text in none of 6. Given an
+accepted handback held on another lane's merge, the earlier text wrote a notice
+for the operator to carry in 3 of 3 runs and the new text in none of 3. Two
+easier situations, complete evidence and a mid-contract progress report, showed
+no difference.
+
 ## Review the evidence and coordinate by exception (2026-12-22)
 
 Two owners could each follow their instructions and try to drive the same
@@ -315,10 +351,6 @@ Nothing covered an epic too large for one session whose lanes the operator dispa
 
 It depends on `code-quality-review` and `file-pr`, which ship in Workbench.
 Toolkit can be installed independently.
-
-## Validation is the job (2026-09-04)
-
-A lane report is a claim the owner verifies against the repository. The lane's independent completion review asks whether the code is well built; owner validation asks whether the acceptance claim is true. The owner chooses checks appropriate to consequential claims. Regression fixes need sensitivity to the intended defect; behavior preservation can use equivalence and characterization. Whole-diff reverts that break setup do not prove sensitivity. The skill keeps operative evidence requirements and isolation safeguards without repeating them as anecdotes, rationalizations and red flags.
 
 ## Handoffs are dispatchable when written (2026-09-04)
 

@@ -9,7 +9,9 @@ records.
 **Acceptance and hold notices** reference the active contract, identify the
 revision and disposition, and state the lane's current authorized action or
 hold. A lane that keeps assigned work gets an ordinary pointer naming that
-action, not a closeout.
+action, not a closeout. An acceptance with nothing else to tell its lane is a
+ledger entry, not a dispatch: never send a lane that keeps work a request to
+acknowledge only.
 
 **Closeout files** record the accepted revision (the lane's last observed HEAD
 when its work was withdrawn), the delivery or audit

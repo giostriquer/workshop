@@ -19,7 +19,7 @@ merges. You carry prompts out and reports back, and retain merge decisions.
 
 | Role | Owns |
 | --- | --- |
-| Orchestrator (this session) | tickets, lane prompts, independent validation, rulings, authorization |
+| Orchestrator (this session) | tickets, lane prompts, evidence review, rulings, authorization |
 | Implementer lane | worktree, full app run, completion review and report |
 | Auditor | a blind empirical audit, with repro and anchor per finding |
 | Operator (you) | lane dispatch, merges, product rulings |
@@ -215,7 +215,9 @@ is left assigned to a lane (its delivery is verified merged, its audit is
 accepted, or its remaining work was withdrawn or reassigned), the coordinator
 sends a closeout: the accepted revision, "your implementation assignment is
 complete", the reporting skill, and a request to acknowledge only. A closeout removes nothing;
-deleting the lane's worktree is a separate decision of yours. The brief states
+deleting the lane's worktree is a separate decision of yours. An acceptance
+with nothing else to tell a lane that keeps work goes in the ledger and is not
+sent: only a closeout asks for an acknowledgment. The brief states
 whether the session is fresh or reused and why. The ledger tracks each workset's
 state, dependencies and next action separately from the lane's history.
 
@@ -278,7 +280,7 @@ reviewers close the blockers or you explicitly waive them.
 
 **Who authorizes a ready lane to push and open its PR?**
 
-The coordinator does, after independent acceptance and required pre-publication
+The coordinator does, after owner acceptance and required pre-publication
 gates. It sends the authorization file and copyable pointer without asking you
 to repeat that decision. "Await delivery authorization" in its own dispatch is
 the coordinator's gate to release. Holds name their decision owner and source.
@@ -324,26 +326,30 @@ verifiable work.
 
 **Does it trust the reports?**
 
-No. The owner inspects the reported revision and independently checks
-consequential claims. Regression fixes need evidence that checks detect the
-intended defect; reverts or mutations run only in disposable checkouts.
+Not on a summary. The owner reads the reported revision, the diff and the
+saved output of the lane's runs against each consequential claim. It runs
+nothing itself: no test, build, mutation or revert probe, and no checkout of
+its own. The lane and the reviewers it dispatched ran those checks and saved
+each command, revision and output.
+Regression fixes need a record of the check failing on the old code or a
+controlled mutation and passing on the fix.
 Behavior-preserving work can use equivalence and passing characterization.
-New interfaces, docs and configuration get checks suited to their contracts.
+New interfaces, docs and configuration need runs suited to their contracts.
 A durability or recovery claim names the faults its evidence covers, including
-an effect that lands before its call fails or panics, and the owner checks the
-next operation after each fault.
+an effect that lands before its call fails or panics, and shows the next
+operation after each fault.
 The implementing lane sets up, launches, drives, repairs, retests and closes
 the actual app. It handles native dialogs and exercises both the changed
-flow and a neighboring workflow. The coordinator inspects the evidence and
-returns specific gaps to that lane. No second run for routine acceptance.
+flow and a neighboring workflow.
 A ban on full end-to-end suites still permits an otherwise authorized
 focused app check.
 Missing imports or broken setup never count as a regression RED.
 
-The owner can reproduce non-app findings directly within authority. It also
-checks applicable diff rules, infrastructure design, what gates
-accept and reject, and actual producer output where required. It states what
-remains unverified. Completion review does not replace this acceptance check.
+When evidence is missing, stale or inconsistent with the diff, the owner names
+the claim and the one check that would settle it and returns that to the lane.
+It also checks applicable diff rules, infrastructure design and actual producer
+output where required, by reading. It states what remains unverified.
+Completion review does not replace this acceptance check.
 
 Every owner check starts from something a lane reported and names the claim
 and the criterion it tests. The coordinator does not run simulations, policy
@@ -413,7 +419,7 @@ whose other work can continue.
 The owner reads back changes and records confirmed statuses in the ledger and
 owner returns. Unavailable or failed updates remain explicitly pending, with a
 reason and responsible owner, while independent work continues. Tickets become
-Done after independent acceptance and required delivery; epic closure still
+Done after owner acceptance and required delivery; epic closure still
 needs its closure gates and your decision.
 
 **How does each reply end?**
@@ -447,6 +453,7 @@ correction work or merge authority.
 On a **blind re-audit**, not an empty ticket list. The auditor starts from the
 artifact, never the PR list, probes the epic's declared surfaces against its
 acceptance criteria, and attacks prior fixes. The owner corroborates the audit
+from its saved repro output and source anchors, without rerunning it,
 and checks acceptance evidence, regression families, finding dispositions and
 required delivery before proposing closure. You decide. Another round needs an
 unresolved finding, changed behavior or missing evidence; the number of rounds

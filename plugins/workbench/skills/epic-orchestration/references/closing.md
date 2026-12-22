@@ -7,7 +7,9 @@ current source anchor. An unreproduced finding stays uncorroborated or blocked;
 calling it disproved requires contrary evidence. Successful-run-only corpora
 cannot establish absence of failures.
 
-Corroborate the audit's verdict-moving claims yourself. A HOLDS label does not
+Corroborate the audit's verdict-moving claims yourself by reading each repro's
+saved output and its source anchor. Return a claim that evidence does not
+settle to the auditor. Do not rerun the audit. A HOLDS label does not
 replace missing required evidence. Another round needs an unresolved finding,
 changed behavior or an evidence gap; round count is not a closure criterion.
 

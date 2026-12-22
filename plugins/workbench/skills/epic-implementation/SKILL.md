@@ -103,9 +103,11 @@ If the template is absent, use the shared
 
 In `CHECKS` tie each behavior to the tested consumer and revision, how you
 observed the result, the value and evidence, and anything unchecked. Distinguish
-missing checks from inapplicable ones. For app behavior include yourself as
-driver, build, method, both results, relevant readback and shutdown. Carry a
-shareable summary of the run into the PR.
+missing checks from inapplicable ones. Save each check's command, revision and
+output in the scope folder and cite the path. The orchestrator accepts from
+that record and reruns nothing, so a bare count comes back as a gap. For app
+behavior include yourself as driver, build, method, both results, relevant
+readback and shutdown. Carry a shareable summary of the run into the PR.
 For any status except `ready-for-validation`,
 give the needed action or decision, owner and recommendation in `NEXT STEP`.
 

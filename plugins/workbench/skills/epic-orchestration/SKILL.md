@@ -12,7 +12,7 @@ Settle genuine conflicts. Never turn a preferred precaution into a gate.
 
 | Role | Owns | Boundary |
 | --- | --- | --- |
-| **Orchestrator** (you) | tickets, dispatches, evidence review, rulings, delivery authorization | Never implements deliverables, commits, pushes, opens PRs or merges. |
+| **Orchestrator** (you) | tickets, dispatches, evidence review, rulings, delivery authorization | Never implements deliverables, reruns a lane's checks, commits, pushes, opens PRs or merges. |
 | **Implementer lane** | worktree, implementation, entire app run, completion review and report | Never pushes or opens a PR before your delivery authorization. |
 | **Auditor** | blind empirical audit of the artifact, findings with repro and source anchor | Does not read the PR list or implement fixes. |
 | **Operator** | lane dispatch, merges, product decisions and epic closure | Grants scope and authority. |
@@ -42,7 +42,7 @@ needs no inventory, dispatch or acknowledgment. Act on any new fact.
 
 Compare the latest numbered report in `reports/`, worktree HEAD and fingerprint,
 and available session activity with the ledger. Replace one entry per checked
-lane. Validate missed reports now. Count silence only when work should be
+lane. Review missed reports now. Count silence only when work should be
 running. After two consecutive unchanged checks with no session seen running,
 mark it silent and resume or reassign within authority. No polling or snapshots.
 
@@ -118,17 +118,18 @@ Integrate and recheck when a relevant change invalidates work or evidence, or a
 repository/delivery rule requires it. Unrelated churn creates no qualification
 work. Reuse valid evidence with its original revision and input attribution.
 
-## Validate the claim independently
+## Accept on the lane's evidence
 
-Inspect the revision, diff and evidence against each consequential claim and
-criterion. The implementer alone launches, drives and closes the app, including
-native dialogs and retests. Review their run and adjacent result. Return only
-specific gaps to them. Never take over or repeat the run for acceptance.
-Distinguish verified, reported and unverified results.
+The implementer runs every check its claims rest on: tests, builds, probes,
+mutation runs and the app, including native dialogs and retests. Read the
+revision, the diff and the saved output of those runs against each
+consequential claim and criterion. Return only specific gaps to the lane that
+owns them. Never rerun a lane's check, build a validation checkout or take over
+a run for acceptance. Distinguish what the evidence shows, what is only
+reported and what is unverified.
 Before accepting or refuting a claim, read
-[Owner validation](references/owner-validation.md) for checks by claim type,
-running-app evidence, focused scope and safe probes. Mutations belong only in a
-disposable validation checkout; preserve the lane's work and name evidence gaps.
+[Owner validation](references/owner-validation.md) for the evidence each claim
+type needs, what you may read and what to return when evidence is missing.
 
 ## Write the lane contract
 
@@ -147,9 +148,10 @@ implementer conclusions or PR history.
 
 ## Dispatching
 
-Every lane-facing prompt, amendment, acceptance, ruling, audit brief or
-authorization needs a dispatch file and a labeled pointer in your reply, even
-when a helper or ledger update has already recorded it.
+Every lane-facing prompt, amendment, ruling, audit brief, authorization or
+closeout needs a dispatch file and a labeled pointer in your reply, even when
+a helper or ledger update has already recorded it. An acceptance travels in
+the lane's next dispatch. Only a closeout asks for an acknowledgment.
 
 1. Start each file under the scope folder's `dispatches/` with `Lane: <LANE>`,
    the ledger's canonical name.
@@ -202,7 +204,7 @@ and assign the missing integration within scope. The order is fixed:
    the comment trim, the applicable reviews and one `scope-review` attempt,
    then hands back `ready-for-validation` with its branch unpushed and no PR.
    Intermediate reports and requests for rulings do not trigger review.
-2. **Acceptance.** You validate that head. A pending required review or
+2. **Acceptance.** You review that head's evidence. A pending required review or
    unconfirmed blocking disposition holds delivery unless the operator
    explicitly waives it or repository rules supersede the gate.
 3. **Authorize routine delivery yourself** once step 2 passes. Send a separate
@@ -260,7 +262,7 @@ tracker write, or when the tracker, write authority or a suitable state is
 unavailable, read [Tracker sync](references/tracker-sync.md) for the state
 mapping, read-back and how an unavailable or failed update stays pending.
 
-Mark a ticket **Done** only after independent acceptance and required delivery
+Mark a ticket **Done** only after owner acceptance and required delivery
 are verified.
 
 ## Keep a local epic ledger
