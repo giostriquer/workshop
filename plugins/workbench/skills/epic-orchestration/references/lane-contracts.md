@@ -62,8 +62,11 @@ The initial dispatch is a complete brief that works without tracker access:
   state which checks need it. Resolve conflicting contracts before dispatch.
 - **Outcomes and evidence:** affected contracts, compatibility and checks.
   For each proposed delivery name the supported entry, behavior the change
-  must exercise, and observable result. Include any required actor, running
-  build, neighboring check and evidence destination. For local prerequisites
+  must exercise, observable result and evidence destination. The lane checks
+  that the caller, inputs, access and runtime can support this before substantial
+  implementation. Assign the entire app run to the implementer, including
+  native inputs, fixes, retests, an adjacent workflow and shutdown. The
+  coordinator reviews evidence and handles real conflicts. For local prerequisites
   name the consumer, who joins the work and where the full check runs. Cite
   the source of exceptions. Keep an owner's interpretation distinct from
   the operator's words through relays and resumes. Let the lane choose design,

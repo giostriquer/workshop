@@ -2,6 +2,14 @@
 
 This note is the rationale for the `file-pr` skill in the `workbench` plugin, which began as `handoff-pr` and was renamed when it took over filing; superseded choices are omitted and git history keeps the originals.
 
+## Require implementer evidence for app behavior (2026-12-22)
+
+A reviewer could accept a coordinator's recording as complete proof of an app
+change. Check who ran the candidate and what happened on the affected and
+neighboring paths before pushing. Preserve both results in the PR itself even
+when the repository template lacks a testing section. Reviewers can judge the
+change without access to private session records.
+
 ## Verify the publishable change before the first push (2026-12-21)
 
 The previous wording mentioned open branches and filing, leaving space

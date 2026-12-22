@@ -90,15 +90,26 @@ access; prove the surface answers before relying on it.
 
 Follow the host's interaction rules on any harness.
 
+For an app change, the implementer owns the whole run, including setup,
+launch, native controls, diagnosis, in-scope repair and retest, and shutdown
+of the instance they own. Exercise the changed path and a nearby workflow
+that could regress. Read back saved state after reopening when relevant.
+A coordinator can review evidence but cannot supply the implementer's run.
+For combined work the developer wiring the final flow runs the joined build.
+
+If computer control is blocked, switch to supported automation such as an
+Electron driver within existing permissions. Drive real controls. Injecting
+state, intercepting a dialog or calling around a failed step cannot prove it.
+When no supported route works, report the failed step and its prerequisite.
+
 For UI work, keep a coherent session: observe, act, then inspect the resulting
 state. Use fresh screenshots or semantic UI state to target actions. Inspect
 images for visual claims; a saved screenshot that was never viewed is not a
 layout check. DOM or accessibility state helps prove content and interaction,
 but does not by itself prove appearance or full accessibility.
 
-A small proof usually fits one agent. Delegate independent cases when useful,
-with suitable tools and isolated state; keep one driver for shared UI state.
-Inspect returned evidence and reproduce questionable findings as needed.
+Independent audits and separately requested verification keep their assigned
+scope. Helpers can inspect evidence without taking control of the app.
 
 ## Establish what is actually under test
 
@@ -142,10 +153,11 @@ Make it possible to tell what was exercised, on which build and inputs, what
 was expected, and what happened. Older saved evidence needs the same link to
 the tested build and state. A concise example:
 
-> Checked the new export in the built desktop app: opened the menu, exported
-> `acme.csv`, and read the file back. The values match the selected rows.
-> Screenshot and file readback support this result. Narrow-window layout and
-> the Windows build remain untested.
+> As implementer I drove the built desktop app at `abc1234` with its native
+> controls. I opened the menu, exported `acme.csv`, and read the file back.
+> The values matched the selected rows.
+> Existing print preview still showed the same rows. I inspected the screenshot
+> and file, then closed my instance. The Windows build remains untested.
 
 Label tests, builds, and source reading for what they establish. Keep failed
 observations when authorized repairs follow; check the repaired build and

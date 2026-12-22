@@ -3,6 +3,14 @@
 **Date:** 2026-09-15
 **Release:** workbench 0.38.0
 
+## Check access early and own the run (2026-12-22)
+
+A planned route can depend on data available only in tests. The implementer
+checks the real prerequisites before building around them and owns the first
+usable integration when several pieces must land together. Returning control
+to a coordinator for each dialog breaks the repair loop. Routine choices
+stay with the implementing lane under the original grant.
+
 ## Separate local progress from a verified delivery (2026-12-21)
 
 A lane could truthfully report a large passing test suite and a future

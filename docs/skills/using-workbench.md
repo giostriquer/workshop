@@ -21,6 +21,12 @@ are not reasons to skip. Across several work sets, at most two test-quality
 reviewers run at once, since their mutation campaigns share one slot per host.
 Everything else fires on relevance.
 
+Before substantial implementation, check how the user will reach the change
+and whether the real inputs, permissions and runtime are available. Close the
+first gap within scope. This applies to standalone work and epic lanes alike.
+For app changes the implementer runs the candidate and verifies the change
+and a neighboring workflow before delivery.
+
 At that initial round, `scope-review` also attempts one Muse opinion on the same
 revision, through the surface's native Muse handler or a direct `muse exec`, with
 checkout reads.

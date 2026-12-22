@@ -95,9 +95,11 @@ In an existing testing or QA field, pair recorded before/after results for the
 same relevant scenario. Include the command or action, observed result, and
 coverage limit. When a baseline or runtime check is unavailable, say so. Separate
 test results, observed UI behavior, and unverified end-to-end claims. Retain known
-failures even when a rerun passes. If there is no testing field, keep execution
-details in the delivery report and material evidence limits in the description.
-Include proof in the body wherever the operator or repository requires it.
+failures even when a rerun passes. For app behavior include the implementer's
+role, build, method and observed results for the changed and adjacent paths.
+Use the summary or another existing prose field if there is no testing field.
+Keep private identifiers and local paths out of the body. Put detailed logs
+in the delivery report. Include other required evidence under governing rules.
 
 Before publishing, read the body as a reviewer who has not seen earlier PRs or
 the session. Can they explain what changes for users, what could break, how to

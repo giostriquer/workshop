@@ -39,6 +39,10 @@ including review corrections when CI is green. It checks that verification
 and review cover the scope and revision being filed. A missing caller holds
 publication. Explaining why a screenshot is unavailable cannot replace proof
 that the changed path works.
+
+For app changes the implementer runs the changed and adjacent workflows on
+the candidate. A coordinator's recording alone leaves publication blocked,
+even for a draft. Joined changes use the integrating developer's run.
 The verification record comes from `verification-before-completion` and shows
 three things: each changed behavior exercised through its user or consumer
 boundary, on an artifact that contains this revision's change, with any
@@ -174,7 +178,9 @@ the Architecture and Screenshots rules for those sections. In an existing
 testing field, pair recorded results for the same before/after scenario. Include
 the command or action and its result. State missing baselines and runtime checks.
 An illustration is not proof, and a passing rerun does not erase an earlier
-failure. Without a testing field, execution details stay in the delivery report.
+failure. For app changes name the implementing role, build, method and both
+observed results in the body. Use an existing summary field when there is no
+testing field. Keep private paths and detailed logs in the delivery report.
 
 **Does every PR need a long body?** No. Detail follows the behavior and risk.
 A wording correction can be one sentence. A capability-wide change must explain

@@ -24,7 +24,11 @@ notice. Record the closeout in the ledger with its date.
 the complete label-and-block pair for each destination, including returns to an
 existing lane after accepting its correction.
 
-**Holds stop one step.** Missing or conflicting authority, a pending dependency
+**Holds stop one step.** Apply a pause only to its addressee and the action
+it names. "Stop what you are doing" addressed to the coordinator leaves the
+lanes alone. Respect an explicit broader stop or an applicable safety rule.
+A method preference, old checklist or missing relay cannot create a hold.
+Missing or conflicting authority, a pending dependency
 or an unfinished review holds only the exact step that consumes its output.
 Each hold names that step, who can release it and its governing source, quoting
 its exact words; a wider reading is the owner's own ruling. Keep independent
@@ -55,9 +59,22 @@ preference or a possible improvement does not reopen it.
 
 ### Approvals
 
+A direct operator decision is effective within its stated scope. Record the
+source, actor, action and limits in the existing ledger. Mark older conflicting
+instructions superseded in the active handoff. Inform affected parties through
+the designated route as needed. Do not wait for a relay, request confirmation
+or interrupt an authorized run to synchronize records. A genuine ambiguity
+holds only the disputed action.
+
+Separate authorization from availability. Coordinate exclusive resources once
+for the implementing lane. Keep other users out until the lane confirms exit
+and release. A reservation alone cannot grant permission. Protect account,
+isolation, spend, publication and other explicit boundaries throughout.
+
 An approval for a bounded action, such as one paid run or one launch, is spent
 when the action takes effect: a model answered a call, money was charged or the
 app launched. A start that failed before that point, such as a missing setting
-or a preflight error, spent nothing and leaves the approval in force. Fix the
-cause, retry under the same approval and report the failed start with its
-evidence. Ask again only for an action beyond what was approved.
+or a preflight error, leaves the approval in force. The authorized actor
+fixes the cause within scope, retries and reports the failed start with
+evidence. For an app the implementer owns that retry. Ask again only for
+an action beyond what was approved.

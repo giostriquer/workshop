@@ -1,8 +1,9 @@
 ## Validate the claim independently
 
 A lane report and its completion review do not replace owner acceptance. Inspect
-the reported base/head, diff and relevant evidence, then choose checks that can
-confirm or refute consequential claims against the acceptance criteria. Record
+the reported base/head, diff and underlying evidence against the acceptance
+criteria. Use the checks below to assess what the implementer demonstrated.
+A summary or a green test count alone is insufficient. Record
 what you independently verified, what remains reported and what is unverified.
 
 **What an owner check covers.** Every check starts from something a lane
@@ -27,12 +28,13 @@ Match evidence to the claim:
 - **New behavior or interfaces:** exercise the required observable contract and
   relevant boundaries. **Docs or configuration:** check the actual consumers,
   examples or constraints affected. Apply repository and owning-skill gates.
-- **App behavior:** check the requested flow in a running build containing
-  the change. Trace the observed action through the changed code to its
-  result. Check actor, build and adjacent behavior separately when required.
-  A focused app check can be allowed even when full E2E suites are forbidden.
-  An unavailable route explains a blocker. Preserve local progress and
-  withhold publication until the required behavior is demonstrated.
+- **App behavior:** inspect the implementer's evidence of the real running
+  candidate. Match build and inputs to the diff. Trace the supported action
+  to the result and check a neighboring workflow separately. Look for readback
+  after reopening when state should persist. Check release of owned resources.
+  Accept sufficient evidence without booking another run. For a missing,
+  inconsistent or stale result name the gap and send only that check back to
+  the implementer. Preserve valid proof. Withhold publication until resolved.
 - **Independent contracts:** a client using a requested public interface can
   establish that interface. An internal helper exercised only by tests cannot
   stand in for the app flow that needs it. Check the original request and
@@ -52,8 +54,11 @@ Match evidence to the claim:
 
 Investigate source-anchor mismatches; a fix elsewhere may leave another live
 instance. Enforce applicable diff rules, including bans on comments or skipped
-tests. Independently reproduce findings that would change a decision, reverse a
-prior fix or establish a regression. Unavailable evidence remains a named gap.
+tests. Independently corroborate findings that would change a decision,
+reverse a prior fix or establish a regression. Reproduce consequential
+non-app findings within authority. Return any missing app check to the
+implementer, or to the auditor for their own blind audit claim. Never take
+over the app. Unavailable evidence remains a named gap.
 
 Use explicit worktree directories for every command. Run mutation or revert
 probes only in disposable validation checkouts after checking the resolved path.

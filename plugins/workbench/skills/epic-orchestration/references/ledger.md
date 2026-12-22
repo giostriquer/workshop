@@ -4,14 +4,22 @@ Reuse the epic scope folder's README or CURRENT entry point; otherwise create
 `LEDGER.md`. Other indexes point there. This is disposable working state under
 `using-workbench`, not a second tracker or committed documentation layer.
 
-Open with the primary journey and each step's state. Keep the approved goal,
-closure bar, exclusions and scope sources distinct from discovered follow-ups,
-including findings that move no step. Each follow-up and debt item carries the
+Open with the primary journey and each step's state. Track distinct outcomes
+as delivered (verified and landed as required), verified locally, in progress
+or blocked. Name the first blocked step and who can resolve it. Count a shared
+result once and keep merged but unverified work visible as unverified.
+When diagnosing delays, use existing timestamps for time to first real check,
+time waiting for coordination and repeated operator corrections. Distinguish
+unknowns from zero. Do not add a timer, polling job or reporting round.
+
+Keep the approved goal, closure bar, exclusions and scope sources distinct
+from discovered follow-ups, including findings that move no step. Each follow-up and debt item carries the
 operator's disposition (`do before close`, `separate ticket accepted` or `drop`)
 or `awaiting operator`. Track each workset's state, assigned lane,
 readiness dependencies and next action separately from a lane's completed history.
 Track active lanes and contract revisions, worktrees, holds, decisions and their
-sources and owners. For each active lane keep the latest reconciliation: the
+sources and owners. Update only the affected lanes between full checks.
+For each active lane keep the latest reconciliation: the
 date observed, its newest handback, worktree HEAD, working-tree fingerprint
 (`git status --porcelain` plus a hash of `git diff HEAD`), whether the host's
 session list shows the lane running (unknown where the host cannot list

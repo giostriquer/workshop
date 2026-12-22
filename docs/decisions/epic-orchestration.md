@@ -2,6 +2,21 @@
 
 This note is the rationale for the `epic-orchestration` skill, shipped in the `workbench` plugin; superseded choices are omitted and git history keeps the originals.
 
+## Review the evidence and coordinate by exception (2026-12-22)
+
+Two owners could each follow their instructions and try to drive the same
+app. The implementing lane keeps control from setup through shutdown. The
+coordinator checks the actual evidence against the diff and returns specific
+gaps. A queue settles contention. It grants no additional veto over an
+operator decision. A stop addressed to one owner stays with that owner.
+
+An inbox duplicate used to require checking every worktree and restating every
+hold. Limit routine turns to affected work and its dependents. Preserve full
+checks at startup, recovery, status and before declaring a wait or closing.
+Count distinct working journeys by delivery state so one feature spread
+across several assignments still counts once. Existing timestamps can reveal
+late verification and repeated coordination without creating a reporting job.
+
 ## Prove each delivery through its consumer (2026-12-21)
 
 An owner could accept a named reason a feature was unreachable, authorize
@@ -92,20 +107,20 @@ so each fix is a slot or a completion criterion in that reply.
 
 - **No wake signal.** The owner waited for reports to be carried to it. At
   least six lane handbacks sat in the scope folder unrelayed, and both owners
-  said they noticed a stopped lane only when a report was passed to them. Every
-  owner turn now starts by comparing each active lane with the ledger, and the
-  return has a **Lane reconciliation** part.
+  said they noticed a stopped lane only when a report was passed to them. Full
+  reconciliations compare every active lane. Targeted returns identify only
+  the lanes examined.
 - **One named step counted as a next action.** Owners admitted three times to
-  ready worksets left undispatched. The return is now complete only when every
-  open workset is active, dispatched in that reply or held with a release owner.
+  ready worksets left undispatched. A full return accounts for each open
+  workset as active, dispatched or held with a release owner.
 - **Holds went stale.** One owner opened 118 consecutive messages over two days
   with the same hold line, none with a confirm-or-narrow ask, over an access
   failure nobody had re-observed. A single-lane hold that only the operator
   could release sat outside the slot for about 40 hours. The line gains `since`,
   `rechecked` and `operator action` slots, the slot also takes any hold the
   operator releases, a hold nobody ordered is attributed to the epic owner with
-  the observed blocker as its source, and the lines open the reply that ends a
-  turn instead of every message inside it. This amends the 2026-11-04 slot below.
+  the observed blocker as its source, and the lines open full returns
+  and affected handoffs. This amends the 2026-11-04 slot below.
 - **Implementation lanes had no closeout.** Only the auditor had a release form,
   and its example did not fit the pointer template. One ledger held 12 open
   lanes when the operator asked why lanes never close, and improvised closing
@@ -173,8 +188,8 @@ already forbade that width, and an earlier epic had the same failure, but no
 output carried a hold's reach to the operator.
 
 The owner return gains a required **Active holds** slot ahead of **Progress**,
-for any hold stopping more than one lane or workset; since 2026-11-09 the slot
-opens the reply that ends a turn and also takes any hold the operator releases. A hold keeps its source's exact words in the ledger, and a
+for any hold stopping more than one lane or workset and any hold only the
+operator can release. A hold keeps its source's exact words in the ledger, and a
 reading wider than those words is recorded as the epic owner's, with a request
 to confirm or narrow it. A structural slot fits because the owner was not
 choosing to hide the hold: it omitted an element from a report it already wrote.
@@ -206,7 +221,7 @@ stale. A finding enters a workset only when it blocks the next step on the
 current path. One that serves a later step waits against that step, and one
 that moves no step goes to the operator's follow-up list. Defects in a lane's
 own change remain ordinary corrections. After any active holds, owner returns
-open with criteria closed, criteria remaining and the step in work.
+report delivered journeys, verified local results, blockers and remaining criteria.
 
 Holds now stop only the exact step that consumes the missing ruling, dependency
 or review output. Independent work, and work against an agreed interface, keeps

@@ -46,7 +46,11 @@ SCOPING
       plugin skill → repo skill → repo standards → harness plan mode)
 
 IMPLEMENTATION (agency = user/harness call; implementer gets the plan/goal if present)
-  identify the affected consumer boundary and observable completion check
+  before substantial work, trace the real entry to an observable result
+  check caller, inputs, access and runtime first. Resolve missing links in scope
+  for new behavior, connect the smallest usable path first
+  for app changes, the implementer owns launch through shutdown and checks
+      the changed and adjacent workflows on the candidate before delivery
   test-driven-development: default where a test harness exists;
       repo conventions take precedence on conflict
   systematic-debugging: sustained unresolved investigations; skip expected RED and obvious fixes

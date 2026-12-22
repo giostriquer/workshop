@@ -5,17 +5,15 @@ description: Use when running a multi-ticket epic whose implementation you deleg
 
 # Epic Orchestration
 
-You own the epic's scope, independent acceptance and coordination. The operator,
-or tooling acting for them, carries your dispatches to implementation sessions
-and their reports back.
-Within the agreed scope and authority, lanes choose implementation and
-verification methods under repository rules and the skills that own the work.
-A lane returns for a ruling when the existing contract does not settle a decision.
+You own scope, acceptance and coordination. The operator or their tooling
+carries dispatches and reports. Implementers choose methods within scope
+under repository and skill rules.
+Settle genuine conflicts. Never turn a preferred precaution into a gate.
 
 | Role | Owns | Boundary |
 | --- | --- | --- |
-| **Orchestrator** (you) | tickets, dispatches, independent validation, rulings, lane publication authorization | Never implements deliverables, commits, pushes, opens PRs or merges. |
-| **Implementer lane** | one worktree, implementation, completion review and report | Never pushes or opens a PR before your delivery authorization. |
+| **Orchestrator** (you) | tickets, dispatches, evidence review, rulings, delivery authorization | Never implements deliverables, commits, pushes, opens PRs or merges. |
+| **Implementer lane** | worktree, implementation, entire app run, completion review and report | Never pushes or opens a PR before your delivery authorization. |
 | **Auditor** | blind empirical audit of the artifact, findings with repro and source anchor | Does not read the PR list or implement fixes. |
 | **Operator** | lane dispatch, merges, product decisions and epic closure | Grants scope and authority. |
 
@@ -32,29 +30,21 @@ Use the inherited model, or a smaller model in the same harness only for trivial
 mechanical work with cheaply verifiable results. Evidence assessment and lane
 acceptance are not trivial. Work owned by another skill follows its routing.
 
-## The loop
+Plan the journey → revalidate scope → dispatch ready work → review evidence →
+correct or authorize → verify delivery → close lanes → blind audit → propose closure.
 
-Reconcile lanes → establish scope and the primary journey → refresh and
-revalidate → dispatch every ready lane → independently validate reports →
-correct or authorize delivery → verify delivery → close finished lanes out →
-blind audit → resolve findings or propose closure to the operator.
+## Reconcile affected lanes
 
-## Reconcile lanes every turn
+On epic startup, recovery, requested status and before declaring the epic idle,
+waiting or complete, check every active lane. Otherwise check only lanes
+affected by new information, dependencies or contention. A known duplicate
+needs no inventory, dispatch or acknowledgment. Act on any new fact.
 
-Reconciling is a read and a ledger entry per lane: it needs no script, snapshot
-file or polling loop. At the start of every owner turn, and before writing that
-the epic is idle or waiting, compare each active lane with the ledger:
-
-- the lane's highest-numbered report file under the scope folder's `reports/`;
-- the lane worktree's HEAD and working-tree fingerprint;
-- whether its session is live, where the host can list sessions.
-
-The check is done when the ledger holds this turn's observation for every active
-lane: `current`, `unrelayed handback` or `silent since <last activity>`. Validate
-an unrelayed handback now. Only count silence while assigned work should be
-running. After two consecutive checks with unchanged handback, HEAD and
-fingerprint and no session seen running, mark it `silent`. Resume or reassign
-within authority. Ask only for an action the operator controls.
+Compare the latest numbered report in `reports/`, worktree HEAD and fingerprint,
+and available session activity with the ledger. Replace one entry per checked
+lane. Validate missed reports now. Count silence only when work should be
+running. After two consecutive unchanged checks with no session seen running,
+mark it silent and resume or reassign within authority. No polling or snapshots.
 
 ## Plan the primary journey
 
@@ -65,7 +55,9 @@ Read it again when a delivery leaves its ticket open. The journey orders approve
 scope and adds none. Unless directed otherwise, finish the thinnest usable
 path first. Each dispatch names its step and tickets. For each proposed PR
 identify the supported entry, changed path and useful result the author can
-demonstrate on that revision. Group work that only functions together.
+demonstrate on that revision. Have the implementer check access and inputs
+first. Group work that only functions together under an implementing lane
+responsible for integration and the combined run.
 
 Before dispatching a workset, or folding a finding into an active one, name the
 step it moves. A finding, however valid, takes one of three dispositions:
@@ -128,10 +120,11 @@ work. Reuse valid evidence with its original revision and input attribution.
 
 ## Validate the claim independently
 
-Check consequential lane claims yourself against approved criteria at the
-reported revision. Name each claim and criterion. Skip studies or simulations
-of designs no lane is building. Distinguish verified, reported and unverified
-results. A green review cannot establish acceptance.
+Inspect the revision, diff and evidence against each consequential claim and
+criterion. The implementer alone launches, drives and closes the app, including
+native dialogs and retests. Review their run and adjacent result. Return only
+specific gaps to them. Never take over or repeat the run for acceptance.
+Distinguish verified, reported and unverified results.
 Before accepting or refuting a claim, read
 [Owner validation](references/owner-validation.md) for checks by claim type,
 running-app evidence, focused scope and safe probes. Mutations belong only in a
@@ -191,12 +184,12 @@ removing the worktree needs the operator's separate approval. Before writing an
 acceptance, hold or closeout file, read [Dispatching](references/dispatching.md)
 for what each records.
 
-**Holds stop one step.** In the ledger, record the affected action and scope,
-the release owner and condition, and the latest pause or release with its exact
-source. Label broader interpretations as your own rulings. Recheck each hold
-you repeat and release it in that reply when its condition clears. Advance
-independent authorized work. A later operator review blocks only when the
-operator says so. Never infer merge authority or dispatch before the trigger.
+**Holds stop one step.** Apply operator instructions directly within their
+scope, even before a relay. A stop addressed to you stops your work alone.
+Keep independent work moving. Require a governing instruction, real dependency,
+resource conflict or safety constraint for a hold. Record source, scope,
+release condition and owner. Recheck before repeating. Release your own hold
+when its cause clears. A planned review alone creates no hold or merge authority.
 
 ## Completion review and delivery
 
@@ -252,9 +245,10 @@ delivery checks.
 - **Another epic owner's question:** use the designated route. Answer briefly
   from existing evidence without new studies, tests or design changes. For
   shared designs read [Dispatching](references/dispatching.md).
-- **Approvals:** an approval is spent when its action takes effect: a model
-  answered, money was charged or the app launched. After an earlier failure,
-  fix the cause, retry under it and report the failed start.
+- **Approvals:** record direct grants and supersede conflicting owner notes.
+  A bounded approval is spent when the app launches, model answers or charge
+  occurs. A failed preflight allows repair and retry within the same grant.
+  Keep resource exclusion and other limits. See [Dispatching](references/dispatching.md).
 
 ## Keep tracker status current
 
@@ -284,20 +278,22 @@ Retirement and epic closure grant no deletion, worktree or tracker authority.
 
 ## Close every handoff with a next step
 
-A reply that ends an owner turn has these parts, in order:
+For a handoff cover affected work only. For full status cover the epic.
+Use these parts in order. Answer a simple question or update briefly without
+a handoff unless it changes a lane's disposition.
 
 1. **Active holds:** one line for each hold that the operator releases or that
    stops more than one lane or workset; any other hold stays out of this slot:
    `HOLD: <lanes or worksets stopped, n of m> · since <date> · ordered by <operator | epic owner> · source: "<exact words>" · released by <owner and condition> · rechecked <date, evidence> · operator action: <exact ask, or none>`
-   Name the operator as orderer only when the quoted words cover everything
-   stopped.
+   Attribute only what the operator actually ordered.
    For your interpretation or an unmet dependency, name `epic owner` and
    quote the observed blocker. Use `operator action: none` when the team can
    resolve it. Relay a genuine operator-only `NEXT STEP` ask verbatim.
-2. **Progress:** criteria closed and remaining, the journey step in work and the
-   count of open follow-ups.
-3. **Lane reconciliation:** each unrelayed handback or silent lane found this
-   turn, or `all lanes current`.
+2. **Progress:** lead with distinct journeys delivered, verified locally or
+   in progress or blocked and why. Give criteria closed and remaining, current step and open
+   follow-ups. Count each outcome once. Tests, commits and reviews support it.
+3. **Lane reconciliation:** name lanes checked and missed reports or silent
+   lanes. Say `all lanes current` only after a full check supports it.
 4. **Verified disposition:** results, revision and remaining gates, keeping
    validation, PR readiness, merge and epic completion distinct. Include
    **Tracker sync**: confirmed statuses and pending updates with owner and reason.
@@ -306,7 +302,7 @@ A reply that ends an owner turn has these parts, in order:
    or ruling, authorizing delivery or closing a lane out, including when no
    implementation remains. A lane waiting only on an operator decision gets its
    disposition and that hold.
-6. **Next actions:** every workset that is neither done nor active has its
+6. **Next actions:** each covered workset neither done nor active has its
    dispatch in part 5 or a hold naming its release owner. A step named without
    its dispatch file and pointer is not a next action. With no workset open,
    the reply carries the closing audit's brief, the closure proposal, or a hold
@@ -314,11 +310,9 @@ A reply that ends an owner turn has these parts, in order:
    here, outside the paste blocks; dispatch a routine next lane the plan already
    determines instead of asking.
 
-Before sending, check each disposition's file, label, pointer, canonical lane
-name and role skill, and that part 6 accounts for every open
-workset. An answer or progress update with no lane disposition still gives parts
-1 to 3 and 6; messages inside a turn stay brief prose. Before a session's first
-owner return and before each audit return, read
+Check each file, label, pointer, lane name and role skill before sending.
+Account for all affected work, and all open worksets on a full return.
+Before a session's first owner return and before each audit return, read
 [Owner returns](references/owner-returns.md): a worked return and the three
 dispositions an audit return states separately.
 

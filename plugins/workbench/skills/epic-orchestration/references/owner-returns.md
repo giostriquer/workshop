@@ -1,8 +1,9 @@
 ## Owner returns
 
 The entrypoint's **Close every handoff with a next step** section holds the
-return's six parts and their order. This reference gives one worked return and
-the wording for audit returns.
+return's six parts and their order. A targeted handoff covers the lanes and
+dependencies affected. Reserve epic-wide claims for a full reconciliation.
+An informational duplicate needs no handoff. The example below is a full return.
 
 ### A worked return
 
@@ -10,7 +11,8 @@ the wording for audit returns.
 HOLD: L2, L4 (2 of 5 lanes) · since 2026-11-03 · ordered by epic owner · source: "hosted deploy probe returned 403" · released by operator, when the deploy token is reissued · rechecked 2026-11-05, probe still 403 · operator action: reissue the deploy token, or narrow this hold to L4
 HOLD: L5 (1 of 5 lanes) · since 2026-11-05 · ordered by epic owner · source: "L5 has no live session; its HEAD is unchanged since 2026-11-04" · released by operator, by resuming L5 · rechecked 2026-11-05, session list and worktree · operator action: resume L5 with its last dispatch, or say to reassign its workset
 
-Progress: 3 of 9 criteria closed, 6 remaining; step 4 in work; 2 follow-ups open.
+Progress: Import delivered. Export verified locally. Print blocked on access.
+3 of 9 criteria closed, 6 remaining. Step 4 in work. Two follow-ups open.
 
 Lane reconciliation: L1 had an unrelayed report from 2026-11-04, validated below; L5 is silent (held above); L2, L3 and L4 current.
 

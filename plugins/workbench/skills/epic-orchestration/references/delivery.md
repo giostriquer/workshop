@@ -33,10 +33,11 @@ unaffected reviews' results.
 
 **Before authorizing publication.** Match each behavioral change to the
 supported consumer, candidate revision, observed result and evidence in
-`CHECKS`. Verify the outcome is useful on this revision. For an app feature,
-confirm the intended action reached the changed path. Keep any required
-neighboring check separate. A launch alone, a private call around a blocked
-step, or a promise to test after filing leaves that result open.
+`CHECKS`. Verify the outcome is useful on this revision. For app behavior,
+verify the implementing lane ran the candidate, reached the changed path
+and checked an adjacent workflow. Return gaps to that lane. A launch alone,
+a private call around a blocked step, or a promise to test after filing
+leaves that result open.
 
 If evidence is missing, preserve the work as a local milestone. Assign the
 smallest approved integration or verification that can close the gap, with
@@ -64,8 +65,9 @@ when checks finish, including slow jobs awaiting a ruling. Put any additional
 suite timings below the bundled comparison. The authorization covers that PR until it
 merges: conflict resolutions, CI fixes and corrections push under it. Require
 the delivery handback to list every commit added after the accepted revision.
-If the repository or operator requires proof in the PR, specify what the
-author must include when filing. Verify it against the live head and body.
+For app behavior require both observed results and implementer attribution
+in the PR. Include other proof the repository or operator requires. Verify
+the live head and body.
 
 **The lane's latitude.** The lane chooses a title under repository conventions
 and `file-pr`. It may resolve merge conflicts within settled contracts; a new

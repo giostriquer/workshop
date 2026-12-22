@@ -19,6 +19,23 @@ standalone implementation, the epic owner or a blind auditor.
 
 ## Common questions
 
+**Who runs an app change?**
+
+The implementing lane checks real access, inputs and the supported route
+before substantial development. It starts with the smallest working connection
+for a new flow. The same lane drives the app from setup through shutdown,
+including native inputs, diagnosis, fixes and retests. When changes have to
+land together, the developer connecting them runs the combined build.
+
+Look for the driver, build, method, changed and adjacent results, any relevant
+reopen or retry, evidence and shutdown in `CHECKS`. The PR carries the
+shareable results. The coordinator reviews evidence and returns specific gaps.
+
+**What if I gave permission directly?**
+
+The lane uses your decision within its stated limits. A missing relay does
+not invalidate it. New questions still go through the coordinator.
+
 **What if the feature cannot run until another change lands?**
 
 Keep the change local. Connect it and test it within scope, or return

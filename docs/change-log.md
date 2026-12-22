@@ -8,6 +8,13 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.76.0: 2026-12-22
+
+- **Check the route before building.** Standalone developers and epic lanes check the real caller, inputs, access and runtime first. Changes that only work together stay local until the developer connecting them can demonstrate the combined result. ([decision](decisions/epic-implementation.md#check-access-early-and-own-the-run-2026-12-22))
+- **Keep the app run with the implementer.** The developer launches the app, handles native dialogs, verifies the change and a neighboring workflow, repairs and retests, and closes the instance. Coordinators review evidence and return specific gaps. ([decision](decisions/empirical-proof.md#keep-application-verification-with-the-implementer-2026-12-22))
+- **Check the implementer's proof before pushing.** A coordinator's recording alone leaves an app change unpublished. Both observed results belong in the PR body, including when the template has no testing section. ([decision](decisions/file-pr.md#require-implementer-evidence-for-app-behavior-2026-12-22))
+- **Limit routine coordination to affected work.** Honor direct operator decisions within scope. Skip duplicate notices, reserve full lane checks for key transitions and status requests, and distinguish delivered journeys from local results and blockers. ([decision](decisions/epic-orchestration.md#review-the-evidence-and-coordinate-by-exception-2026-12-22))
+
 ## workbench 0.75.0: 2026-12-21
 
 - **Prove each delivery before publishing.** Plan a useful result for each PR. The owner checks the supported caller, revision and observed outcome. When integration is missing, assign the next step and keep independent work moving. ([decision](decisions/epic-orchestration.md#prove-each-delivery-through-its-consumer-2026-12-21))
@@ -86,8 +93,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 
 - **Name the lane skill in every handoff.** Both the saved dispatch and its paste-ready message tell implementation lanes to use `workbench:epic-implementation`, from the initial assignment through corrections and delivery. ([decision](decisions/epic-orchestration.md#dispatches-are-files-and-paste-blocks-are-pointers-2026-09-11))
 - **Send lane questions through the orchestrator.** Implementation lanes return open questions and approval requests in a `need-guidance` report. When only the operator can act, the orchestrator relays the exact request. ([decision](decisions/epic-implementation.md#questions-through-the-orchestrator-2026-10-28))
-
-## workbench 0.68.0: 2026-11-24
-
-- **Write one CI run time section in every PR body.** `file-pr` gains step 11: when the head's checks have finished, and again after every push, the bundled `scripts/ci-run-time.mjs` compares each GitHub Actions job of the PR with the median of its last three successful runs on the base branch and writes `## CI run time`, last in the body above any footer. The table holds the jobs over the limit (more than 10% and more than 20 seconds), the new jobs and the jobs named with `--job`; every job is in a folded block. ([decision](decisions/file-pr.md#one-ci-run-time-section-in-every-pr-body-2026-11-24))
-- **Hold the end state for a slower job.** A job over the limit that is also slower than every base run is bold, and its line ends with `_cause and decision not written yet_`, with the steps that grew most under it. The PR is green and mergeable only when that line states the cost removed, the step evidence that it is not from this change, or the user's decision. A job that a base run already matched is marked inside the range and needs no action. With no GitHub Actions job the script exits 3 and the body gets no section; when the read fails the section holds `Not available: <reason>`. ([decision](decisions/file-pr.md#one-ci-run-time-section-in-every-pr-body-2026-11-24))

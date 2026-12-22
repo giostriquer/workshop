@@ -10,6 +10,13 @@ MCP tools, libraries, and generated artifacts. The skill guides what to test
 and how to choose a route; it does not prescribe a harness, a health endpoint,
 a scenario count, or a team for every proof.
 
+For application changes the implementer controls the whole run, including
+native dialogs, in-scope repairs, retesting and shutdown. They show the changed
+path and a nearby workflow on the actual build. If computer control fails, they
+can use another supported driver under the same permissions. A simulated picker
+cannot establish a real file selection. A reviewer can assess the result
+without taking over the instance.
+
 ## When to reach for it
 
 It runs by default when completing a behavioral change or refactor, as part

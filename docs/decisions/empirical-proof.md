@@ -2,6 +2,19 @@
 
 Rationale for the `empirical-proof` skill and the verification choices it shares with `verification-before-completion`, both shipped by the workbench plugin; superseded choices are omitted, and git history keeps the originals.
 
+## Keep application verification with the implementer (2026-12-22)
+
+The implementation step in `using-workbench` also covers standalone work.
+Merely naming a check left unresolved whether the required input or runtime
+was available. Check that path before investing in dependent behavior.
+
+Generic delegation and evidence reuse allowed someone else's demonstration
+to replace the implementer's own run. Preserve reuse of valid observations
+from that implementer. A changed path and a neighboring action expose
+different failures. The same agent can diagnose and retest both while it
+controls the real app. Independent audits and public client checks keep
+their own scope.
+
 ## Usable readiness and the assumption behind a safe change (2026-10-12)
 
 Readiness must establish that the affected journey can run, including its

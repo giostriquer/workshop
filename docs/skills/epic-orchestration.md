@@ -20,7 +20,7 @@ merges. You carry prompts out and reports back, and retain merge decisions.
 | Role | Owns |
 | --- | --- |
 | Orchestrator (this session) | tickets, lane prompts, independent validation, rulings, authorization |
-| Implementer lane | one worktree, one report, its completion review |
+| Implementer lane | worktree, full app run, completion review and report |
 | Auditor | a blind empirical audit, with repro and anchor per finding |
 | Operator (you) | lane dispatch, merges, product rulings |
 
@@ -87,8 +87,11 @@ tickets its delivery closes. Each PR delivers a useful result through a
 supported caller. Keep a change with no caller local and assign the missing
 integration. Before the first partial delivery, name the remaining work and
 the workset that closes it. Replan if that workset goes stale.
-After any active holds, every owner return opens with the
-criteria closed, the criteria remaining and the step now in work.
+Progress counts each user journey once. You can see what is delivered,
+verified locally, in progress or blocked, with the missing input or owner.
+A merge without required evidence stays unverified. When diagnosing delay,
+the owner uses available times for first app verification and coordination
+waits, and identifies repeated decisions. Unknown times stay unknown.
 
 **Does it check that a ticket is still valid before assigning it?**
 
@@ -141,9 +144,8 @@ recovery. Publishing maintained tooling requires an explicit deliverable in your
 approved scope or amendment; an existing authorization remains valid. Routine
 epic delivery authority alone does not grant that promotion.
 
-Checking on lanes needs no tool. The coordinator reads each lane and replaces
-one ledger entry per lane. It keeps no snapshot files of lane state and runs no
-polling script. When nothing is ready it ends the turn, and the next handback
+The coordinator replaces the latest ledger entry for each lane it checks.
+It keeps no snapshot files of lane state and runs no polling script. When nothing is ready it ends the turn, and the next handback
 starts the next one.
 
 **Does every handback require another merge and dispatch?**
@@ -165,7 +167,7 @@ keeps moving, with the reconciliation point recorded. A review you schedule for
 later holds nothing unless you name it as a gate.
 
 A hold that only you can release, or that stops more than one lane or workset,
-opens every reply that ends the coordinator's turn. The line gives what it
+opens a full status report or a handoff affecting that work. The line gives what it
 stops, since when, who ordered it, the exact words or observed blocker it rests
 on, what releases it, when the coordinator last rechecked that condition and
 with what evidence, and the exact action it needs from you. The coordinator
@@ -177,15 +179,24 @@ resolves what it can and asks you only for a decision or access you control.
 
 **How does it notice a stalled lane or a report that never arrived?**
 
-At the start of every turn, and before saying the epic is idle or waiting, the
-coordinator compares each active lane with its ledger: the lane's
-highest-numbered report file under the scope folder's `reports/`, the
-worktree's HEAD and working-tree fingerprint, and whether the session is
-running where the host can list sessions. A handback that was never relayed is
-validated then. A lane expected to be working that stays unchanged across
-two checks with no running session is silent. Intentional waits do not count.
-The coordinator resumes or reassigns ready work within its authority. Every reply names
-the unrelayed handbacks and silent lanes it found, or says all lanes are current.
+On startup, recovery, a status request and before declaring the epic idle,
+waiting or complete, the coordinator checks every active lane. A routine
+handback needs only the affected lanes and dependencies. A known duplicate
+needs no inventory or acknowledgment.
+
+For each checked lane the owner compares the latest numbered report,
+worktree HEAD and fingerprint and available session activity to its ledger.
+It validates a missed report right away. Two unchanged observations with
+no running session count as silence only when work should be underway.
+The owner resumes or reassigns ready work within authority and reports the
+limits of a partial check.
+
+**What if I already approved an action directly?**
+
+Your decision takes effect for that action within its limits. An earlier
+coordinator instruction cannot require you to repeat it. The coordinator
+updates the record and protects shared resources against competing use.
+A stop addressed to the coordinator applies to that coordinator alone.
 
 **How does it group work into lanes?**
 
@@ -321,13 +332,16 @@ New interfaces, docs and configuration get checks suited to their contracts.
 A durability or recovery claim names the faults its evidence covers, including
 an effect that lands before its call fails or panics, and the owner checks the
 next operation after each fault.
-A user-facing change needs an observed result from the affected flow in the
-running app before publication. A blocked flow leaves that check open even
-when an adjacent check passes. A repository ban on E2E suites does
-not stop the owner or lanes from launching the app.
+The implementing lane sets up, launches, drives, repairs, retests and closes
+the actual app. It handles native dialogs and exercises both the changed
+flow and a neighboring workflow. The coordinator inspects the evidence and
+returns specific gaps to that lane. No second run for routine acceptance.
+A ban on full end-to-end suites still permits an otherwise authorized
+focused app check.
 Missing imports or broken setup never count as a regression RED.
 
-The owner also checks applicable diff rules, infrastructure design, what gates
+The owner can reproduce non-app findings directly within authority. It also
+checks applicable diff rules, infrastructure design, what gates
 accept and reject, and actual producer output where required. It states what
 remains unverified. Completion review does not replace this acceptance check.
 
@@ -351,9 +365,10 @@ that shows it.
 
 When the approved action takes effect: a model answered, money was charged or
 the app launched. A start that failed before that point, such as a missing
-setting, used nothing. The coordinator has the cause fixed, retries under the
-same approval and tells you about the failed start. It asks again only for
-something beyond what you approved.
+setting, used nothing. The authorized actor makes the permitted repair,
+retries under the same approval and reports the failed start. Only the
+implementer retries an app launch. Another launch after the first took
+effect needs authority covering that additional use.
 
 **Does the owner choose PR titles or resolve every merge conflict?**
 
@@ -370,8 +385,8 @@ Into a local epic ledger, with detailed records beside it.
 it. Separately assignable work gets a deduplicated ticket; corrections stay in
 the lane's contract; unconfirmed claims keep their evidence and disposition.
 Each follow-up and debt item carries your disposition (do before close, separate
-ticket accepted, or drop) or shows as awaiting it, and every reply gives the
-count still open.
+ticket accepted, or drop) or shows as awaiting it. Full status reports
+include the count still open.
 
 **What should a new coordinator read?**
 
@@ -403,7 +418,8 @@ needs its closure gates and your decision.
 
 **How does each reply end?**
 
-A reply that ends the coordinator's turn has six parts in order: active holds;
+A simple update can be brief. A handoff covers the affected work. A full
+status report covers the epic. Both use six parts in order: active holds;
 progress (criteria closed and remaining, the journey step in work, open
 follow-ups); lane reconciliation; the verified result and revision with tracker
 sync; the copyable handoff for each affected lane; and next actions. Accepting
@@ -411,13 +427,11 @@ or rejecting a report, issuing a ruling, authorizing delivery and closing a lane
 out all require the file and fenced pointer. A prose recap or ledger update
 alone does not complete the handoff.
 
-Next actions account for every open workset: each one is active in a lane,
+Next actions account for the open worksets covered by the return: each one is active in a lane,
 dispatched in that reply, or held with the owner who releases it. "Next is X"
 without X's dispatch file and pointer does not count. With no workset open, the
 reply carries the closing audit's brief, the closure proposal, or a hold on
-both. An answer or progress
-update with no lane disposition still gives the holds, progress, reconciliation
-and next actions; notes inside a turn stay brief prose.
+both.
 
 **Does an accepted correction still need a lane handoff?**
 
@@ -474,17 +488,16 @@ review mechanics.
 - Every implementation dispatch names a freshly validated revision and only work
   remaining at it, tied to a journey step and an approved epic criterion, plus
   the tickets its delivery closes.
-- Each return tells you which criteria closed and which remain; tickets close as
-  their steps are accepted.
+- Full status distinguishes delivered journeys from local proof and names
+  the remaining criteria and blockers.
 - Every lane PR opens at or after a revision the coordinator accepted, under a
   delivery authorization that names it.
 - Negative signal: a lane brief whose steps include opening the PR.
 - A hold names the one step it stops; the rest of the epic keeps moving.
-- A hold across several lanes, or one only you can release, is the first thing
-  you read in every reply, with the date it was last rechecked and the action it
-  needs from you.
-- Every reply accounts for every open workset, and names any report that reached
-  the coordinator without being relayed and any lane that went silent.
+- A full return accounts for every open workset. A targeted handoff names
+  only the lanes checked and any missed report or unexpected silence.
+- Relevant multi-lane holds and holds only you can release appear first,
+  with the last check and the action needed.
 - A lane with nothing left assigned receives a closeout: its delivery merged, its audit was accepted, or its remaining work was withdrawn or reassigned.
 - A closure proposal lists every follow-up with the disposition you gave it.
 - User-reachable changes are accepted on the running app.

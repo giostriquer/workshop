@@ -5,9 +5,15 @@ description: Use only when working as an implementation lane dispatched through 
 
 # Epic Implementation
 
-This skill governs questions and handbacks for the lifetime of that lane.
+You own implementation and verification through handback, including repairs.
 
 ## Questions and approvals
+
+Act on decisions already made, including direct operator instructions. Apply
+them within scope even if an older brief disagrees. Record the source and
+limits for the orchestrator. No relay or reconfirmation is needed to use
+existing authority. Preserve explicit safety limits and resource exclusivity.
+Choose routine methods and continue in-scope fixes yourself.
 
 Never ask the user directly in chat or through a question tool. Send every
 question or approval request the contract leaves open to the orchestrator in a
@@ -25,19 +31,34 @@ need the grant, then end the turn with that handback.
 
 ## Establish the delivery path
 
-Before treating an assignment as a standalone delivery, identify the
-supported entry point, the change it should reach and the useful result
-the user requested. Check for a missing caller, disabled route or unavailable
-input early. If the work is a prerequisite, preserve local commits and
-coordinate its verification with the consuming change through the owner.
+Before substantial implementation, trace a supported user action through
+the proposed change to an observable result. Check the real caller, inputs,
+permissions, runtime and way to observe it. Try the riskiest existing step
+when authorized. For a new path, build the smallest working connection first.
+Use existing authority. A launch alone cannot establish the result.
+
+Fix a missing connection first within scope. If an input or authority is
+unavailable, name it and who can supply it. Keep independent work moving.
+Local prerequisites stay with their consuming change for delivery. The lane
+implementing the integration exercises the combined flow on the joined build.
+
+## Run your own app change
+
+You alone set up, launch, drive, diagnose, repair, retest and close your
+isolated app instance, including all native dialogs. Check the changed path
+and a neighboring workflow. Reopen or retry for persistence or recovery.
+Verify shutdown and release your locks. The coordinator reviews evidence.
+Keep control even if a handoff offers to split the run. If a tool fails, use
+another supported way to drive the real app within existing authority.
+A one-launch grant still covers only one launch. If a required step is
+unreachable, report the precise gap without bypassing it or claiming success.
 
 ## Completion round
 
 For each changed or preserved behavior in scope, use `empirical-proof` to exercise the actual
 consumer on the changed revision. Use `verification-before-completion` to
 check the evidence against the brief. An old instance or passing mock leaves
-the requested live check open. Exercise the changed path and record any
-required adjacent check separately. A neighboring action or a direct call
+the requested live check open. A neighboring action or a direct call
 around a missing product step cannot prove that step.
 
 If the path fails, continue the authorized repair and retest it. If another
@@ -82,7 +103,10 @@ If the template is absent, use the shared
 
 In `CHECKS` tie each behavior to the tested consumer and revision, how you
 observed the result, the value and evidence, and anything unchecked. Distinguish
-missing checks from inapplicable ones. For any status except `ready-for-validation`,
+missing checks from inapplicable ones. For app behavior include yourself as
+driver, build, method, both results, relevant readback and shutdown. Carry a
+shareable summary of the run into the PR.
+For any status except `ready-for-validation`,
 give the needed action or decision, owner and recommendation in `NEXT STEP`.
 
 When the contract also wants the handback saved, the file holds the same block.

@@ -13,7 +13,9 @@ already authorized continues after that.
 
 For behavioral completion, it uses `empirical-proof` by default to exercise
 the affected user or consumer boundary on the changed artifact. Existing
-checks count when they already establish that result.
+checks count when they already establish that result. For app changes, the
+implementer must have driven the changed path and an adjacent workflow on
+the actual build. Review their evidence once. Send specific gaps back to them.
 
 It is an **always-on gate**, one of the flow's two defaults alongside the
 adversarial review. It turns off only for an explicit user decline or a repo

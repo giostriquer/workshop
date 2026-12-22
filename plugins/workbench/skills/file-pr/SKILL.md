@@ -22,8 +22,14 @@ Check the proposed PR against the requested outcome. For a behavioral
 change, follow a supported action through the changed path to an observable
 result on this candidate. Each part of a split needs a useful result of its
 own. A requested public API can be exercised by a client. A test-only call
-to an internal helper cannot prove the app uses it. Confirm any required
-author identity, neighboring check and PR evidence separately.
+to an internal helper cannot prove the app uses it.
+
+For app behavior, require the implementer's own run of the changed path and
+an adjacent workflow on the candidate before any delivery push, including a
+draft. Verify who drove it, the build, method and both observed results.
+For joined work, use the implementing integrator's combined run. A coordinator's
+recording cannot substitute. Return missing checks to the implementer. Include
+a concise account of the run in the PR body and verify it on the live head.
 
 When the route depends on a future caller or activation, keep the work local
 and identify the missing integration. Resume at the first blocked step.
