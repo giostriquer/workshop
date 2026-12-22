@@ -10,6 +10,14 @@ delivery and recovery. Reusing an idle lane for new work needs an explicit new
 assignment; keep the earlier workset's completed disposition. Useful context and
 repository-supported setup reuse inform the choice after readiness is established.
 
+**Bring a closed session back.** When the existing session you chose is no longer
+running and the `so` command is available, run `so spawn <epic> <LANE> --resume`,
+with the epic's id from `so ls`. It reopens that lane's own session in the
+epic's terminal tab. Then write the dispatch and its pointer as usual, for an
+existing session. Do not open its pane with the terminal's own command: that
+pane lands outside the epic's tab. When `so` refuses, report its sentence and
+leave the opening to the operator.
+
 Dispatch independent ready worksets together under the primary journey and the
 current epic's governing concurrency and delivery limits. A lane awaiting PR
 checks retains its delivery responsibility; that wait alone does not hold

@@ -210,7 +210,10 @@ conditions. A lane's past work in an area does not reserve its future work.
 Unfinished assigned work, corrections, delivery and recovery continue in the
 existing session. For a new revalidated workset, the owner chooses an available
 existing or fresh lane. An idle lane with useful context can be reused through
-an explicit new assignment; completed work stays completed. When nothing
+an explicit new assignment; completed work stays completed. If that lane's
+session has closed and Session Orchestrator is installed, the owner brings it
+back with `so spawn <epic> <lane> --resume`, which opens it in the epic's
+terminal tab. This needs a version of `so` that has `--resume`. When nothing
 is left assigned to a lane (its delivery is verified merged, its audit is
 accepted, or its remaining work was withdrawn or reassigned), the coordinator
 sends a closeout: the accepted revision, "your implementation assignment is

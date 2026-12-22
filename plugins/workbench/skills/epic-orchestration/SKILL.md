@@ -138,6 +138,8 @@ Before assigning or amending work, read
 initial briefs, delta amendments and blind-auditor inputs. Choose by current
 ownership, dependencies and capacity. Continue the same session for unfinished
 work, corrections, delivery and recovery; completed work reserves no future lane.
+A session that has closed is brought back as that reference describes, never by
+opening a terminal pane yourself.
 Keep one canonical lane name across ledger, contracts and every handoff. Record
 any inherited-label mapping without replacing the session or artifact paths.
 

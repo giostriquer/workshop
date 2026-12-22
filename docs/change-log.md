@@ -8,6 +8,10 @@ deletes the oldest (git history keeps everything). Sections from before the
 2026-08-11 plugin split (`reviewers`, pre-split `toolkit`) were dropped in the
 2026-08-12 reformat.
 
+## workbench 0.77.1: 2026-12-22
+
+- **Bring a closed lane back in its own tab.** When a coordinator needs a lane whose session has closed and Session Orchestrator is installed, it runs `so spawn <epic> <LANE> --resume` and then dispatches as usual. It no longer opens a terminal pane itself, which landed outside the epic's tab and led to a second session for the lane. This needs a version of `so` that has `--resume`. ([decision](decisions/epic-orchestration.md#a-closed-lane-session-comes-back-through-so-2026-12-22))
+
 ## workbench 0.77.0: 2026-12-22
 
 - **Accept from the lane's saved evidence.** The coordinator reads the diff and the saved output of the lane's tests, probes and mutation runs. It runs none of them and creates no checkout of its own. A gap goes back to the lane as one named check. ([decision](decisions/epic-orchestration.md#the-owner-accepts-on-the-lanes-evidence-2026-12-22))
@@ -89,8 +93,3 @@ deletes the oldest (git history keeps everything). Sections from before the
 - **Record a request before a call whose effect can land unseen.** `contract-review` step 3 checks that the exact request is recorded before a call to a durable store, the network or a child process, and settled on every exit, including a panic the caller recovers from. ([decision](decisions/pattern-reviewer-comment-noise.md#the-contract-review-follows-a-call-whose-effect-can-land-without-an-answer-2026-11-27))
 - **Ask for landed-effect faults and caller extremes.** `test-quality-review` flags fault fixtures that never land an effect: a panic skips the code that handles a returned error, so it needs its own fault and a test of the next operation. Missing edge cases include the largest value a caller can pass, and the mutation reference says a mutation run cannot find either gap. ([decision](decisions/test-shape-and-mutation-review.md#caller-extremes-and-landed-effect-faults-are-found-by-reading-2026-11-27))
 - **Name the fault model of a durability claim.** `epic-orchestration` owner validation adds a claim type for durability, exactly-once and recovery claims. The owner includes an effect that lands before its call fails or panics, checks the next operation after each fault, and does not count a recovered lock or a caught panic as evidence. ([decision](decisions/epic-orchestration.md#durability-claims-name-their-fault-model-2026-11-27))
-
-## workbench 0.68.2: 2026-11-25
-
-- **Publish CI times as soon as checks finish.** `file-pr` marks the current head pending when Actions checks are expected. Once they finish, it publishes the bundled comparison in the PR description and reads it back from GitHub. Reviewers can see the numbers while a slowdown decision is pending. ([decision](decisions/file-pr.md#one-ci-run-time-section-in-every-pr-body-2026-11-24))
-- **Verify the timing report before recommending merge.** The epic owner checks the live PR description for the delivered head and returns missing or stale comparisons to the lane. ([decision](decisions/epic-orchestration.md#a-lane-publishes-nothing-before-owner-acceptance-2026-11-10))

@@ -2,6 +2,22 @@
 
 This note is the rationale for the `epic-orchestration` skill, shipped in the `workbench` plugin; superseded choices are omitted and git history keeps the originals.
 
+## A closed lane session comes back through `so` (2026-12-22)
+
+An owner wanted another round from a lane that was finished and closed. It
+resumed the session with the terminal's own open command. The pane appeared
+outside the epic's tab, Session Orchestrator did not know the session held the
+lane, and the next pointer opened a second session for the same lane.
+
+The skill said to continue the existing session and never said how to reopen
+one. It now names `so spawn <epic> <lane> --resume`, which opens the lane's own
+session in the epic's tab and hands it the next pointer. Without `so`, or when
+it refuses, the operator opens the session as before.
+
+Checked on the owners' model in fresh single-turn sessions, with a lane that
+was closed out and needed for a regression. The earlier text opened the pane
+with the terminal's own command in 3 of 3 runs, and the new text in none of 3.
+
 ## The owner accepts on the lane's evidence (2026-12-22)
 
 The release earlier that day moved the app run to the implementing lane and
