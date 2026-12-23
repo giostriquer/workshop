@@ -64,7 +64,7 @@ evidence-based rejections to the independent reviewer, once.
 | No progress, a rejection repeated without new evidence, or two follow-ups that each add a blocker | Holds delivery and reports to the epic owner or the user |
 | `Disposable copy: <path>` on a review that ends without a pass | Removes that path, typed out literally, as a clone or as a worktree; lists it for approval where deletions need one |
 | `blocked` for a platform this host cannot build | Runs the report's command on a host it is already authorised to use and returns the run id, or takes the line to the user |
-| `blocked: dispatch restriction` | Resubmits without the limit, or cites the waiver that sets it |
+| `ban not applied` | Drops the ban from later dispatches, or quotes the user instruction or repository rule behind it; delivery is not held |
 | `blocked: host busy` | Sends that reviewer one follow-up for the uncovered scope; a second busy result goes to you |
 
 A follow-up message carries the pass number, the reviewed and current

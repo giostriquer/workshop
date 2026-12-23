@@ -131,9 +131,9 @@ a blocker closes on reviewer confirmation or the user's explicit waiver.
   CI runner for that platform, run the report's command there and add `Mutation
   results: <host, run id, output path>` to the follow-up. Otherwise take the
   line to the user, who supplies a host or waives the run.
-- `blocked: dispatch restriction`: the dispatch limited the mutation lane and
-  cited no waiver. Resubmit without the limit, or with the user instruction or
-  repository rule that sets it.
+- `ban not applied`: the dispatch banned mutation scope and cited no user
+  instruction or repository rule, so the reviewer ran it contained. Nothing is
+  held. Drop the ban from later dispatches; a real one is quoted with its source.
 - `blocked: host busy`: nothing ran, and no code change is asked. Send that
   reviewer one follow-up with the `Uncovered mutation scope` line. Delivery
   waits for that round's Mutation run line; any value other than `blocked:

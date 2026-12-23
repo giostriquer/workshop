@@ -234,8 +234,8 @@ delivery checks.
   Keep unresolved delivery holds visible.
 - **Mutation evidence:** the test reviewer bounds its own run. Partial runs or
   timeouts are not findings. Return requests to waive, scope or diagnose them
-  to the lane under that rubric; only repository rules or the operator remove
-  a run. This does not waive required sensitivity evidence for regression claims.
+  to the lane under that rubric. Only repository rules or the operator remove a
+  run; never add or widen a ban. Regression claims still need sensitivity evidence.
 - **External findings:** technical validity, reachability and a cited criterion
   do not establish epic membership. Route unrelated findings to separate follow-ups under
   existing write authority. If an external defect blocks an epic criterion,

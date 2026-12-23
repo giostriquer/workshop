@@ -100,6 +100,14 @@ method mandates unrelated to this work. Link the shared report template or
 include it once in the initial contract; every handback of implementation or
 audit work must still contain the populated copyable report.
 
+**Restrictions stay the operator's.** Pass a safety limit on as the operator's
+words, the scope those words name and a link to their one source. Do not add
+files, kinds of work or a stricter reading, and do not derive holds, excluded
+results or clearance steps from it. Ordinary tests that import a named file are
+outside a limit on mutating it. When a new case could cause the same harm, ask
+the operator about it: only that one run waits for the answer. When the operator
+narrows or ends a limit, update its source and tell every lane that received it.
+
 **Amendments carry deltas.** Reference the active contract and revision, state
 what changes, its scope basis, refreshed base/evidence where required, and any
 changed gates or authority. Retain unchanged terms by reference instead of

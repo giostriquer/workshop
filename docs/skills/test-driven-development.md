@@ -77,7 +77,9 @@ to confirm the intended change landed with test expectations intact, watch the
 focused test fail at the intended assertion, restore, and watch it pass. A
 failed replacement or setup error does not prove sensitivity. A probe is one
 named defect and one test run; mutation-tool sweeps belong to the test-quality
-review, not to the implementer.
+review, not to the implementer. The test runs through that review's launcher
+with `--no-queue`, which on macOS keeps the mutant from killing processes it did
+not start.
 
 ## It's working if
 

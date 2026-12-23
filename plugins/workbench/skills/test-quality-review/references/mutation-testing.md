@@ -323,6 +323,31 @@ named tests.
   scope; the same scope does not run again in the round under another runner,
   coverage setting or test set to confirm or reconcile its counts. A survivor
   the reviewer wants to check by hand gets one hand-applied defect in the copy.
+- **Every mutant runs contained.** A mutant that drops the filter in front of a
+  kill can hand that kill every process the user owns. So every run of mutated
+  code, by a tool or by hand, goes through the slot helper of the next bullet:
+  on macOS the kernel then refuses any signal to a process outside the run's
+  sandbox, by pid, group or broadcast, while the run still stops its own children.
+  With that in place code that kills, launches or recovers processes is mutated
+  like any other. Unmutated tests need no containment, and this rule restricts
+  none of them.
+  The one exception is a test that hands work to a server already running outside
+  the run, such as Docker, a tmux or screen server, `launchctl` or `open`: the
+  server acts, or runs the mutated code itself, uncontained. Give that test a
+  private server started inside the run. Where it has none, leave the lines only
+  it exercises to mutation thinking and record them as `partial` with the reason.
+  Read `contained` in the helper's summary. `sandbox-exec` is the normal value.
+  `host-sandbox` means Codex's own sandbox does it: processes outside are safe,
+  but the run can still signal the shell and other processes of that same Codex
+  command, so launch the helper as a command of its own. `none` is a host other
+  than macOS: there, mutate code that signals processes in a container or VM.
+  Exit 78 with status `uncontained` means nothing ran because this macOS host
+  cannot contain it: record `blocked: signals not contained` with the reason,
+  and never run the command without the helper instead.
+  Three things fail inside the sandbox for reasons of their own: a set-uid
+  program other than `ps`, a test that calls `sandbox-exec`, and Chromium unless
+  it starts with `--no-sandbox`. Containment covers signals only; the isolated
+  data, services and copy of the preservation steps still apply.
 - **One campaign at a time, through the slot helper.** Campaigns run one at a
   time on the host, in arrival order, across every session on it. Launch every
   Stryker, mutest-rs, cargo-mutants and Bazel runner invocation that builds or runs tests,
@@ -345,8 +370,8 @@ named tests.
   missing evidence, its Issue asks for no code change, and a later round's
   mutation scope carries it.
   The helper's last stderr line, `mutation-slot: {...}`, gives the seconds
-  waited, the queue mode and `listingSeesHost`; all three go on the Mutation
-  run line. Queue mode `ps-only` (an unwritable queue directory) means waiters
+  waited, the queue mode, `contained` and `listingSeesHost`; all four go on the
+  Mutation run line. Queue mode `ps-only` (an unwritable queue directory) means waiters
   were not ordered. `listingSeesHost: false`, with a `listingError` when a
   sandbox refuses `ps`, means the helper could not see campaigns other
   sessions started without it; `null` means it waited behind other tickets or
@@ -424,12 +449,21 @@ named tests.
   `waived: <rule or user instruction>` records a run a repository rule or the
   user removed in advance, never a successful run and never a decision the
   reviewer, a caller or an epic owner makes.
-  If a dispatch forbids or narrows the run and cites a user instruction or a
-  repository rule, record `waived` with that citation. If it cites neither,
-  leave the removed scope unrun and record `blocked: dispatch restriction
-  "<the dispatch's words>"` with the command, which is the same Issue as any
-  required run that never happened. Wait limits and budgets come from this
-  reference; a number in a dispatch does not replace them.
+  A dispatch can limit the run in three ways:
+  - It cites a user instruction or a repository rule: record `waived` with that
+    citation, for the scope the cited words name and no more. A dispatch that
+    adds files or kinds of code to a quoted rule has no citation for them.
+  - It bans or narrows scope and cites neither, whatever reason it gives: the
+    ban has no authority and holds nothing. Run that scope contained, within
+    this reference's budgets, and quote the ban on the Mutation run line as
+    `ban not applied: "<the dispatch's words>"`.
+  - It limits how or when anything may run on the host, such as a build lock, a
+    queue or a memory floor: follow it, and count the wait for it with the wait
+    for the slot. Scope it keeps from running is
+    `partial`, with the limit quoted and the command under Strategy notes; when
+    nothing ran, record `blocked: host busy` with the limit quoted.
+  Wait limits and budgets come from this reference; a number in a dispatch does
+  not replace them.
   `not applicable` requires source evidence that the content has no executable
   behavior, or that it is an input the named tool does not parse; zero generated
   mutants alone does not establish either. For other languages, use the
@@ -442,7 +476,9 @@ named tests.
   waives the tool. They run one at a time in the one
   disposable copy, restoring the file between defects and reusing its
   incremental build, at most five per changed file per round, and never in
-  parallel copies of the tree. Record each defect and its outcome.
+  parallel copies of the tree. Run each defect's test contained and without a
+  slot: `node "<skill dir>/scripts/mutation-slot.mjs" --no-queue -- <test command>`.
+  Record each defect and its outcome.
 - Judge every surviving and `NoCoverage` mutant in that code and classify it:
   - It changes behavior a consumer relies on: an Issue that gives the mutant and the
     assertion or case that kills it.

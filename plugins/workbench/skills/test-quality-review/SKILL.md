@@ -254,10 +254,10 @@ Follow-up pass: [0 initial, or the follow-up's number]
 - CRAP target: [project target or "default <= 6"] / availability: [artifact summary]
 - Notes: [short metric caveat, or "metrics absent; qualitative review performed"]
 - Mutation run: [tool/version, runner, mutation and test scope, estimate and
-  narrowing, setup and run commands, lane minutes against budget, wait and
-  process visibility, report path, outcome counts per the mutation reference.
+  narrowing, setup and run commands, lane minutes against budget, wait,
+  containment and process visibility, any ban not applied, report path, outcome counts per the mutation reference.
   Otherwise give partial (covered / uncovered), blocked (failure, attempted
-  repair and remaining scope or exact dispatch restriction), waived (authority
+  repair and remaining scope), waived (authority
   and scope) or not applicable (source evidence). Keep any measured results.]
 - Workspace preservation: [verified against pre-run staged, unstaged, and untracked
   state and isolated runtime destinations; or "unresolved: <paths and reason>";

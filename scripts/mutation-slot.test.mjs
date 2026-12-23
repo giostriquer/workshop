@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const helper = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '../plugins/workbench/skills/test-quality-review/scripts/mutation-slot.mjs');
 const { campaigns, defaultQueue, isListing, parse, Queue, queuePosition, readListing } = await import(pathToFileURL(helper).href);
+const { contain, signalsRefused } = await import(pathToFileURL(path.join(path.dirname(helper), 'signal-containment.mjs')).href);
 const TIMEOUT = { timeout: 30000 };
 
 function rig(t) {
@@ -530,4 +531,150 @@ test('a kill of the caller\'s process group also ends the campaign', TIMEOUT, as
   process.kill(-child.pid, 'SIGKILL');
   await child.done;
   await until(() => gone(pid), 3000);
+});
+
+// Containment. Every process these tests aim at is one they started, and the broadcast
+// probes use signal 0, which checks permission and delivers nothing.
+const onMac = { ...TIMEOUT, skip: process.platform === 'darwin' ? false : 'the signal sandbox is macOS only' };
+const victim = (t, options = {}) => {
+  const child = spawn('/bin/sh', ['-c', 'sleep 30 & wait'], { stdio: 'ignore', ...options });
+  t.after(() => { try { process.kill(options.detached ? -child.pid : child.pid, 'SIGKILL'); } catch { /* gone */ } });
+  return child;
+};
+const attempt = (target, signal) => node(
+  `try{process.kill(${target},${quote(signal)});console.log('sent')}catch(error){console.log(error.code)}`);
+// kill(2) without its POSIX flag leaves the caller out, so it succeeds only when it reaches someone else.
+const BROADCAST = ['/usr/bin/perl', '-e', 'print syscall(37, -1, 0, 0) == 0 ? "reached" : "nobody"'];
+const runInside = (r, profile, command, env = {}) => spawnSync('/usr/bin/sandbox-exec',
+  ['-p', profile, process.execPath, helper, '--queue', r.queue, '--poll', '40', '--', ...command],
+  { encoding: 'utf8', env: { ...process.env, CODEX_SANDBOX: '', MUTATION_SLOT_PS_FILE: r.ps, ...env }, timeout: 20000 });
+const HOST = '(version 1)(allow default)(deny signal)(allow signal (target same-sandbox))'
+  + '(deny process-exec (literal "/usr/bin/sandbox-exec"))';
+const summaryOf = run => JSON.parse(run.stderr.trim().split('\n').at(-1).replace('mutation-slot: ', ''));
+
+test('a campaign cannot kill a process outside it', onMac, async t => {
+  const r = rig(t);
+  const outside = victim(t);
+  const result = await start(r, attempt(outside.pid, 'SIGKILL')).done;
+  assert.equal(result.stdout.trim(), 'EPERM');
+  assert.equal(gone(outside.pid), false);
+  assert.equal(result.summary.contained, 'sandbox-exec');
+});
+
+test('a campaign cannot kill a process group outside it', onMac, async t => {
+  const r = rig(t);
+  const outside = victim(t, { detached: true });
+  const result = await start(r, attempt(-outside.pid, 'SIGKILL')).done;
+  assert.equal(result.stdout.trim(), 'EPERM');
+  assert.equal(gone(outside.pid), false);
+});
+
+test('a broadcast kill from a campaign reaches nobody', onMac, async t => {
+  const r = rig(t);
+  assert.equal(spawnSync(BROADCAST[0], BROADCAST.slice(1), { encoding: 'utf8' }).stdout, 'reached');
+  assert.equal((await start(r, BROADCAST).done).stdout, 'nobody');
+});
+
+test('a campaign can still stop the processes and groups it started, and list processes', onMac, async t => {
+  const r = rig(t);
+  const result = await start(r, node(`
+    const { spawn, spawnSync } = require('child_process');
+    const stopped = (detached, target) => new Promise(resolve => {
+      const child = spawn('/bin/sh', ['-c', 'sleep 30 & wait'], { detached, stdio: 'ignore' });
+      child.on('exit', (code, signal) => resolve(signal));
+      child.on('spawn', () => process.kill(target(child.pid), 'SIGKILL'));
+    });
+    (async () => console.log(await stopped(false, pid => pid), await stopped(true, pid => -pid),
+      spawnSync('ps', ['-p', '1', '-o', 'pid='], { encoding: 'utf8' }).stdout.trim()))();`)).done;
+  assert.equal(result.stdout.trim(), 'SIGKILL SIGKILL 1');
+});
+
+test('refuses to run, before queueing, where signals cannot be contained', onMac, t => {
+  const r = rig(t);
+  const ran = path.join(r.root, 'ran');
+  const run = runInside(r, '(version 1)(allow default)(deny process-exec (literal "/usr/bin/sandbox-exec"))', marker(ran));
+  assert.equal(run.status, 78);
+  assert.equal(summaryOf(run).status, 'uncontained');
+  assert.ok(summaryOf(run).reason);
+  assert.equal(existsSync(ran), false);
+  assert.equal(existsSync(r.queue), false);
+});
+
+test('runs inside the Codex sandbox, which already contains signals', onMac, t => {
+  const r = rig(t);
+  const outside = victim(t);
+  const run = runInside(r, HOST, attempt(outside.pid, 'SIGKILL'), { CODEX_SANDBOX: 'seatbelt' });
+  assert.equal(run.status, 0);
+  assert.equal(run.stdout.trim(), 'EPERM');
+  assert.equal(gone(outside.pid), false);
+  assert.equal(summaryOf(run).contained, 'host-sandbox');
+});
+
+test('refuses inside an unknown host sandbox, which may refuse signal 0 and still allow SIGKILL', onMac, t => {
+  const r = rig(t);
+  const outside = victim(t);
+  const run = runInside(r, `${HOST}(allow signal (signal-number 9))`, attempt(outside.pid, 'SIGKILL'));
+  assert.equal(run.status, 78);
+  assert.equal(gone(outside.pid), false);
+});
+
+test('refuses in a process that only claims to be inside the Codex sandbox', onMac, t => {
+  const r = rig(t);
+  const run = runInside(r, '(version 1)(allow default)(deny process-exec (literal "/usr/bin/sandbox-exec"))',
+    node(''), { CODEX_SANDBOX: 'seatbelt' });
+  assert.equal(run.status, 78);
+});
+
+test('signals count as refused only when the kernel refuses most of the processes asked about', () => {
+  const answers = { 1: 'EPERM', 2: 'EPERM', 3: 'ESRCH', 4: null };
+  const ask = pid => answers[pid];
+  assert.equal(signalsRefused([], ask), false);
+  assert.equal(signalsRefused([3], ask), false);
+  assert.equal(signalsRefused([4], ask), false);
+  assert.equal(signalsRefused([1, 4], ask), false);
+  // One that exited since the listing, or an orphan of this same sandbox, does not undo the rest.
+  assert.equal(signalsRefused([1, 3], ask), true);
+  assert.equal(signalsRefused([1, 2, 4], ask), true);
+});
+
+test('a campaign keeps its DYLD variables, which sandbox-exec drops', onMac, async t => {
+  const r = rig(t);
+  const result = await start(r, node('console.log(process.env.DYLD_FALLBACK_LIBRARY_PATH)'), [],
+    { env: { ...process.env, MUTATION_SLOT_PS_FILE: r.ps, DYLD_FALLBACK_LIBRARY_PATH: '/tmp/a dir=b' } }).done;
+  assert.equal(result.stdout.trim(), '/tmp/a dir=b');
+});
+
+test('finds a command on the system path when PATH is unset', onMac, async t => {
+  const r = rig(t);
+  const result = await start(r, ['ls', '-d', '/tmp'], [], { env: { MUTATION_SLOT_PS_FILE: r.ps } }).done;
+  assert.equal(result.code, 0);
+});
+
+test('a script whose interpreter is missing exits 127, not a status the campaign could return', onMac, async t => {
+  const r = rig(t);
+  const script = path.join(r.root, 'campaign.sh');
+  writeFileSync(script, '#!/no/such/interpreter\n');
+  chmodSync(script, 0o755);
+  assert.equal((await start(r, [script]).done).code, 127);
+});
+
+test('--no-queue contains a hand-applied defect while a campaign holds the slot', onMac, async t => {
+  const r = rig(t);
+  holdLock(r);
+  const outside = victim(t);
+  const result = await within(start(r, attempt(outside.pid, 'SIGKILL'), ['--no-queue']).done);
+  assert.equal(result.stdout.trim(), 'EPERM');
+  assert.equal(result.summary.queue, 'none');
+  assert.equal(existsSync(ownerFile(r)), true);
+});
+
+test('another platform runs the command as given and says it is not contained', () => {
+  assert.deepEqual(contain(['cargo', 'mutants'], 'linux'), { by: 'none', command: ['cargo', 'mutants'] });
+});
+
+test('--no-queue takes no value', () => {
+  const options = parse(['--no-queue', '--wait-limit', '5', '--', 'true']);
+  assert.equal(options.queued, false);
+  assert.equal(options.waitLimit, 5);
+  assert.equal(parse(['--', 'true']).queued, true);
 });

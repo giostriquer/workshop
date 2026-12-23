@@ -49,7 +49,17 @@ disposable copy gets a new, absence-checked path, and follow-up rounds reuse it
 while it exists. A reviewer that passes removes its copy; on any other verdict
 the report's `Disposable copy:` line gives the path, and the session removes it
 when the review ends without another round.
-Completed scope is not rerun under another runner. Unsupported syntax,
+
+**Containment.** Every run of mutated code, by a tool or by hand, goes through
+the same helper. On macOS the kernel then refuses any signal to a process outside
+the run's sandbox, so code that kills or recovers processes is mutated like any
+other. Unmutated tests need no containment. A server that already runs outside,
+such as Docker or tmux, is not contained: tests that use one need a private server
+started inside the run. The helper does not contain signals on other systems and
+says so (`contained: none`); mutate process-handling code there in a container or
+VM. It limits signals only, not files or network.
+
+**Reuse.** Completed scope is not rerun under another runner. Unsupported syntax,
 slow tests, and parsed behavior tools cannot mutate use the rubric's bounded
 fallbacks. Hand-applied defects need an inspected production diff and unchanged
 test expectations before a failure counts.
@@ -62,7 +72,9 @@ test expectations before a failure counts.
 | The slot never came within the wait limit | Uncovered scope is `partial`; when nothing ran at all, `blocked: host busy` with the minutes waited, which asks for no code change and a later round carries |
 | Required run blocked after bounded setup | `ISSUES_FOUND`, with attempts, remaining work and the command; the next review round runs it, not the implementer |
 | Code this host cannot build | `blocked` with the platform and a capable host's command. A session already authorised to use such a host runs it there and returns the run id for a follow-up round to judge; otherwise it stays open until the user supplies a host or waives the run |
-| The dispatch forbade or narrowed the run and cited no waiver | `blocked: dispatch restriction`, quoting the dispatch, and `ISSUES_FOUND`; wait or budget numbers in a dispatch are not applied |
+| The dispatch banned or narrowed scope and cited no user instruction or repository rule | The reviewer runs it contained and quotes the ban as `ban not applied`; nothing is held. Wait or budget numbers in a dispatch are not applied |
+| The dispatch named a build lock, queue or memory floor | Followed; scope it kept from running is `partial` with the limit quoted, or `blocked: host busy` when nothing ran |
+| macOS could not contain the run | `blocked: signals not contained` with the reason; the command never runs without the helper |
 | Run waived by the user or a superseding repository rule | Explicit waiver, not a passing run |
 | Unresolved writes outside the review's isolated state | Preservation gap and `ISSUES_FOUND` |
 

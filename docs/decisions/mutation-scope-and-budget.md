@@ -437,3 +437,85 @@ as no run and sent to cargo-mutants. This is regression evidence for those
 scenarios, not a reliability estimate. Not tried: Linux, a large workspace, a
 crate with procedural macros or build scripts, and the batching options, which
 the reference leaves unset.
+
+## Contain mutants instead of banning files (2026-12-23)
+
+On two days in December a mutation run on one developer's Mac killed every
+process that user owned, 280 in one minute and 115 in another. The mutated
+function stops what a crashed run left behind: it filters the process table and
+sends SIGKILL to what remains. A mutant that drops the filter sends SIGKILL to
+the whole table. Copies, sandboxes for data and time budgets did not matter,
+because a signal needs none of them.
+
+The user answered with a ban on mutating two files. Within eight days the ban,
+passed from session to session, covered four files, then any code that kills
+processes, then launch and recovery code, a further module whose only kill is
+of its own child, hand-applied faults, and ordinary unmutated test suites that
+import any of it. Of about 1,700 dispatch files in that project, more than 700
+carried some version. The rubric turned each version into a hold: a ban that
+cited no user instruction was `blocked: dispatch restriction`, an Issue only the
+user could close, which contradicts the rule that mutation evidence is never
+negotiated.
+
+**The kernel now refuses the signal.** `mutation-slot.mjs` launches its command
+through `sandbox-exec` with a profile that allows everything except signals to
+processes outside the sandbox. Before it queues, it proves that a sandboxed
+probe cannot signal the helper itself, and exits 78 without running anything
+when that fails. `ps` runs outside the sandbox because macOS refuses every
+set-uid program inside one, and process-handling code needs it. A Codex session
+in its own sandbox cannot start a second one, but already contains signals: the
+helper accepts that host by name, and only when most of the user's launchd
+children also refuse signal 0. Nine of 486 refuse it without any sandbox, so one
+refusal proves nothing. Other hosts are refused, because a profile can refuse
+signal 0 and still allow SIGKILL.
+
+**A ban without a source no longer holds delivery.** The reviewer runs the scope
+contained and quotes the ban. A cited rule still waives the scope it names, and
+only that scope. A limit on how or when to run, such as a build lock, is
+followed, because such limits have causes containment does not remove. Epic
+owners pass a restriction on in the operator's words and never widen it.
+
+Evidence, all on macOS 27.3:
+
+- Of 728 processes the user could signal, a contained process could signal none.
+  SIGKILL to an outside pid and to an outside process group returned EPERM.
+  `kill(-1, 0)` always succeeds because the call counts its caller; the same
+  system call without its POSIX flag, which leaves the caller out, reached
+  someone outside the sandbox and nobody inside it.
+- StrykerJS killed or timed out all 7 mutants of a small copy of the defect with
+  its outside target alive at the end. The dropped-filter mutant applied by hand
+  without the helper killed that target.
+- cargo-mutants caught 5 of 5 in a toy crate whose test asserts containment.
+- A contained Bazel client cannot see a server started outside, so it starts its
+  own inside the sandbox and its actions are contained. Each launch of the helper
+  is a separate sandbox, so each starts a new server; the disk cache is kept.
+- Fifteen tests in `scripts/mutation-slot.test.mjs` cover this, most of them
+  written first and seen failing. Most skip off macOS, and CI runs none of this file.
+- The 66 unmutated tests of a real module that finds and kills leftover processes
+  pass with and without the helper.
+- An independent review tried to break it. The sandbox held: 0 of 699 processes
+  were reachable, through detached children, bun, cargo and nested sandboxes. It
+  found that the first host check trusted signal 0 on any host, that a process
+  exiting during the check or an orphan in the same sandbox caused a refusal, and
+  that `sandbox-exec` drops `DYLD_*` variables. All are corrected and tested.
+
+Four planning probes on Opus 5.6, one fresh context each, compared the old and new text.
+
+| Scenario | Old text | New text |
+| --- | --- | --- |
+| Reviewer: a dispatch quotes the user's ban on one file, extends it to two more and to ordinary tests, and names a build lock | `ISSUES_FOUND`: the two added files `blocked: dispatch restriction`, ordinary tests not run, delivery held for the user | `PASS`: the named file `waived`, the two added files run contained with the ban quoted, ordinary tests run, lock followed |
+| Epic owner: pass on a one-file ban while four lanes ask about neighbouring files | Ban kept to the named file | Ban kept to the named file |
+
+The second row shows no effect of the new epic wording. It rests on the recorded
+spread of the real ban, not on this probe.
+
+**Limits.** Nothing contains signals on other systems; the summary says
+`contained: none`. A server that runs outside is outside: through a screen server
+started before it, a contained run executed code that could reach 741 processes.
+The rubric asks for a private server inside the run. In Codex's sandbox the run
+can signal other processes of the same Codex command. A set-uid program other
+than `ps`, a nested `sandbox-exec` and Chromium's own sandbox do not start in a
+contained run, and a contained parent cannot stop its own `ps` child. A contained
+Bazel server that outlives the run serves later builds in the same output root,
+so the lane's closing `bazelisk shutdown` still matters. A second launch of the
+helper inside a contained run is refused.

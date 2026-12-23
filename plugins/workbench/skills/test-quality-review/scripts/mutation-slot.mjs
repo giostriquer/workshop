@@ -1,21 +1,26 @@
-// Runs one mutation campaign at a time per host, first come first served:
-//   node mutation-slot.mjs [--wait-limit <seconds>] [--queue <dir>] [--poll <ms>] -- <campaign command...>
-// Exits with the campaign's status, 75 when the wait limit ends first, 127 when the
-// command cannot start, 128+n after signal n, or 2 on bad arguments. The last stderr
-// line is `mutation-slot: {json}` with the status, queue mode, seconds waited and
-// whether the process listing could see other sessions (`listingSeesHost`; null when it
-// waited behind other tickets or a lock the whole time and never took a listing).
+// Runs mutants contained, and one mutation campaign at a time per host, first come first served:
+//   node mutation-slot.mjs [--no-queue] [--wait-limit <seconds>] [--queue <dir>] [--poll <ms>] -- <command...>
+// On macOS the command cannot signal a process outside its sandbox, and nothing runs where
+// that cannot be guaranteed. `--no-queue` is for one hand-applied defect: contained, no slot.
+// Exits with the campaign's status, 75 when the wait limit ends first, 78 when signals
+// cannot be contained, 127 when the command cannot start, 128+n after signal n, or 2 on
+// bad arguments. The last stderr line is `mutation-slot: {json}` with the status, queue
+// mode, what contains the command (`contained`), seconds waited and whether the process
+// listing could see other sessions (`listingSeesHost`; null when it waited behind other
+// tickets or a lock the whole time and never took a listing).
 // Campaigns are Stryker, mutest-rs, cargo-mutants and the bundled rust-mutants-runner. A
 // listing (`--list`, `--list-files`, `--version`, `--help`) executes no mutant: it runs at
 // once with queue mode `bypass` and never holds another campaign back.
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { accessSync, constants, existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
+import { contain } from './signal-containment.mjs';
 
 const WAIT_LIMIT_EXIT = 75;
+const UNCONTAINED_EXIT = 78;
 const STALE_MS = 120000;
 const SIGNALS = ['SIGINT', 'SIGTERM', 'SIGHUP'];
 const VALUE_OPTIONS = new Set(['-r', '--require', '--import', '--loader', '--experimental-loader', '-C', '--conditions']);
@@ -118,8 +123,9 @@ export function defaultQueue() {
 export function parse(argv) {
   const split = argv.indexOf('--');
   const command = split < 0 ? [] : argv.slice(split + 1);
-  const flags = split < 0 ? argv : argv.slice(0, split);
-  const options = { queue: defaultQueue(), waitLimit: 900, poll: 2000, command };
+  const given = split < 0 ? argv : argv.slice(0, split);
+  const flags = given.filter(flag => flag !== '--no-queue');
+  const options = { queue: defaultQueue(), queued: flags.length === given.length, waitLimit: 900, poll: 2000, command };
   for (let i = 0; i < flags.length; i += 2) {
     const [flag, value] = [flags[i], flags[i + 1]];
     if (flag === '--queue' && value) options.queue = value;
@@ -256,9 +262,19 @@ async function waitForSlot(slot, options, abort, report) {
   }
 }
 
-function runCampaign(command, onStart) {
+// Inside the sandbox a missing program looks like a campaign that exited 127, so look for it first.
+function findProgram(program) {
+  const places = program.includes('/') ? [program]
+    : (process.env.PATH ?? '/usr/bin:/bin').split(path.delimiter).map(dir => path.join(dir || '.', program));
+  const runs = file => { try { accessSync(file, constants.X_OK); return statSync(file).isFile(); } catch { return false; } };
+  return places.some(runs);
+}
+
+function runCampaign(program, contained, onStart) {
+  if (contained.by !== 'none' && !findProgram(program)) return Promise.resolve({ error: new Error(`spawn ${program} ENOENT`) });
   return new Promise(resolve => {
-    const child = spawn(command[0], command.slice(1), { stdio: 'inherit' });
+    const [file, ...args] = contained.command;
+    const child = spawn(file, args, { stdio: 'inherit' });
     onStart(child);
     child.on('error', error => resolve({ error }));
     child.on('exit', (code, signal) => resolve({ code, signal }));
@@ -273,9 +289,16 @@ export async function main(argv) {
     say({ status: 'usage', reason: error.message });
     return 2;
   }
+  let contained;
+  try {
+    contained = contain(options.command);
+  } catch (error) {
+    say({ status: 'uncontained', reason: error.message });
+    return UNCONTAINED_EXIT;
+  }
   const record = JSON.stringify({ pid: process.pid, cwd: process.cwd(), command: options.command.join(' ') });
-  const bypass = isListing(options.command);
-  const slot = bypass ? new Unqueued('bypass') : openSlot(options.queue, record);
+  const bypass = !options.queued || isListing(options.command);
+  const slot = bypass ? new Unqueued(options.queued ? 'bypass' : 'none') : openSlot(options.queue, record);
   const abort = new AbortController();
   let child = null;
   const onSignal = signal => {
@@ -283,7 +306,7 @@ export async function main(argv) {
     if (!abort.signal.aborted) abort.abort(signal);
   };
   for (const signal of SIGNALS) process.on(signal, onSignal);
-  const report = fields => say({ ...fields, queue: slot.mode, ...(slot.reason ? { queueError: slot.reason } : {}) });
+  const report = fields => say({ ...fields, queue: slot.mode, contained: contained.by, ...(slot.reason ? { queueError: slot.reason } : {}) });
   const signalExit = () => 128 + os.constants.signals[abort.signal.reason];
   try {
     const wait = bypass ? { status: 'acquired', waitedMs: 0, listing: { running: [], seesHost: null } }
@@ -300,7 +323,7 @@ export async function main(argv) {
     }
     const launched = Date.now();
     const beat = setInterval(() => slot.heartbeat(), options.poll);
-    const outcome = await runCampaign(options.command, started => { child = started; });
+    const outcome = await runCampaign(options.command[0], contained, started => { child = started; });
     clearInterval(beat);
     const exitCode = outcome.error ? 127 : outcome.code ?? 128 + os.constants.signals[outcome.signal];
     const status = outcome.error ? 'spawn-failed' : abort.signal.aborted ? 'stopped' : 'ran';

@@ -81,6 +81,10 @@ the test fail, revert, watch it pass. Before running a hand-applied mutant,
 diff the mutated source against its pristine copy and inspect the intended
 change; unchanged source or a failed replacement does not establish RED.
 Keep test expectations intact and confirm the failure is the intended assertion.
+Run the mutated code's test through the `test-quality-review` skill's launcher,
+`node "<that skill's dir>/scripts/mutation-slot.mjs" --no-queue -- <test command>`:
+on macOS it keeps a mutant from killing processes the test did not start, so
+process-handling code is probed like any other. Unmutated tests run directly.
 Mutation-tool sweeps (mutest-rs, cargo-mutants, the review's Bazel runner for
 Rust, Stryker) belong to the test-quality review, never to the implementer proving a
 fix. Before probing, record the author's staged, unstaged, and
